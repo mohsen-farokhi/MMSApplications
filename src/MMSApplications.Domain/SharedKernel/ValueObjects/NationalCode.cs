@@ -6,7 +6,6 @@ namespace MMSApplications.Domain.SharedKernel.ValueObjects
     {
         #region Constant(s)
         public const int FixLength = 10;
-        public const string RegularExpression = @"d{10}";
         #endregion /Constant(s)
 
         public static Result<NationalCode, Error> Create(string value)
@@ -16,7 +15,7 @@ namespace MMSApplications.Domain.SharedKernel.ValueObjects
             if (value is null)
                 return Errors.General.ValueIsRequired();
 
-            if (System.Text.RegularExpressions.Regex.IsMatch(value, RegularExpression) == false)
+            if (value.Length != 10)
                 return Errors.General.ValueIsInvalid();
 
             return new NationalCode(value);

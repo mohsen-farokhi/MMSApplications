@@ -1,4 +1,5 @@
 ﻿using CSharpFunctionalExtensions;
+using MMSApplications.Domain.Model.Contract;
 
 namespace MMSApplications.Domain;
 
@@ -21,6 +22,7 @@ public sealed class Error : ValueObject
 
 public static class Errors
 {
+
     public static class CellPhoneNumber
     {
         public static Error CellPhoneNumberAlreadyVerified() =>

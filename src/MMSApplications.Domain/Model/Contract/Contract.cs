@@ -8,18 +8,54 @@ namespace MMSApplications.Domain.Model.Contract;
 
 public class Contract : AggregateRoot<long>
 {
-    public static Result<Contract, Error> Create(Merchant merchant)
+    public static Result<Contract> Create
+        (Merchant merchant, AccountInfo accountInfo,
+        ContractNo contractNo, Shop shop)
     {
         if (merchant is null)
-            return Errors.General.ValueIsRequired("Merchant");
+            return Result.Failure<Contract>("Merchant is required");
 
-        return new Contract(merchant);
+        if (accountInfo is null)
+            return Result.Failure<Contract>("AccountInfo is required");
+
+        if (contractNo is null)
+            return Result.Failure<Contract>("ContractNo is required");
+
+        if (shop is null)
+            return Result.Failure<Contract>("Shop is required");
+
+        return new Contract(merchant, accountInfo, contractNo, shop);
     }
 
-    private Contract(Merchant merchant)
+    public Result<Contract> Complete
+        (Merchant merchant, AccountInfo accountInfo,
+        ContractNo contractNo, Shop shop)
+    {
+        var draftResult =
+            Create(merchant, accountInfo, contractNo, shop);
+
+        if (draftResult.IsFailure)
+            return draftResult;
+
+        var result = CanInitialConfirmation();
+
+        if (result.IsFailure)
+            return Result.Failure<Contract>(result.Error);
+
+        InitialConfirmation();
+
+        return new Contract(merchant, accountInfo, contractNo, shop);
+    }
+
+    private Contract
+        (Merchant merchant, AccountInfo accountInfo,
+        ContractNo contractNo, Shop shop)
     {
         Merchant = merchant;
         State = new Draft();
+        AccountInfo = accountInfo;
+        ContractNo = contractNo;
+        Shop = shop;
     }
 
     private Contract()
@@ -28,11 +64,17 @@ public class Contract : AggregateRoot<long>
 
     public ContractState State { get; private set; }
 
+    public AccountInfo AccountInfo { get; private set; }
+
+    public ContractNo ContractNo { get; private set; }
+
+    public Shop Shop { get; set; }
+
     private readonly MerchantContainer _merchant;
     public Merchant Merchant
     {
         get => _merchant.Merchant;
-        private set => _merchant.Merchant = value;
+        set => _merchant.Merchant = value;
     }
 
     public void NeedToBeCorrect()
@@ -44,12 +86,24 @@ public class Contract : AggregateRoot<long>
         }
     }
 
-    public void InitialConfirmation()
+    private Result CanInitialConfirmation()
     {
-        if (State.CanChangeToInitialConfirmation())
-        {
-            State = new InitialConfirmation();
-            Causes(new ChangedToInitialConfirmation(Id));
-        }
+        var result = State.CanChangeToInitialConfirmation(this);
+
+        if (result.IsFailure)
+            return result;
+
+        return Result.Success();
+    }
+
+    private void InitialConfirmation()
+    {
+        var result = CanInitialConfirmation();
+
+        if (result.IsFailure)
+            throw new Exception(result.Error);
+
+        State = new InitialConfirmation();
+        Causes(new ChangedToInitialConfirmation(Id));
     }
 }

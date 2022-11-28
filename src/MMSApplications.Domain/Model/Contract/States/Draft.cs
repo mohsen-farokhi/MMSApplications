@@ -7,6 +7,4 @@ public class Draft : ContractState
         return true;
     }
 
-    public override bool CanChangeToInitialConfirmation() => true;
-
 }

@@ -2,5 +2,4 @@
 
 public class NeedToBeCorrected : ContractState
 {
-    public override bool CanChangeToInitialConfirmation() => true;
 }
