@@ -38,16 +38,15 @@ public class MerchantContainer
                     _lastName = realMerchant.LastName;
                     _cellPhoneNumber = realMerchant.CellPhoneNumber;
                     _birthDate = realMerchant.BirthDate;
+                    _type = MerchantType.Real;
                     break;
 
                 case LegalMerchant legalMerchant:
                     _firstName = legalMerchant.FirstName;
                     _lastName = legalMerchant.LastName;
                     _cellPhoneNumber = legalMerchant.CellPhoneNumber;
+                    _type = MerchantType.Legal;
                     break;
-
-                default:
-                    throw new ArgumentOutOfRangeException();
             }
         }
     }

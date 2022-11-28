@@ -1,6 +1,12 @@
-﻿namespace MMSApplications.Domain.Model.Contract.States;
+﻿using CSharpFunctionalExtensions;
 
+namespace MMSApplications.Domain.Model.Contract.States;
+
+/// <summary>
+/// منتظر تعریف ترمینال
+/// </summary>
 public class WaitingForTheDefinition : ContractState
 {
-    public override bool CanChangeNeedToBeCorrect(Contract contract) => true;
+    public override Result CanChangeNeedToBeCorrect() => Result.Success();
+    public override Result CanChangeToIsDefined() => Result.Success();
 }

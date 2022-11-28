@@ -70,16 +70,16 @@ public class Contract : AggregateRoot<long>
 
     public Shop Shop { get; set; }
 
-    private readonly MerchantContainer _merchant;
+    private readonly MerchantContainer _merchant = new MerchantContainer();
     public Merchant Merchant
     {
         get => _merchant.Merchant;
-        set => _merchant.Merchant = value;
+        private set => _merchant.Merchant = value;
     }
 
     public void NeedToBeCorrect()
     {
-        if (State.CanChangeNeedToBeCorrect(this))
+        if (State.CanChangeNeedToBeCorrect().IsSuccess)
         {
             State = new NeedToBeCorrected();
             Causes(new ChangedToNeedBeCorrection(Id));
