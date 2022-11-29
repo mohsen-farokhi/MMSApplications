@@ -2,15 +2,10 @@
 
 namespace MMSApplications.Domain.Model.Contract.States;
 
+/// <summary>
+/// در انتظار تایید بازاریابی
+/// </summary>
 public class InitialConfirmation : ContractState
 {
-    public override bool CanChangeNeedToBeCorrect(Contract contract) => true;
-
-    public override Result CanChangeToInitialConfirmation(Contract contract)
-    {
-        if (contract.Shop.BusinessLicense is null)
-            return Result.Failure("BusinessLicense is required");
-
-        return Result.Success();
-    }
+    public override Result<bool, Error> CanChangeNeedToBeCorrect() => true;
 }

@@ -1,4 +1,5 @@
 ﻿using CSharpFunctionalExtensions;
+using System.Text.RegularExpressions;
 
 namespace MMSApplications.Domain.SharedKernel.ValueObjects
 {
@@ -17,7 +18,7 @@ namespace MMSApplications.Domain.SharedKernel.ValueObjects
             if (value is null)
                 return Errors.General.ValueIsRequired("cell phone number is required");
 
-            if (System.Text.RegularExpressions.Regex.IsMatch(value, RegularExpression) == false)
+            if (Regex.IsMatch(value, RegularExpression) == false)
                 return Errors.General.ValueIsInvalid();
 
             return new CellPhoneNumber(value);

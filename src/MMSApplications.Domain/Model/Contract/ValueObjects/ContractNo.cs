@@ -1,33 +1,38 @@
 ﻿using CSharpFunctionalExtensions;
 using System.Text.RegularExpressions;
 
-namespace MMSApplications.Domain.Model.Contract.ValueObjects
+namespace MMSApplications.Domain.Model.Contract.ValueObjects;
+
+public class ContractNo : ValueObject
 {
-    public class ContractNo : ValueObject
+    #region Constant(s)
+    public const string DigitOrDash = @"[\d-]+";
+    public const int MinLength = 6;
+    public const int MaxLength = 50;
+    #endregion /Constant(s)
+
+    public static Result<ContractNo, Error> Create(string value)
     {
-        public const string DigitOrDash = @"[\d-]+";
-        protected override IEnumerable<object?> GetEqualityComponents()
+        if (value.Length < MinLength ||
+            value.Length > MaxLength ||
+            Regex.IsMatch(value, DigitOrDash) == false)
         {
-            yield return Value;
-        }
-        private ContractNo(string value)
-        {
-            Value = value;
+            return Errors.General.ValueIsInvalid();
         }
 
-        public static Result<ContractNo, Error> Create(string value)
-        {
-            if (value.Length < 6)
-            {
-                return Errors.General.InvalidLength();
-            }
-            if (!Regex.IsMatch(value, DigitOrDash))
-            {
-                return Errors.General.ValueIsInvalid();
-            }
-
-            return new ContractNo(value);
-        }
-        public string Value { get; set; }
+        return new ContractNo(value);
     }
+
+    private ContractNo(string value)
+    {
+        Value = value;
+    }
+
+    protected override IEnumerable<object?> GetEqualityComponents()
+    {
+        yield return Value;
+    }
+
+    public string Value { get; set; }
+
 }
