@@ -1,5 +1,4 @@
 ﻿using CSharpFunctionalExtensions;
-using MMSApplications.Domain.Model.Contract;
 
 namespace MMSApplications.Domain;
 
@@ -22,6 +21,11 @@ public sealed class Error : ValueObject
 
 public static class Errors
 {
+    public static class Contract
+    {
+        public static Error StateCannotBeChanged() =>
+            new Error("state.cannot.be.changed", "state cannot be changed");
+    }
 
     public static class CellPhoneNumber
     {

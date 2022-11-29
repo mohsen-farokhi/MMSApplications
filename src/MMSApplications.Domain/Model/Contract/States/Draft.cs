@@ -7,13 +7,13 @@ namespace MMSApplications.Domain.Model.Contract.States;
 /// </summary>
 public class Draft : ContractState
 {
-    public override Result CanChangeNeedToBeCorrect() => Result.Success();
-    public override Result CanChangeToInitialConfirmation(Contract contract)
+    public override Result<bool, Error> CanChangeNeedToBeCorrect() => true;
+    public override Result<bool, Error> CanChangeToInitialConfirmation(Contract contract)
     {
         if (contract.Shop.BusinessLicense is null)
-            return Result.Failure("BusinessLicense is required");
+            return Errors.General.ValueIsRequired("BusinessLicense");
 
-        return Result.Success();
+        return true;
     }
 
 }

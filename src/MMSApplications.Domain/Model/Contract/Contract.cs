@@ -8,39 +8,43 @@ namespace MMSApplications.Domain.Model.Contract;
 
 public class Contract : AggregateRoot<long>
 {
-    public static Result<Contract> Create
+    public static Result<Contract, Error> Create
         (Merchant merchant, AccountInfo accountInfo,
         ContractNo contractNo, Shop shop)
     {
         if (merchant is null)
-            return Result.Failure<Contract>("Merchant is required");
+            return Errors.General.ValueIsRequired("Merchant");
 
         if (accountInfo is null)
-            return Result.Failure<Contract>("AccountInfo is required");
+            return Errors.General.ValueIsRequired("AccountInfo");
 
         if (contractNo is null)
-            return Result.Failure<Contract>("ContractNo is required");
+            return Errors.General.ValueIsRequired("ContractNo");
 
         if (shop is null)
-            return Result.Failure<Contract>("Shop is required");
+            return Errors.General.ValueIsRequired("Shop");
 
         return new Contract(merchant, accountInfo, contractNo, shop);
     }
 
-    public Result<Contract> Complete
+    public Result<Contract, Error> Complete
         (Merchant merchant, AccountInfo accountInfo,
         ContractNo contractNo, Shop shop)
     {
+        // **************************************************
         var draftResult =
             Create(merchant, accountInfo, contractNo, shop);
 
         if (draftResult.IsFailure)
             return draftResult;
+        // **************************************************
 
-        var result = CanInitialConfirmation();
+        // **************************************************
+        var canInitialResult = CanInitialConfirmation();
 
-        if (result.IsFailure)
-            return Result.Failure<Contract>(result.Error);
+        if (canInitialResult.IsFailure)
+            return canInitialResult.Error;
+        // **************************************************
 
         InitialConfirmation();
 
@@ -86,14 +90,14 @@ public class Contract : AggregateRoot<long>
         }
     }
 
-    private Result CanInitialConfirmation()
+    private Result<bool, Error> CanInitialConfirmation()
     {
         var result = State.CanChangeToInitialConfirmation(this);
 
         if (result.IsFailure)
             return result;
 
-        return Result.Success();
+        return true;
     }
 
     private void InitialConfirmation()
@@ -101,7 +105,7 @@ public class Contract : AggregateRoot<long>
         var result = CanInitialConfirmation();
 
         if (result.IsFailure)
-            throw new Exception(result.Error);
+            throw new Exception(result.Error.Message);
 
         State = new InitialConfirmation();
         Causes(new ChangedToInitialConfirmation(Id));

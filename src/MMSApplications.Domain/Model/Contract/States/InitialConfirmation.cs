@@ -7,5 +7,5 @@ namespace MMSApplications.Domain.Model.Contract.States;
 /// </summary>
 public class InitialConfirmation : ContractState
 {
-    public override Result CanChangeNeedToBeCorrect() => Result.Success();
+    public override Result<bool, Error> CanChangeNeedToBeCorrect() => true;
 }

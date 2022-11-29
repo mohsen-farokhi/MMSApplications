@@ -7,5 +7,5 @@ namespace MMSApplications.Domain.Model.Contract.States;
 /// </summary>
 public class IsDefined : ContractState
 {
-    public override Result CanChangeToSerialAssignment() => Result.Success();
+    public override Result<bool, Error> CanChangeToSerialAssignment() => true;
 }

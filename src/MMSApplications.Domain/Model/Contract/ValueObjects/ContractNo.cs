@@ -11,13 +11,13 @@ public class ContractNo : ValueObject
     public const int MaxLength = 50;
     #endregion /Constant(s)
 
-    public static Result<ContractNo> Create(string value)
+    public static Result<ContractNo, Error> Create(string value)
     {
         if (value.Length < MinLength ||
             value.Length > MaxLength ||
             Regex.IsMatch(value, DigitOrDash) == false)
         {
-            return Result.Failure<ContractNo>("Value is invalid");
+            return Errors.General.ValueIsInvalid();
         }
 
         return new ContractNo(value);

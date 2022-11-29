@@ -4,9 +4,9 @@ namespace MMSApplications.Domain.Model.Contract.States;
 
 public abstract class ContractState
 {
-    public virtual Result CanChangeNeedToBeCorrect() => Result.Failure("state cannot be changed");
-    public virtual Result CanChangeToInitialConfirmation(Contract contract) => Result.Failure("state cannot be changed");
-    public virtual Result CanChangeToMarketingConfirmation() => Result.Failure("state cannot be changed");
-    public virtual Result CanChangeToIsDefined() => Result.Failure("state cannot be changed");
-    public virtual Result CanChangeToSerialAssignment() => Result.Failure("state cannot be changed");
+    public virtual Result<bool, Error> CanChangeNeedToBeCorrect() => Errors.Contract.StateCannotBeChanged();
+    public virtual Result<bool, Error> CanChangeToInitialConfirmation(Contract contract) => Errors.Contract.StateCannotBeChanged();
+    public virtual Result<bool, Error> CanChangeToMarketingConfirmation() => Errors.Contract.StateCannotBeChanged();
+    public virtual Result<bool, Error> CanChangeToIsDefined() => Errors.Contract.StateCannotBeChanged();
+    public virtual Result<bool, Error> CanChangeToSerialAssignment() => Errors.Contract.StateCannotBeChanged();
 }

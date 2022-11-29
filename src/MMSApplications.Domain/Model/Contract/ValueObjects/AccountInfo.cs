@@ -12,15 +12,12 @@ public class AccountInfo : ValueObject
     public const string IBanRegularExpression = @"^(?=.{24}$)[0-9]*$";
     #endregion /Constant(s)
 
-    public static Result<AccountInfo> Create(string value)
+    public static Result<AccountInfo, Error> Create(string value)
     {
         value = Framework.Core.String.Fix(value);
 
-        if (value is null ||
-            Regex.IsMatch(value, AccountRegularExpression) == false)
-        {
-            return Result.Failure<AccountInfo>("Value is invalid");
-        }
+        if (value is null || Regex.IsMatch(value, AccountRegularExpression) == false)
+            return Errors.General.ValueIsInvalid();
 
         try
         {
@@ -28,11 +25,11 @@ public class AccountInfo : ValueObject
         }
         catch
         {
-            return Result.Failure<AccountInfo>("account is not correct");
+            return Errors.General.ValueIsInvalid();
         }
 
         if (Regex.IsMatch(value, IBanRegularExpression) == false)
-            return Result.Failure<AccountInfo>("iban format is not correct");
+            return Errors.General.ValueIsInvalid();
 
         var bank = Bank.From(int.Parse(value.Substring(3, 2)));
 

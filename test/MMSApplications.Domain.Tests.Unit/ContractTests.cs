@@ -12,9 +12,9 @@ public class ContractTests
     {
         //https://enterprisecraftsmanship.com/posts/functional-c-handling-failures-input-errors/
 
-        var cellPhoneNumber = CellPhoneNumber.Create("09120717168").Value;
+        var cellPhoneNumber = CellPhoneNumber.Create("09120717168");
         var accountInfo = AccountInfo.Create("0200111447003");
-        var merchant = RealMerchant.Create("firstName", "lastName", cellPhoneNumber, DateTime.Now.AddYears(-30).Date);
+        var merchant = RealMerchant.Create("firstName", "lastName", cellPhoneNumber.Value, DateTime.Now.AddYears(-30).Date);
         var contractNo = ContractNo.Create("123456");
 
         var shop = Shop.Create
