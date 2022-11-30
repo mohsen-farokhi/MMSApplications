@@ -11,9 +11,9 @@ public class Terminal : AggregateRoot<long>
     #endregion /Constant(s)
 
     public static Result<Terminal, Error> Create
-        (long? contractId, string merchantNo, string terminalNo)
+        (long contractId, string merchantNo, string terminalNo)
     {
-        if (contractId.HasValue == false)
+        if (contractId <= 0)
             return Errors.General.ValueIsRequired("ContractId");
 
         // **************************************************
@@ -25,8 +25,6 @@ public class Terminal : AggregateRoot<long>
         if (merchantNo.Length > MerchantNoMaxLength)
             return Errors.General.InvalidLength("MerchantNo");
         // **************************************************
-
-        // **************************************************
         terminalNo = Framework.Core.String.Fix(terminalNo);
 
         if (terminalNo is null)
@@ -36,10 +34,12 @@ public class Terminal : AggregateRoot<long>
             return Errors.General.InvalidLength("TerminalNo");
         // **************************************************
 
-        return new Terminal(contractId.Value, merchantNo, terminalNo);
+        // **************************************************
+
+        return new Terminal(contractId, merchantNo,terminalNo);
     }
 
-    private Terminal(long contractId, string merchantNo, string terminalNo)
+    private Terminal(long contractId, string merchantNo,string terminalNo)
     {
         ContractId = contractId;
         MerchantNo = merchantNo;
@@ -50,7 +50,23 @@ public class Terminal : AggregateRoot<long>
     {
     }
 
+    public Result<bool, Error> CanTakhsis(string serial)
+    {
+
+
+        return true;
+    }
+    public void Takhsis(string serialNo)
+    {
+        var check = CanTakhsis(serialNo);
+        if (check.IsFailure)
+            throw new InvalidOperationException(check.Error.Message);
+        SerialNo = serialNo;
+
+    }
+
     public long ContractId { get; private set; }
     public string MerchantNo { get; private set; }
     public string TerminalNo { get; private set; }
+    public string SerialNo { get; private set; }
 }
