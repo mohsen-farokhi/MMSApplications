@@ -6,10 +6,13 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 public class MerchantContainer
 {
     private MerchantType _type;
-    private CellPhoneNumber _cellPhoneNumber;
-    private string _firstName;
-    private string _lastName;
+    private Name _firstName;
+    private Name _lastName;
     private DateTime _birthDate;
+    private string _enFirstName;
+    private string _enLastName;
+    private string _fatherName;
+    private string _enFatherName;
 
     public Merchant Merchant
     {
@@ -18,12 +21,13 @@ public class MerchantContainer
             switch (_type)
             {
                 case MerchantType.Real:
-                    return RealMerchant.Create
-                        (_firstName, _lastName, _cellPhoneNumber, _birthDate).Value;
+                    return ActualMerchant.Create
+                        (_firstName, _lastName, _birthDate, _enFirstName,
+                        _enLastName, _fatherName, _enFatherName).Value;
 
                 case MerchantType.Legal:
                     return LegalMerchant.Create
-                        (_firstName, _lastName, _cellPhoneNumber).Value;
+                        (_firstName, _lastName, _enFirstName, _enLastName).Value;
 
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -33,10 +37,9 @@ public class MerchantContainer
         {
             switch (value)
             {
-                case RealMerchant realMerchant:
+                case ActualMerchant realMerchant:
                     _firstName = realMerchant.FirstName;
                     _lastName = realMerchant.LastName;
-                    _cellPhoneNumber = realMerchant.CellPhoneNumber;
                     _birthDate = realMerchant.BirthDate;
                     _type = MerchantType.Real;
                     break;
@@ -44,7 +47,6 @@ public class MerchantContainer
                 case LegalMerchant legalMerchant:
                     _firstName = legalMerchant.FirstName;
                     _lastName = legalMerchant.LastName;
-                    _cellPhoneNumber = legalMerchant.CellPhoneNumber;
                     _type = MerchantType.Legal;
                     break;
             }

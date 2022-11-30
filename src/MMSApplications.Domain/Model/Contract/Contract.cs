@@ -90,6 +90,36 @@ public class Contract : AggregateRoot<long>
         }
     }
 
+    public void WaitingForTheDefinition()
+    {
+        if (State.CanChangeToWaitingForTheDefinition().IsSuccess)
+        {
+            State = new WaitingForTheDefinition();
+            Causes(new ChangedToWaitingForTheDefinition(Id));
+        }
+    }
+
+    public void DefinitionInSwitch()
+    {   //via psp agent
+        State = new Defined();
+        Causes(new ChangedToDefinitionInSwitch(Id));
+    }
+
+    public void SerialAssignment()
+    {
+        if (State.CanChangeToSerialAssignment().IsSuccess)
+        {
+            State = new SerialAssignment();
+            Causes(new ChangedToSerialAssignment(Id));
+        }
+    }
+
+    public void Install()
+    {   //via pos transaction
+        State = new Installed();
+        Causes(new ChangedToInstall(Id));
+    }
+
     private Result<bool, Error> CanInitialConfirmation()
     {
         var result = State.CanChangeToInitialConfirmation(this);
@@ -110,4 +140,5 @@ public class Contract : AggregateRoot<long>
         State = new InitialConfirmation();
         Causes(new ChangedToInitialConfirmation(Id));
     }
+
 }

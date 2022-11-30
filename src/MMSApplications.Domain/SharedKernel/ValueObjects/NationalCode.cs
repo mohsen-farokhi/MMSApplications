@@ -1,45 +1,44 @@
 ﻿using CSharpFunctionalExtensions;
 
-namespace MMSApplications.Domain.SharedKernel.ValueObjects
+namespace MMSApplications.Domain.SharedKernel.ValueObjects;
+
+public class NationalCode : ValueObject
 {
-    public class NationalCode : ValueObject
+    #region Constant(s)
+    public const int FixLength = 10;
+    #endregion /Constant(s)
+
+    public static Result<NationalCode, Error> Create(string value)
     {
-        #region Constant(s)
-        public const int FixLength = 10;
-        #endregion /Constant(s)
+        value = Framework.Core.String.Fix(text: value);
 
-        public static Result<NationalCode, Error> Create(string value)
-        {
-            value = Framework.Core.String.Fix(text: value);
+        if (value is null)
+            return Errors.General.ValueIsRequired();
 
-            if (value is null)
-                return Errors.General.ValueIsRequired();
+        if (value.Length != 10)
+            return Errors.General.ValueIsInvalid();
 
-            if (value.Length != 10)
-                return Errors.General.ValueIsInvalid();
+        return new NationalCode(value);
+    }
 
-            return new NationalCode(value);
-        }
+    private NationalCode()
+    {
+    }
 
-        private NationalCode()
-        {
-        }
+    private NationalCode(string value)
+    {
+        Value = value;
+    }
 
-        private NationalCode(string value)
-        {
-            Value = value;
-        }
+    public string Value { get; private set; }
 
-        public string Value { get; private set; }
+    protected override IEnumerable<object> GetEqualityComponents()
+    {
+        yield return Value;
+    }
 
-        protected override IEnumerable<object> GetEqualityComponents()
-        {
-            yield return Value;
-        }
-
-        public override string ToString()
-        {
-            return Value;
-        }
+    public override string ToString()
+    {
+        return Value;
     }
 }

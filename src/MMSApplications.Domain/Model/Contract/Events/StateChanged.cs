@@ -2,7 +2,7 @@
 
 namespace MMSApplications.Domain.Model.Contract.Events;
 
-public class StateChanged : DomainEvent
+internal class StateChanged : DomainEvent
 {
     public StateChanged(long contractId)
     {

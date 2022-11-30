@@ -3,60 +3,85 @@ using MMSApplications.Domain.SharedKernel.ValueObjects;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 
-public class RealMerchant : Merchant
+public class ActualMerchant : Merchant
 {
-    public static Result<RealMerchant, Error> Create
-        (string firstName, string lastName,
-        CellPhoneNumber cellPhoneNumber, DateTime? birthDate)
+    public static Result<ActualMerchant, Error> Create
+        (Name firstName, Name lastName, DateTime? birthDate,
+        string? enFirstName, string? enLastName,
+        string? fatherName, string? enFatherName)
     {
-        // **************************************************
-        firstName = Framework.Core.String.Fix(firstName);
-
         if (firstName is null)
             return Errors.General.ValueIsRequired("FirstName");
-
-        if (firstName.Length > FirstNameMaxLength)
-            return Errors.General.InvalidLength("FirstName");
-        // **************************************************
-
-        // **************************************************
-        lastName = Framework.Core.String.Fix(lastName);
 
         if (lastName is null)
             return Errors.General.ValueIsRequired("LastName");
 
-        if (lastName.Length > LastNameMaxLength)
-            return Errors.General.InvalidLength("LastName");
-        // **************************************************
-
-        if (cellPhoneNumber is null)
-            return Errors.General.ValueIsRequired("CellPhoneNumber");
-
         if (birthDate.HasValue == false)
             return Errors.General.ValueIsRequired("BirthDate");
 
-        return new RealMerchant
-            (firstName, lastName, cellPhoneNumber, birthDate.Value);
+        // **************************************************
+        fatherName = Framework.Core.String.Fix(fatherName);
+
+        if (fatherName?.Length > Name.MaxLength)
+            return Errors.General.InvalidLength("FatherName");
+        // **************************************************
+
+        // **************************************************
+        enFatherName = Framework.Core.String.Fix(enFatherName);
+
+        if (enFatherName?.Length > Name.MaxLength)
+            return Errors.General.InvalidLength("EnFatherName");
+        // **************************************************
+
+        // **************************************************
+        enFirstName = Framework.Core.String.Fix(enFirstName);
+
+        if (enFirstName?.Length > Name.MaxLength)
+            return Errors.General.InvalidLength("EnFirstName");
+        // **************************************************
+
+        // **************************************************
+        enLastName = Framework.Core.String.Fix(enLastName);
+
+        if (enLastName?.Length > Name.MaxLength)
+            return Errors.General.InvalidLength("EnLastName");
+        // **************************************************
+
+        return new ActualMerchant
+            (firstName, lastName, birthDate.Value,
+            fatherName, enFatherName, enFirstName, enLastName);
     }
 
-    private RealMerchant
-        (string firstName, string lastName, CellPhoneNumber cellPhoneNumber, DateTime birthDate) :
-        base(firstName, lastName, cellPhoneNumber)
+    private ActualMerchant
+        (Name firstName, Name lastName, DateTime birthDate,
+        string? enFirstName, string? enLastName,
+        string? fatherName, string? enFatherName) :
+        base(firstName, lastName, enFirstName, enLastName)
     {
         BirthDate = birthDate;
+        FatherName = fatherName;
+        EnFatherName = enFatherName;
     }
 
-    private RealMerchant()
+    private ActualMerchant()
     {
+    }
+
+    public ActualMerchant(DateTime birthDate, string? fatherName, string? enFatherName)
+    {
+        BirthDate = birthDate;
+        FatherName = fatherName;
+        EnFatherName = enFatherName;
     }
 
     public DateTime BirthDate { get; private set; }
+    public string? FatherName { get; private set; }
+    public string? EnFatherName { get; private set; }
 
     protected override IEnumerable<object> GetEqualityComponents()
     {
         yield return FirstName;
         yield return LastName;
-        yield return CellPhoneNumber;
         yield return BirthDate;
     }
 }

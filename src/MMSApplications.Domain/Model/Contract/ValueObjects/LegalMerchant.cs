@@ -6,38 +6,36 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 public class LegalMerchant : Merchant
 {
     public static Result<LegalMerchant, Error> Create
-        (string firstName, string lastName, CellPhoneNumber cellPhoneNumber)
+        (Name firstName, Name lastName, 
+        string? enFirstName, string? enLastName)
     {
-        // **************************************************
-        firstName = Framework.Core.String.Fix(firstName);
-
         if (firstName is null)
             return Errors.General.ValueIsRequired("FirstName");
-
-        if (firstName.Length > FirstNameMaxLength)
-            return Errors.General.InvalidLength("FirstName");
-        // **************************************************
-
-        // **************************************************
-        lastName = Framework.Core.String.Fix(lastName);
 
         if (lastName is null)
             return Errors.General.ValueIsRequired("LastName");
 
-        if (lastName.Length > LastNameMaxLength)
-            return Errors.General.InvalidLength("LastName");
+        // **************************************************
+        enFirstName = Framework.Core.String.Fix(enFirstName);
+
+        if (enFirstName?.Length > Name.MaxLength)
+            return Errors.General.InvalidLength("EnFirstName");
         // **************************************************
 
-        if (cellPhoneNumber is null)
-            return Errors.General.ValueIsRequired("CellPhoneNumber");
+        // **************************************************
+        enLastName = Framework.Core.String.Fix(enLastName);
+
+        if (enLastName?.Length > Name.MaxLength)
+            return Errors.General.InvalidLength("EnLastName");
+        // **************************************************
 
         return new LegalMerchant
-            (firstName, lastName, cellPhoneNumber);
+            (firstName, lastName, enFirstName, enLastName);
     }
 
     private LegalMerchant
-        (string firstName, string lastName, CellPhoneNumber cellPhoneNumber) :
-         base(firstName, lastName, cellPhoneNumber)
+        (Name firstName, Name lastName, string? enFirstName, string? enLastName) :
+         base(firstName, lastName, enFirstName, enLastName)
     {
     }
 
@@ -49,7 +47,6 @@ public class LegalMerchant : Merchant
     {
         yield return FirstName;
         yield return LastName;
-        yield return CellPhoneNumber;
     }
 
 }
