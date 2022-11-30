@@ -1,5 +1,7 @@
 ﻿using CSharpFunctionalExtensions;
 using Framework.Domain;
+using MMSApplications.Domain.Model.Terminal.Events;
+using MMSApplications.Domain.Model.Terminal.States;
 
 namespace MMSApplications.Domain.Model.Terminal;
 
@@ -36,14 +38,15 @@ public class Terminal : AggregateRoot<long>
 
         // **************************************************
 
-        return new Terminal(contractId, merchantNo,terminalNo);
+        return new Terminal(contractId, merchantNo, terminalNo);
     }
 
-    private Terminal(long contractId, string merchantNo,string terminalNo)
+    private Terminal(long contractId, string merchantNo, string terminalNo)
     {
         ContractId = contractId;
         MerchantNo = merchantNo;
         TerminalNo = terminalNo;
+        CurrentState = new DefinedState();
     }
 
     private Terminal()
@@ -52,9 +55,8 @@ public class Terminal : AggregateRoot<long>
 
     public Result<bool, Error> CanTakhsis(string serial)
     {
-
-
-        return true;
+        var check = CurrentState.CanChangeToTakhsis(this);
+        return check.IsFailure ? check : true;
     }
     public void Takhsis(string serialNo)
     {
@@ -62,11 +64,41 @@ public class Terminal : AggregateRoot<long>
         if (check.IsFailure)
             throw new InvalidOperationException(check.Error.Message);
         SerialNo = serialNo;
-
+        CurrentState = new TakhsisState();
+        Causes(new SerialNoHasBeenAssignedEvent(Id, serialNo));
     }
 
+    public Result<bool, Error> CanNasb()
+    {
+        var check = CurrentState.CanChangeToNasb(this);
+        return check.IsFailure ? check : true;
+    }
+    public void Nasb()
+    {
+        var check = CanNasb();
+        if (check.IsFailure)
+            throw new InvalidOperationException(check.Error.Message);
+        CurrentState = new NasbState();
+        Causes(new TerminalHasChangedToNasbEvent(Id));
+    }
+    public Result<bool, Error> CanJamAavary()
+    {
+        var check = CurrentState.CanChangeToJamAavary(this);
+        return check.IsFailure ? check : true;
+    }
+    public void JamAavary()
+    {
+        var check = CanJamAavary();
+        if (check.IsFailure)
+            throw new InvalidOperationException(check.Error.Message);
+        CurrentState = new JamAavaryState();
+        Causes(new TerminalHasChangedToJamAavaryEvent(Id));
+    }
+    public TerminalState CurrentState { get;private set; }
     public long ContractId { get; private set; }
     public string MerchantNo { get; private set; }
     public string TerminalNo { get; private set; }
     public string SerialNo { get; private set; }
+
+ 
 }

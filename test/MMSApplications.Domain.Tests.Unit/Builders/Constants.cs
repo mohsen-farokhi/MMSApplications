@@ -39,4 +39,9 @@ internal class Constants
         public const string AccountInfo = "0200111447003";
         public const string ContractNo = "123456789";
     }
+
+    public static class Terminal
+    {
+        public const string SerialNo = "213132131";
+    }
 }

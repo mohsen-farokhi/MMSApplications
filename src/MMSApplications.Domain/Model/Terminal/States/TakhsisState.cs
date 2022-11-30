@@ -1,6 +1,11 @@
-﻿namespace MMSApplications.Domain.Model.Terminal.States;
+﻿using CSharpFunctionalExtensions;
 
-public class TakhsisState : ContractState
+namespace MMSApplications.Domain.Model.Terminal.States;
+
+public class TakhsisState : TerminalState
 {
-
+    public override Result<bool, Error> CanChangeToNasb(Terminal terminal)
+    {
+        return true;
+    }
 }
