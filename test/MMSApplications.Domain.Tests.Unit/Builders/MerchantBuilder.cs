@@ -11,7 +11,11 @@ internal class MerchantBuilder
             (firstName: Name.Create(Constants.Merchant.FirstName).Value,
             lastName: Name.Create(Constants.Merchant.LastName).Value,
             enFirstName: Constants.Merchant.EnFirstName,
-            enLastName: Constants.Merchant.EnLastName).Value;
+            enLastName: Constants.Merchant.EnLastName,
+            nationalCode: NationalCode.Create(Constants.Merchant.NationalCode).Value,
+            birthDate: Constants.Merchant.BirthDate,
+            fatherName: Constants.Merchant.FatherName,
+            enFatherName: Constants.Merchant.EnFatherName).Value;
     }
 
     public ActualMerchant BuildOfActual()
@@ -19,9 +23,10 @@ internal class MerchantBuilder
         return ActualMerchant.Create
             (firstName: Name.Create(Constants.Merchant.FirstName).Value,
             lastName: Name.Create(Constants.Merchant.LastName).Value,
-            birthDate: DateTime.Now.AddYears(30),
             enFirstName: Constants.Merchant.EnFirstName,
             enLastName: Constants.Merchant.EnLastName,
+            nationalCode: NationalCode.Create(Constants.Merchant.NationalCode).Value,
+            birthDate: Constants.Merchant.BirthDate,
             fatherName: Constants.Merchant.FatherName,
             enFatherName: Constants.Merchant.EnFatherName).Value;
     }

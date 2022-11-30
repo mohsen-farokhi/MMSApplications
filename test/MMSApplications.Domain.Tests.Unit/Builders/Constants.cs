@@ -32,6 +32,8 @@ internal class Constants
         public const string EnLastName = "EnLastName";
         public const string FatherName = "FatherName";
         public const string EnFatherName = "EnFatherName";
+        public const string NationalCode = "0550000933";
+        public static DateTime BirthDate = DateTime.Now.AddYears(-30);
     }
 
     public static class Contract

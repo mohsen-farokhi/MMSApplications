@@ -8,11 +8,12 @@ public class MerchantContainer
     private MerchantType _type;
     private Name _firstName;
     private Name _lastName;
-    private DateTime _birthDate;
-    private string _enFirstName;
-    private string _enLastName;
-    private string _fatherName;
-    private string _enFatherName;
+    private DateTime? _birthDate;
+    private NationalCode _nationalCode;
+    private string? _enFirstName;
+    private string? _enLastName;
+    private string? _fatherName;
+    private string? _enFatherName;
 
     public Merchant Merchant
     {
@@ -20,14 +21,15 @@ public class MerchantContainer
         {
             switch (_type)
             {
-                case MerchantType.Real:
+                case MerchantType.Actual:
                     return ActualMerchant.Create
-                        (_firstName, _lastName, _birthDate, _enFirstName,
-                        _enLastName, _fatherName, _enFatherName).Value;
+                        (_firstName, _lastName, _enFirstName, _enLastName,
+                        _nationalCode, _birthDate, _fatherName, _enFatherName).Value;
 
                 case MerchantType.Legal:
                     return LegalMerchant.Create
-                        (_firstName, _lastName, _enFirstName, _enLastName).Value;
+                        (_firstName, _lastName, _enFirstName, _enLastName,
+                        _nationalCode, _birthDate, _fatherName, _enFatherName).Value;
 
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -37,16 +39,27 @@ public class MerchantContainer
         {
             switch (value)
             {
-                case ActualMerchant realMerchant:
-                    _firstName = realMerchant.FirstName;
-                    _lastName = realMerchant.LastName;
-                    _birthDate = realMerchant.BirthDate;
-                    _type = MerchantType.Real;
+                case ActualMerchant actualMerchant:
+                    _firstName = actualMerchant.FirstName;
+                    _lastName = actualMerchant.LastName;
+                    _birthDate = actualMerchant.BirthDate;
+                    _nationalCode = actualMerchant.NationalCode;
+                    _enFirstName = actualMerchant.EnFirstName;
+                    _enLastName = actualMerchant.EnLastName;
+                    _fatherName = actualMerchant.FatherName;
+                    _enFatherName = actualMerchant.EnFatherName;
+                    _type = MerchantType.Actual;
                     break;
 
                 case LegalMerchant legalMerchant:
                     _firstName = legalMerchant.FirstName;
                     _lastName = legalMerchant.LastName;
+                    _birthDate = legalMerchant.BirthDate;
+                    _nationalCode = legalMerchant.NationalCode;
+                    _enFirstName = legalMerchant.EnFirstName;
+                    _enLastName = legalMerchant.EnLastName;
+                    _fatherName = legalMerchant.FatherName;
+                    _enFatherName = legalMerchant.EnFatherName;
                     _type = MerchantType.Legal;
                     break;
             }
@@ -56,6 +69,6 @@ public class MerchantContainer
 
 public enum MerchantType
 {
-    Real = 1,
+    Actual = 1,
     Legal = 2
 }

@@ -1,4 +1,5 @@
 using FluentAssertions;
+using MMSApplications.Domain.Model.Contract.ValueObjects;
 using MMSApplications.Domain.Tests.Unit.Builders;
 
 namespace MMSApplications.Domain.Tests.Unit;
