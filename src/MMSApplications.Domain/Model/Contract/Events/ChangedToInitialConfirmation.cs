@@ -1,6 +1,6 @@
 ﻿namespace MMSApplications.Domain.Model.Contract.Events;
 
-public class ChangedToInitialConfirmation : StateChanged
+internal class ChangedToInitialConfirmation : StateChanged
 {
     public ChangedToInitialConfirmation(long contractId) : base(contractId)
     {
