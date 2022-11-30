@@ -9,4 +9,5 @@ public abstract class ContractState
     public virtual Result<bool, Error> CanChangeToMarketingConfirmation() => Errors.Contract.StateCannotBeChanged();
     public virtual Result<bool, Error> CanChangeToIsDefined() => Errors.Contract.StateCannotBeChanged();
     public virtual Result<bool, Error> CanChangeToSerialAssignment() => Errors.Contract.StateCannotBeChanged();
+    public virtual Result<bool, Error> CanChangeToWaitingForTheDefinition() => Errors.Contract.StateCannotBeChanged();
 }
