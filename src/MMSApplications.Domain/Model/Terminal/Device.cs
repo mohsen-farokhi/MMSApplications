@@ -15,5 +15,10 @@ namespace MMSApplications.Domain.Model.Terminal
     public class Device : ValueObject
     {
         public bool IsHealthy { get; set; }
+
+        protected override IEnumerable<object> GetEqualityComponents()
+        {
+            throw new NotImplementedException();
+        }
     }
 }
