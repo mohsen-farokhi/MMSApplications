@@ -15,4 +15,8 @@
     <ProjectReference Include="..\..\Framework\src\Framework.Domain\Framework.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Model\Terminal\Events\" />
+  </ItemGroup>
+
 </Project>

@@ -8,4 +8,5 @@ namespace MMSApplications.Domain.Model.Contract.States;
 public class InitialConfirmation : ContractState
 {
     public override Result<bool, Error> CanChangeNeedToBeCorrect() => true;
+    public override Result<bool, Error> CanChangeToWaitingForTheDefinition() => true;
 }

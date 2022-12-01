@@ -1,36 +1,13 @@
 using FluentAssertions;
-using MMSApplications.Domain.Model.Contract;
-using MMSApplications.Domain.Model.Contract.ValueObjects;
-using MMSApplications.Domain.SharedKernel.ValueObjects;
+using MMSApplications.Domain.Tests.Unit.Builders;
 
 namespace MMSApplications.Domain.Tests.Unit;
 
 public class ContractTests
 {
     [Fact]
-    public void Test1()
+    public void Initial_with_constans_value()
     {
-        //https://enterprisecraftsmanship.com/posts/functional-c-handling-failures-input-errors/
-
-        var cellPhoneNumber = CellPhoneNumber.Create("09120717168");
-        var accountInfo = AccountInfo.Create("0200111447003");
-        var merchant = RealMerchant.Create("firstName", "lastName", cellPhoneNumber.Value, DateTime.Now.AddYears(-30).Date);
-        var contractNo = ContractNo.Create("123456");
-
-        var shop = Shop.Create
-            ("1234567",
-            NationalCode.Create("0550000933").Value,
-            Address.Create(PostalCode.Create("1234567890").Value, "address").Value,
-            ContactInfo.Create(CellPhoneNumber.Create("09120717168").Value, CellPhoneNumber.Create("09120717168").Value).Value,
-            "name", "enname");
-
-        var contract = Contract.Create(merchant: merchant.Value, accountInfo.Value, contractNo.Value, shop.Value).Value;
-
-        var realMerchant = (RealMerchant)contract.Merchant;
-
-        realMerchant.FirstName.Should().Be(merchant.Value.FirstName);
-        realMerchant.LastName.Should().Be(merchant.Value.LastName);
-        realMerchant.CellPhoneNumber.Should().Be(merchant.Value.CellPhoneNumber);
-        realMerchant.BirthDate.Should().Be(DateTime.Now.AddYears(-30).Date);
+        var contract = new ContractBuilder().Build();
     }
 }

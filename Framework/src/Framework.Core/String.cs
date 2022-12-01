@@ -6,14 +6,14 @@
         {
         }
 
-        public static string Fix(string text)
+        public static string Fix(string? text)
         {
             if (text is null)
             {
                 return null;
             }
 
-            text = text.Trim();
+            text = text?.Trim();
 
             if (text == string.Empty)
             {
