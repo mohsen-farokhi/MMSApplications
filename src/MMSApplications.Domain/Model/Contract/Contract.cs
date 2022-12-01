@@ -27,7 +27,7 @@ public class Contract : AggregateRoot<long>
         return new Contract(merchant, accountInfo, contractNo, shop);
     }
 
-    public Result<Contract, Error> Complete
+    public static Result<Contract, Error> Complete
         (Merchant merchant, AccountInfo accountInfo,
         ContractNo contractNo, Shop shop)
     {
@@ -39,16 +39,13 @@ public class Contract : AggregateRoot<long>
             return draftResult;
         // **************************************************
 
-        // **************************************************
-        var canInitialResult = CanInitialConfirmation();
+        if (shop.BusinessLicense is null)
+            return Errors.General.ValueIsRequired("BusinessLicense");
 
-        if (canInitialResult.IsFailure)
-            return canInitialResult.Error;
-        // **************************************************
-
-        InitialConfirmation();
-
-        return new Contract(merchant, accountInfo, contractNo, shop);
+        var contract = draftResult.Value;
+        contract.State = new InitialConfirmation();
+        
+        return contract;
     }
 
     private Contract
@@ -99,8 +96,8 @@ public class Contract : AggregateRoot<long>
         }
     }
 
-    public void DefinitionInSwitch()
-    {   //via psp agent
+    public void DefinitionInSwitch() // via psp agent
+    {   
         State = new Defined();
         Causes(new ChangedToDefinitionInSwitch(Id));
     }
@@ -114,31 +111,18 @@ public class Contract : AggregateRoot<long>
         }
     }
 
-    public void Install()
-    {   //via pos transaction
+    public void Install() // via pos transaction
+    {   
         State = new Installed();
         Causes(new ChangedToInstall(Id));
     }
 
-    private Result<bool, Error> CanInitialConfirmation()
+    public void InitialConfirmation()
     {
-        var result = State.CanChangeToInitialConfirmation(this);
-
-        if (result.IsFailure)
-            return result;
-
-        return true;
+        if (State.CanChangeToInitialConfirmation().IsSuccess)
+        {
+            State = new InitialConfirmation();
+            Causes(new ChangedToInitialConfirmation(Id));
+        }
     }
-
-    private void InitialConfirmation()
-    {
-        var result = CanInitialConfirmation();
-
-        if (result.IsFailure)
-            throw new Exception(result.Error.Message);
-
-        State = new InitialConfirmation();
-        Causes(new ChangedToInitialConfirmation(Id));
-    }
-
 }
