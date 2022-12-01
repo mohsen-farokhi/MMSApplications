@@ -52,10 +52,16 @@ public class Terminal : AggregateRoot<long>
 
     public Result<bool, Error> CanTakhsis(string serial)
     {
-
-
         return true;
     }
+    public void Assign(Device device)
+    {
+        if (device.IsHealthy)
+        {
+            //...
+        }
+    }
+
     public void Takhsis(string serialNo)
     {
         var check = CanTakhsis(serialNo);
