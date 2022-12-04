@@ -116,16 +116,16 @@ public class Shop : Entity<long>
     public Name EnName { get; private set; }
     public Name OwnerName { get; private set; }
     public Name OwnerLastName { get; private set; }
-    public string? ReceiptName { get; set; }
-    public string? Supporter { get; set; }
+    public string? ReceiptName { get; private set; }
+    public string? Supporter { get; private set; }
     public string BusinessLicense { get; private set; }
     public short BusinessTypeId { get; private set; }
     public short SubBusinessTypeId { get; private set; }
     public short ProjectTypeId { get; private set; }
     public int? PropertyTypeId { get; private set; }
     public int? SuggestedPSPTypeId { get; private set; }
-    public short GroupId { set; get; }
-    public NationalCode NationalCode { get; set; }
+    public short GroupId { get; private set; }
+    public NationalCode NationalCode { get; private set; }
     public Address Address { get; private set; }
     public ContactInfo ContactInfo { get; private set; }
 }

@@ -1,9 +1,12 @@
 ﻿using CSharpFunctionalExtensions;
+using MMSApplications.Domain.SharedKernel.ValueObjects;
 
 namespace MMSApplications.Domain;
 
 public sealed class Error : ValueObject
 {
+    private const string Separator = "||";
+
     public string Code { get; }
     public string Message { get; }
 
@@ -17,6 +20,26 @@ public sealed class Error : ValueObject
     {
         yield return Code;
     }
+
+    public string Serialize()
+    {
+        return $"{Code}{Separator}{Message}";
+    }
+
+    public static Error Deserialize(string serialized)
+    {
+        if (serialized == "A non-empty request body is required.")
+            return Errors.General.ValueIsRequired();
+
+        string[] data = serialized.Split
+            (new[] { Separator }, StringSplitOptions.RemoveEmptyEntries);
+
+        if (data.Length < 2)
+            throw new Exception($"Invalid error serialization: '{serialized}'");
+
+        return new Error(data[0], data[1]);
+    }
+
 }
 
 public static class Errors
@@ -44,8 +67,11 @@ public static class Errors
             return new Error("record.not.found", $"Record not found{forId}");
         }
 
-        public static Error ValueIsInvalid() =>
-            new Error("value.is.invalid", "Value is invalid");
+        public static Error ValueIsInvalid(string name = null)
+        {
+            string value = name == null ? "Value " : name + " ";
+            return new Error("value.is.invalid", $"{value} is required");
+        }
 
         public static Error ValueIsRequired(string name = null)
         {

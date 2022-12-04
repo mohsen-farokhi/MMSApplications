@@ -17,7 +17,7 @@ public class ContractNo : ValueObject
             value.Length > MaxLength ||
             Regex.IsMatch(value, DigitOrDash) == false)
         {
-            return Errors.General.ValueIsInvalid();
+            return Errors.General.ValueIsInvalid("ContractNo");
         }
 
         return new ContractNo(value);

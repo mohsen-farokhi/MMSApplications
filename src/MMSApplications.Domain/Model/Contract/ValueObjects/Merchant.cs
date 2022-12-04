@@ -77,7 +77,7 @@ public abstract class Merchant : ValueObject
     public Name LastName { get; private set; }
     public string? EnFirstName { get; private set; }
     public string? EnLastName { get; private set; }
-    public NationalCode NationalCode { get; set; }
+    public NationalCode NationalCode { get; private set; }
     public DateTime? BirthDate { get; private set; }
     public string? FatherName { get; private set; }
     public string? EnFatherName { get; private set; }

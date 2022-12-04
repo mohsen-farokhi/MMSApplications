@@ -18,7 +18,7 @@ public class Address : ValueObject
         value = Framework.Core.String.Fix(value);
 
         if (value is null)
-            return Errors.General.ValueIsRequired();
+            return Errors.General.ValueIsRequired("Address");
 
         if (value.Length > MaxLength)
             return Errors.General.InvalidLength(value);
