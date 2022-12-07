@@ -66,8 +66,13 @@ public class ContractBuilder
         if (_errors.Any() == false)
         {
             _legalMerchant = LegalMerchant.Create
-                (firstName.Value, lastName.Value, legalMerchant.EnFirstName, legalMerchant.EnLastName,
-                nationalCode.Value, legalMerchant.BirthDate, legalMerchant.FatherName, legalMerchant.EnFatherName);
+                (firstName.Value, lastName.Value,
+                legalMerchant.EnFirstName, legalMerchant.EnLastName,
+                nationalCode.Value, legalMerchant.BirthDate,
+                legalMerchant.FatherName, legalMerchant.EnFatherName,
+                legalMerchant.CorporationNationalId,
+                legalMerchant.RegistrationLocation, legalMerchant.RegistrationDate,
+                legalMerchant.CorporationName, legalMerchant.RegistrationLocation);
 
             if (_legalMerchant.IsFailure)
                 _errors.Add(_legalMerchant.Error);
@@ -106,12 +111,14 @@ public class ContractBuilder
 
         if (_errors.Any() == false)
         {
-            _legalMerchant = LegalMerchant.Create
-                (firstName.Value, lastName.Value, actualMerchant.EnFirstName, actualMerchant.EnLastName,
-                nationalCode.Value, actualMerchant.BirthDate, actualMerchant.FatherName, actualMerchant.EnFatherName);
+            _actualMerchant = ActualMerchant.Create
+                (firstName.Value, lastName.Value,
+                actualMerchant.EnFirstName, actualMerchant.EnLastName,
+                nationalCode.Value, actualMerchant.BirthDate,
+                actualMerchant.FatherName, actualMerchant.EnFatherName);
 
-            if (_legalMerchant.IsFailure)
-                _errors.Add(_legalMerchant.Error);
+            if (_actualMerchant.IsFailure)
+                _errors.Add(_actualMerchant.Error);
         }
 
         return this;
@@ -182,9 +189,11 @@ public class ContractBuilder
         if (_errors.Any() == false)
         {
             _shop = Shop.Create
-                (shop.BusinessLicense, nationalCode.Value, address.Value,
-                contactInfo.Value, name.Value, enName.Value, shop.BusinessTypeId, shop.SubBusinessTypeId,
-                ownerName.Value, ownerLastName.Value, shop.ReceiptName, shop.PropertyTypeId, shop.SuggestedPSPTypeId,
+                (shop.BusinessLicense, nationalCode.Value,
+                address.Value, contactInfo.Value, name.Value, enName.Value,
+                shop.BusinessTypeId, shop.SubBusinessTypeId,
+                ownerName.Value, ownerLastName.Value, shop.ReceiptName,
+                shop.PropertyTypeId, shop.SuggestedPSPTypeId,
                 shop.ProjectTypeId, shop.GroupId, shop.Supporter);
 
             if (_shop.IsFailure)
@@ -194,7 +203,7 @@ public class ContractBuilder
         return this;
     }
 
-    public Result<Contract, Error[]> Build()
+    public Result<Contract, Error[]> BuildOfDraft()
     {
         if (_errors.Any())
             return _errors.ToArray();
@@ -216,6 +225,41 @@ public class ContractBuilder
         else
         {
             var contract = Contract.Create
+                (_actualMerchant.Value, _accountInfo.Value,
+                _contractNo.Value, _shop.Value);
+
+            if (contract.IsFailure)
+            {
+                _errors.Add(contract.Error);
+                return _errors.ToArray();
+            }
+
+            return contract.Value;
+        }
+    }
+
+    public Result<Contract, Error[]> BuildOfComplete()
+    {
+        if (_errors.Any())
+            return _errors.ToArray();
+
+        if (_merchantType == MerchantType.Legal)
+        {
+            var contract = Contract.Complete
+                (_legalMerchant.Value, _accountInfo.Value,
+                _contractNo.Value, _shop.Value);
+
+            if (contract.IsFailure)
+            {
+                _errors.Add(contract.Error);
+                return _errors.ToArray();
+            }
+
+            return contract.Value;
+        }
+        else
+        {
+            var contract = Contract.Complete
                 (_actualMerchant.Value, _accountInfo.Value,
                 _contractNo.Value, _shop.Value);
 

@@ -1,9 +1,8 @@
-﻿namespace MMSApplications.Domain.Model.Contract.Events
+﻿namespace MMSApplications.Domain.Model.Contract.Events;
+
+public class ChangedToWaitingForTheDefinition : StateChanged
 {
-    internal class ChangedToWaitingForTheDefinition : StateChanged
+    public ChangedToWaitingForTheDefinition(long contractId) : base(contractId)
     {
-        public ChangedToWaitingForTheDefinition(long contractId) : base(contractId)
-        {
-        }
     }
 }

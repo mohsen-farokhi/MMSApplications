@@ -15,7 +15,12 @@ internal class MerchantBuilder
             nationalCode: NationalCode.Create(Constants.Merchant.NationalCode).Value,
             birthDate: Constants.Merchant.BirthDate,
             fatherName: Constants.Merchant.FatherName,
-            enFatherName: Constants.Merchant.EnFatherName).Value;
+            enFatherName: Constants.Merchant.EnFatherName,
+            corporationNationalId: Constants.Merchant.CorporationNationalId,
+            registrationNumber: Constants.Merchant.RegistrationNumber,
+            registrationDate: Constants.Merchant.RegistrationDate,
+            corporationName: Constants.Merchant.CorporationName,
+            registrationLocation: Constants.Merchant.RegistrationLocation).Value;
     }
 
     public ActualMerchant BuildOfActual()

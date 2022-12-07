@@ -6,7 +6,7 @@ namespace MMSApplications.Domain.Tests.Unit;
 public class ShopTests
 {
     [Fact]
-    public void Initial_with_constans_value()
+    public void Initialization_shop_with_constructor_values()
     {
         var shop = new ShopBuilder().Build();
 

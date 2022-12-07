@@ -16,10 +16,10 @@ namespace MMSApplications.Domain.SharedKernel.ValueObjects
             value = Framework.Core.String.Fix(value);
 
             if (value is null)
-                return Errors.General.ValueIsRequired("CellPhoneNumber");
+                return Errors.General.ValueIsRequired(nameof(CellPhoneNumber));
 
             if (Regex.IsMatch(value, RegularExpression) == false)
-                return Errors.General.ValueIsInvalid("CellPhoneNumber");
+                return Errors.General.ValueIsInvalid(nameof(CellPhoneNumber));
 
             return new CellPhoneNumber(value);
         }

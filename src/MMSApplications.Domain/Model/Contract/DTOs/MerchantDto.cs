@@ -1,7 +1,4 @@
-﻿using MMSApplications.Domain.Model.Contract.ValueObjects;
-using MMSApplications.Domain.SharedKernel.ValueObjects;
-
-namespace MMSApplications.Domain.Model.Contract.DTOs
+﻿namespace MMSApplications.Domain.Model.Contract.DTOs
 {
     public class MerchantDto
     {
@@ -13,5 +10,11 @@ namespace MMSApplications.Domain.Model.Contract.DTOs
         public DateTime? BirthDate { get; set; }
         public string? FatherName { get; set; }
         public string? EnFatherName { get; set; }
+
+        public string? CorporationNationalId { get; set; }
+        public string? RegistrationNumber { get; set; }
+        public DateTime? RegistrationDate { get; set; }
+        public string? CorporationName { get; set; }
+        public string? RegistrationLocation { get; set; }
     }
 }

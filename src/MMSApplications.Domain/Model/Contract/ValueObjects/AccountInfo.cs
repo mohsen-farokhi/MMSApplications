@@ -17,7 +17,7 @@ public class AccountInfo : ValueObject
         value = Framework.Core.String.Fix(value);
 
         if (value is null || Regex.IsMatch(value, AccountRegularExpression) == false)
-            return Errors.General.ValueIsInvalid("AccountInfo");
+            return Errors.General.ValueIsInvalid(nameof(AccountInfo));
 
         try
         {
@@ -25,11 +25,11 @@ public class AccountInfo : ValueObject
         }
         catch
         {
-            return Errors.General.ValueIsInvalid("AccountInfo");
+            return Errors.General.ValueIsInvalid(nameof(AccountInfo));
         }
 
         if (Regex.IsMatch(value, IBanRegularExpression) == false)
-            return Errors.General.ValueIsInvalid("AccountInfo");
+            return Errors.General.ValueIsInvalid(nameof(AccountInfo));
 
         var bank = Bank.From(int.Parse(value.Substring(3, 2)));
 

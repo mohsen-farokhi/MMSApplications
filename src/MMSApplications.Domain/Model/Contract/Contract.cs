@@ -13,16 +13,16 @@ public class Contract : AggregateRoot<long>
         ContractNo contractNo, Shop shop)
     {
         if (merchant is null)
-            return Errors.General.ValueIsRequired("Merchant");
+            return Errors.General.ValueIsRequired(nameof(merchant));
 
         if (accountInfo is null)
-            return Errors.General.ValueIsRequired("AccountInfo");
+            return Errors.General.ValueIsRequired(nameof(accountInfo));
 
         if (contractNo is null)
-            return Errors.General.ValueIsRequired("ContractNo");
+            return Errors.General.ValueIsRequired(nameof(contractNo));
 
         if (shop is null)
-            return Errors.General.ValueIsRequired("Shop");
+            return Errors.General.ValueIsRequired(nameof(shop));
 
         return new Contract(merchant, accountInfo, contractNo, shop);
     }
@@ -40,11 +40,23 @@ public class Contract : AggregateRoot<long>
         // **************************************************
 
         if (shop.BusinessLicense is null)
-            return Errors.General.ValueIsRequired("BusinessLicense");
+            return Errors.General.ValueIsRequired(nameof(shop.BusinessLicense));
+
+        if (merchant.EnFirstName is null)
+            return Errors.General.ValueIsInvalid(nameof(merchant.EnFirstName));
+
+        if (merchant.EnLastName is null)
+            return Errors.General.ValueIsInvalid(nameof(merchant.EnLastName));
+
+        if (merchant.FatherName is null)
+            return Errors.General.ValueIsInvalid(nameof(merchant.FatherName));
+
+        if (merchant.EnFatherName is null)
+            return Errors.General.ValueIsInvalid(nameof(merchant.EnFatherName));
 
         var contract = draftResult.Value;
         contract.State = new InitialConfirmation();
-        
+
         return contract;
     }
 
@@ -59,7 +71,7 @@ public class Contract : AggregateRoot<long>
         Shop = shop;
     }
 
-    private Contract()
+    public Contract()
     {
     }
 
@@ -78,7 +90,7 @@ public class Contract : AggregateRoot<long>
         private set => _merchant.Merchant = value;
     }
 
-    public void NeedToBeCorrect()
+    public virtual void NeedToBeCorrect()
     {
         if (State.CanChangeNeedToBeCorrect().IsSuccess)
         {
@@ -97,7 +109,7 @@ public class Contract : AggregateRoot<long>
     }
 
     public void DefinitionInSwitch() // via psp agent
-    {   
+    {
         State = new Defined();
         Causes(new ChangedToDefinitionInSwitch(Id));
     }
@@ -112,7 +124,7 @@ public class Contract : AggregateRoot<long>
     }
 
     public void Install() // via pos transaction
-    {   
+    {
         State = new Installed();
         Causes(new ChangedToInstall(Id));
     }

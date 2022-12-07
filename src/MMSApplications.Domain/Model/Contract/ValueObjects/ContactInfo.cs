@@ -9,10 +9,10 @@ public class ContactInfo : ValueObject
         (CellPhoneNumber phoneNumber1, CellPhoneNumber phoneNumber2)
     {
         if (phoneNumber1 is null)
-            return Errors.General.ValueIsRequired("Phone Number 1");
+            return Errors.General.ValueIsRequired(nameof(phoneNumber1));
 
         if (phoneNumber2 is null)
-            return Errors.General.ValueIsRequired("Phone Number 2");
+            return Errors.General.ValueIsRequired(nameof(phoneNumber2));
 
         return new ContactInfo(phoneNumber1, phoneNumber2);
     }

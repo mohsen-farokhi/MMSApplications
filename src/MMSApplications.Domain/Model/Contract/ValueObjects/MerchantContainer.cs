@@ -15,6 +15,12 @@ public class MerchantContainer
     private string? _fatherName;
     private string? _enFatherName;
 
+    public string? _corporationNationalId;
+    public string? _registrationNumber;
+    public DateTime? _registrationDate;
+    public string? _corporationName;
+    public string? _registrationLocation;
+
     public Merchant Merchant
     {
         get
@@ -29,7 +35,9 @@ public class MerchantContainer
                 case MerchantType.Legal:
                     return LegalMerchant.Create
                         (_firstName, _lastName, _enFirstName, _enLastName,
-                        _nationalCode, _birthDate, _fatherName, _enFatherName).Value;
+                        _nationalCode, _birthDate, _fatherName, _enFatherName,
+                        _corporationNationalId, _registrationNumber, _registrationDate,
+                        _corporationName, _registrationLocation).Value;
 
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -60,6 +68,12 @@ public class MerchantContainer
                     _enLastName = legalMerchant.EnLastName;
                     _fatherName = legalMerchant.FatherName;
                     _enFatherName = legalMerchant.EnFatherName;
+
+                    _corporationNationalId = legalMerchant.CorporationNationalId;
+                    _registrationNumber = legalMerchant.RegistrationNumber;
+                    _registrationDate = legalMerchant.RegistrationDate;
+                    _corporationName = legalMerchant.CorporationNationalId;
+                    _registrationLocation = legalMerchant.RegistrationLocation;
                     _type = MerchantType.Legal;
                     break;
             }

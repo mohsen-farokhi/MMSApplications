@@ -12,43 +12,43 @@ public abstract class Merchant : ValueObject
         string? fatherName, string? enFatherName)
     {
         if (firstName is null)
-            return Errors.General.ValueIsRequired("FirstName");
+            return Errors.General.ValueIsRequired(nameof(firstName));
 
         if (lastName is null)
-            return Errors.General.ValueIsRequired("LastName");
+            return Errors.General.ValueIsRequired(nameof(lastName));
 
         if (birthDate.HasValue == false)
-            return Errors.General.ValueIsRequired("BirthDate");
+            return Errors.General.ValueIsRequired(nameof(birthDate));
 
         if (nationalCode is null)
-            return Errors.General.ValueIsRequired("NationalCode");
+            return Errors.General.ValueIsRequired(nameof(nationalCode));
 
         // **************************************************
         enFirstName = Framework.Core.String.Fix(enFirstName);
 
         if (enFirstName?.Length > Name.MaxLength)
-            return Errors.General.InvalidLength("EnFirstName");
+            return Errors.General.InvalidLength(nameof(enFirstName));
         // **************************************************
 
         // **************************************************
         enLastName = Framework.Core.String.Fix(enLastName);
 
         if (enLastName?.Length > Name.MaxLength)
-            return Errors.General.InvalidLength("EnLastName");
+            return Errors.General.InvalidLength(nameof(enLastName));
         // **************************************************
 
         // **************************************************
         fatherName = Framework.Core.String.Fix(fatherName);
 
         if (fatherName?.Length > Name.MaxLength)
-            return Errors.General.InvalidLength("FatherName");
+            return Errors.General.InvalidLength(nameof(fatherName));
         // **************************************************
 
         // **************************************************
         enFatherName = Framework.Core.String.Fix(enFatherName);
 
         if (enFatherName?.Length > Name.MaxLength)
-            return Errors.General.InvalidLength("EnFatherName");
+            return Errors.General.InvalidLength(nameof(enFatherName));
         // **************************************************
 
         return new Result<Error>();

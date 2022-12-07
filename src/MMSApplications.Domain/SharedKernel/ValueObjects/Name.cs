@@ -13,10 +13,10 @@ namespace MMSApplications.Domain.SharedKernel.ValueObjects
             value = Framework.Core.String.Fix(value);
 
             if (value is null)
-                return Errors.General.ValueIsRequired("Name");
+                return Errors.General.ValueIsRequired(nameof(Name));
 
             if (value.Length > MaxLength)
-                return Errors.General.InvalidLength("Name");
+                return Errors.General.InvalidLength(nameof(Name));
 
             return new Name(value);
         }

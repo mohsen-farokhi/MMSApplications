@@ -13,12 +13,12 @@ public class Address : ValueObject
         (PostalCode postalCode, string value)
     {
         if (postalCode is null)
-            return Errors.General.ValueIsRequired("PostalCode");
+            return Errors.General.ValueIsRequired(nameof(postalCode));
 
         value = Framework.Core.String.Fix(value);
 
         if (value is null)
-            return Errors.General.ValueIsRequired("Address");
+            return Errors.General.ValueIsRequired(nameof(Address));
 
         if (value.Length > MaxLength)
             return Errors.General.InvalidLength(value);

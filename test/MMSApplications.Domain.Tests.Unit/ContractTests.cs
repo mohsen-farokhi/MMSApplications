@@ -1,3 +1,6 @@
+using FluentAssertions;
+using MMSApplications.Domain.Model.Contract.Events;
+using MMSApplications.Domain.Model.Contract.States;
 using MMSApplications.Domain.Tests.Unit.Builders;
 
 namespace MMSApplications.Domain.Tests.Unit;
@@ -5,8 +8,95 @@ namespace MMSApplications.Domain.Tests.Unit;
 public class ContractTests
 {
     [Fact]
-    public void Initial_with_constans_value()
+    public void Contract_is_created_with_constructor_values()
     {
-        var contract = new ContractBuilder().Build();
+        var contract = new ContractBuilder().BuildOfDraft();
+
+        contract.ContractNo.Value.Should().Be(Constants.Contract.ContractNo);
+        contract.AccountInfo.Iban.Should().Be(Constants.AccountInfo.Iban);
+
+        contract.Merchant.FirstName.Value.Should().Be(Constants.Merchant.FirstName);
+        contract.Merchant.LastName.Value.Should().Be(Constants.Merchant.LastName);
+        contract.Merchant.EnFirstName.Should().Be(Constants.Merchant.EnFirstName);
+        contract.Merchant.EnLastName.Should().Be(Constants.Merchant.EnLastName);
+        contract.Merchant.FatherName.Should().Be(Constants.Merchant.FatherName);
+        contract.Merchant.EnFatherName.Should().Be(Constants.Merchant.EnFatherName);
+        contract.Merchant.BirthDate?.Date.Should().Be(Constants.Merchant.BirthDate.Date);
+        contract.Merchant.NationalCode.Value.Should().Be(Constants.Merchant.NationalCode);
+
+        contract.Shop.Name.Value.Should().Be(Constants.Shop.ShopName);
+        contract.Shop.EnName.Value.Should().Be(Constants.Shop.ShopEnName);
+        contract.Shop.Supporter.Should().Be(Constants.Shop.Supporter);
+        contract.Shop.Address.Value.Should().Be(Constants.Shop.Address);
+        contract.Shop.BusinessLicense.Should().Be(Constants.Shop.BusinessLicense);
+        contract.Shop.BusinessTypeId.Should().Be(Constants.Shop.BusinessTypeId);
+        contract.Shop.ContactInfo.PhoneNumber1.Value.Should().Be(Constants.Shop.ShopPhoneNumber1);
+        contract.Shop.ContactInfo.PhoneNumber2.Value.Should().Be(Constants.Shop.ShopPhoneNumber2);
+        contract.Shop.GroupId.Should().Be(Constants.Shop.GroupId);
+        contract.Shop.NationalCode.Value.Should().Be(Constants.Shop.NationalCode);
+        contract.Shop.OwnerLastName.Value.Should().Be(Constants.Shop.OwnerLastName);
+        contract.Shop.OwnerName.Value.Should().Be(Constants.Shop.OwnerName);
+        contract.Shop.ProjectTypeId.Should().Be(Constants.Shop.ProjectTypeId);
+        contract.Shop.PropertyTypeId.Should().Be(Constants.Shop.PropertyTypeId);
+        contract.Shop.ReceiptName.Should().Be(Constants.Shop.ReceiptName);
+        contract.Shop.SubBusinessTypeId.Should().Be(Constants.Shop.SubBusinessTypeId);
+        contract.Shop.SuggestedPSPTypeId.Should().Be(Constants.Shop.SuggestedPSPTypeId);
+    }
+
+    [Fact]
+    public void Contract_is_created_with_complete_values()
+    {
+        var contract = new ContractBuilder().BuildOfComplete();
+
+        contract.ContractNo.Value.Should().Be(Constants.Contract.ContractNo);
+        contract.AccountInfo.Iban.Should().Be(Constants.AccountInfo.Iban);
+
+        contract.Merchant.FirstName.Value.Should().Be(Constants.Merchant.FirstName);
+        contract.Merchant.LastName.Value.Should().Be(Constants.Merchant.LastName);
+        contract.Merchant.EnFirstName.Should().Be(Constants.Merchant.EnFirstName);
+        contract.Merchant.EnLastName.Should().Be(Constants.Merchant.EnLastName);
+        contract.Merchant.FatherName.Should().Be(Constants.Merchant.FatherName);
+        contract.Merchant.EnFatherName.Should().Be(Constants.Merchant.EnFatherName);
+        contract.Merchant.BirthDate?.Date.Should().Be(Constants.Merchant.BirthDate.Date);
+        contract.Merchant.NationalCode.Value.Should().Be(Constants.Merchant.NationalCode);
+
+        contract.Shop.Name.Value.Should().Be(Constants.Shop.ShopName);
+        contract.Shop.EnName.Value.Should().Be(Constants.Shop.ShopEnName);
+        contract.Shop.Supporter.Should().Be(Constants.Shop.Supporter);
+        contract.Shop.Address.Value.Should().Be(Constants.Shop.Address);
+        contract.Shop.BusinessLicense.Should().Be(Constants.Shop.BusinessLicense);
+        contract.Shop.BusinessTypeId.Should().Be(Constants.Shop.BusinessTypeId);
+        contract.Shop.ContactInfo.PhoneNumber1.Value.Should().Be(Constants.Shop.ShopPhoneNumber1);
+        contract.Shop.ContactInfo.PhoneNumber2.Value.Should().Be(Constants.Shop.ShopPhoneNumber2);
+        contract.Shop.GroupId.Should().Be(Constants.Shop.GroupId);
+        contract.Shop.NationalCode.Value.Should().Be(Constants.Shop.NationalCode);
+        contract.Shop.OwnerLastName.Value.Should().Be(Constants.Shop.OwnerLastName);
+        contract.Shop.OwnerName.Value.Should().Be(Constants.Shop.OwnerName);
+        contract.Shop.ProjectTypeId.Should().Be(Constants.Shop.ProjectTypeId);
+        contract.Shop.PropertyTypeId.Should().Be(Constants.Shop.PropertyTypeId);
+        contract.Shop.ReceiptName.Should().Be(Constants.Shop.ReceiptName);
+        contract.Shop.SubBusinessTypeId.Should().Be(Constants.Shop.SubBusinessTypeId);
+        contract.Shop.SuggestedPSPTypeId.Should().Be(Constants.Shop.SuggestedPSPTypeId);
+    }
+
+    [Fact]
+    public void Changed_need_to_correct()
+    {
+        var contract = new Builders.ContractBuilder().BuildOfComplete();
+
+        contract.NeedToBeCorrect();
+
+        contract.State.Should().BeOfType<NeedToBeCorrected>();
+    }
+
+    [Fact]
+    public void Raised_of_changed_to_need_be_correction_event()
+    {
+        var contract = new Builders.ContractBuilder().BuildOfComplete();
+
+        contract.NeedToBeCorrect();
+
+        contract.GetChanges().Should().HaveCount(1);
+        contract.GetChanges()[0].Should().BeOfType<ChangedToNeedBeCorrection>();
     }
 }

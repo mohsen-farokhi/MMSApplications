@@ -13,10 +13,10 @@ public class NationalCode : ValueObject
         value = Framework.Core.String.Fix(text: value);
 
         if (value is null)
-            return Errors.General.ValueIsRequired("NationalCode");
+            return Errors.General.ValueIsRequired(nameof(NationalCode));
 
         if (value.Length != 10)
-            return Errors.General.ValueIsInvalid("NationalCode");
+            return Errors.General.ValueIsInvalid(nameof(NationalCode));
 
         return new NationalCode(value);
     }

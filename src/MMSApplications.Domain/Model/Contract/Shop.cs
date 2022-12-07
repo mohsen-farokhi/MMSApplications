@@ -22,10 +22,7 @@ public class Shop : Entity<long>
         // **************************************************
         businessLicense = Framework.Core.String.Fix(businessLicense);
 
-        if (businessLicense is null)
-            return Errors.General.ValueIsRequired("BusinessLicense");
-
-        if (businessLicense.Length > BusinessLicenseMaxLength)
+        if (businessLicense?.Length > BusinessLicenseMaxLength)
             return Errors.General.InvalidLength("BusinessLicense");
         // **************************************************
 

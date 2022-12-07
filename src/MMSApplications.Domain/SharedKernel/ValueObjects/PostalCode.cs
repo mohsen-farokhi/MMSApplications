@@ -13,10 +13,10 @@ public class PostalCode : ValueObject
         value = Framework.Core.String.Fix(value);
 
         if (value is null)
-            return Errors.General.ValueIsRequired("PostalCode");
+            return Errors.General.ValueIsRequired(nameof(PostalCode));
 
         if (value.Length != 10)
-            return Errors.General.ValueIsInvalid("PostalCode");
+            return Errors.General.ValueIsInvalid(nameof(PostalCode));
 
         return new PostalCode(value);
     }
