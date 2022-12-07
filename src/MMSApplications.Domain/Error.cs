@@ -1,5 +1,4 @@
 ﻿using CSharpFunctionalExtensions;
-using MMSApplications.Domain.SharedKernel.ValueObjects;
 
 namespace MMSApplications.Domain;
 

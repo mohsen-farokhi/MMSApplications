@@ -2,10 +2,10 @@
 using Microsoft.EntityFrameworkCore;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Terminal;
-using MMSApplications.Persistence.Mappings;
+using MMSApplications.Infrastructure.Persistence.Mappings;
 
 //https://github.com/HadiAhmadiAcademy/EFCore-DDD/blob/main/07-PersistingDomainEvents/PersistingDomainEvents/Persistence/AuctionDbContext.cs
-namespace MMSApplications.Persistence
+namespace MMSApplications.Infrastructure.Persistence
 {
     public class DatabaseContext : DbContext
     {
