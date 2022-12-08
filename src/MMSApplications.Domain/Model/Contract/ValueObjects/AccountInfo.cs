@@ -12,7 +12,7 @@ public class AccountInfo : ValueObject
     public const string IBanRegularExpression = @"^(?=.{24}$)[0-9]*$";
     #endregion /Constant(s)
 
-    public static Result<AccountInfo, Error> Create(string value)
+    internal static Result<AccountInfo, Error> Create(string value)
     {
         value = Framework.Core.String.Fix(value);
 

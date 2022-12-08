@@ -5,12 +5,12 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 
 public class ActualMerchant : Merchant
 {
-    public static Result<ActualMerchant, Error> Create
+    internal static new Result<ActualMerchant, Error> Create
         (Name firstName, Name lastName, string? enFirstName, string? enLastName,
         NationalCode nationalCode, DateTime? birthDate, string? fatherName, string? enFatherName)
     {
         // **************************************************
-        var merchantResult = InitialMerchant
+        var merchantResult = Create
             (firstName, lastName, enFirstName, enLastName,
             nationalCode, birthDate, fatherName, enFatherName);
 

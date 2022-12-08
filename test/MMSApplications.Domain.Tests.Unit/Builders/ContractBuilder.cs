@@ -1,4 +1,5 @@
-﻿using MMSApplications.Domain.Model.Contract;
+﻿using CSharpFunctionalExtensions;
+using MMSApplications.Domain.Model.Contract;
 using Moq;
 
 namespace MMSApplications.Domain.Tests.Unit.Builders;
@@ -13,7 +14,15 @@ internal class ContractBuilder
             .ReturnsAsync(false);
     }
 
-    public Contract BuildOfDraft()
+    public ContractBuilder WithDuplicateContractNo()
+    {
+        _contractRepostiroy.Setup(c => c.HasContractNo(It.IsAny<string>()))
+            .ReturnsAsync(true);
+
+        return this;
+    }
+
+    public Result<Contract, Error[]> BuildOfDraft()
     {
         var contract =
             new Model.Contract.ContractBuilder(_contractRepostiroy.Object)
@@ -52,10 +61,13 @@ internal class ContractBuilder
                 c.Supporter = Constants.Shop.Supporter;
             }).BuildOfDraft();
 
+        if (contract.IsFailure)
+            return contract.Error;
+
         return contract.Value;
     }
 
-    public Contract BuildOfComplete()
+    public Result<Contract, Error[]> BuildOfComplete()
     {
         var contract =
             new Model.Contract.ContractBuilder(_contractRepostiroy.Object)
@@ -93,6 +105,9 @@ internal class ContractBuilder
                 c.GroupId = Constants.Shop.GroupId;
                 c.Supporter = Constants.Shop.Supporter;
             }).BuildOfComplete();
+
+        if (contract.IsFailure)
+            return contract.Error;
 
         return contract.Value;
     }

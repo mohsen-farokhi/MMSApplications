@@ -11,14 +11,14 @@ public class LegalMerchant : Merchant
     public const int RegistrationLocationMaxLength = 200;
     #endregion /Constant(s)
 
-    public static Result<LegalMerchant, Error> Create
+    internal static Result<LegalMerchant, Error> Create
         (Name firstName, Name lastName, string? enFirstName, string? enLastName,
         NationalCode nationalCode, DateTime? birthDate, string? fatherName, string? enFatherName,
         string? corporationNationalId, string? registrationNumber, DateTime? registrationDate,
         string? corporationName, string? registrationLocation)
     {
         // **************************************************
-        var merchantResult = InitialMerchant
+        var merchantResult = Create
             (firstName, lastName, enFirstName, enLastName,
             nationalCode, birthDate, fatherName, enFatherName);
 

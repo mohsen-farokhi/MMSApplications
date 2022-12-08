@@ -5,7 +5,7 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 
 public class Bank : Enumeration
 {
-    public Bank(int id, string name) : base(id, name)
+    internal Bank(int id, string name) : base(id, name)
     {
     }
 

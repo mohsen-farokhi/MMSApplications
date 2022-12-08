@@ -5,7 +5,7 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 
 public class ContactInfo : ValueObject
 {
-    public static Result<ContactInfo, Error> Create
+    internal static Result<ContactInfo, Error> Create
         (CellPhoneNumber phoneNumber1, CellPhoneNumber phoneNumber2)
     {
         if (phoneNumber1 is null)

@@ -12,7 +12,7 @@ public class Shop : Entity<long>
     public const int SupporterNameMaxLength = 50;
     #endregion /Constant(s)
 
-    public static Result<Shop, Error> Create
+    internal static Result<Shop, Error> Create
         (string businessLicense, NationalCode nationalCode,
         Address address, ContactInfo contactInfo,
         Name name, Name enName, short? businessTypeId, short? subBusinessTypeId,

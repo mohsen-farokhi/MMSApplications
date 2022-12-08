@@ -5,7 +5,7 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 
 public abstract class Merchant : ValueObject
 {
-    protected static Result<Error> InitialMerchant
+    protected static Result<Error> Create
         (Name firstName, Name lastName,
         string? enFirstName, string? enLastName,
         NationalCode nationalCode, DateTime? birthDate,

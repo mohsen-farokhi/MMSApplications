@@ -9,7 +9,7 @@ public class Address : ValueObject
     public const int MaxLength = 200;
     #endregion /Constant(s)
 
-    public static Result<Address, Error> Create
+    internal static Result<Address, Error> Create
         (PostalCode postalCode, string value)
     {
         if (postalCode is null)

@@ -11,7 +11,7 @@ public class ContractNo : ValueObject
     public const int MaxLength = 50;
     #endregion /Constant(s)
 
-    public static async Task<Result<ContractNo, Error>> Create
+    internal static async Task<Result<ContractNo, Error>> Create
         (string value, IContractRepository contractRepository)
     {
         if (value.Length < MinLength ||

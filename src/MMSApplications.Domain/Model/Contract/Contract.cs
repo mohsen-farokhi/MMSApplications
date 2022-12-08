@@ -8,7 +8,7 @@ namespace MMSApplications.Domain.Model.Contract;
 
 public class Contract : AggregateRoot<long>
 {
-    public static Result<Contract, Error> Create
+    internal static Result<Contract, Error> Create
         (Merchant merchant, AccountInfo accountInfo,
         ContractNo contractNo, Shop shop)
     {
@@ -27,7 +27,7 @@ public class Contract : AggregateRoot<long>
         return new Contract(merchant, accountInfo, contractNo, shop);
     }
 
-    public static Result<Contract, Error> Complete
+    internal static Result<Contract, Error> Complete
         (Merchant merchant, AccountInfo accountInfo,
         ContractNo contractNo, Shop shop)
     {

@@ -21,7 +21,7 @@ public class MerchantContainer
     public string? _corporationName;
     public string? _registrationLocation;
 
-    public Merchant Merchant
+    internal Merchant Merchant
     {
         get
         {

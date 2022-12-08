@@ -10,8 +10,9 @@ public class ContractTests
     [Fact]
     public void Contract_is_created_with_constructor_values()
     {
-        var contract = new ContractBuilder().BuildOfDraft();
+        var contractResult = new ContractBuilder().BuildOfDraft();
 
+        var contract = contractResult.Value;
         contract.ContractNo.Value.Should().Be(Constants.Contract.ContractNo);
         contract.AccountInfo.Iban.Should().Be(Constants.AccountInfo.Iban);
 
@@ -44,9 +45,24 @@ public class ContractTests
     }
 
     [Fact]
+    public void Contract_with_a_duplicate_number_must_have_a_duplicate_contractNo_error()
+    {
+        var contractResult = new ContractBuilder()
+            .WithDuplicateContractNo()
+            .BuildOfDraft();
+
+        var error = contractResult.Error.FirstOrDefault
+            (c => c.Code == Errors.Contract.ContractNoWasDuplicated().Code);
+
+        error.Should().NotBeNull();
+    }
+
+    [Fact]
     public void Contract_is_created_with_complete_values()
     {
-        var contract = new ContractBuilder().BuildOfComplete();
+        var contractResult = new ContractBuilder().BuildOfComplete();
+
+        var contract = contractResult.Value;
 
         contract.ContractNo.Value.Should().Be(Constants.Contract.ContractNo);
         contract.AccountInfo.Iban.Should().Be(Constants.AccountInfo.Iban);
@@ -82,7 +98,9 @@ public class ContractTests
     [Fact]
     public void Changed_need_to_correct()
     {
-        var contract = new Builders.ContractBuilder().BuildOfComplete();
+        var contractResult = new Builders.ContractBuilder().BuildOfComplete();
+
+        var contract = contractResult.Value;
 
         contract.NeedToBeCorrect();
 
@@ -92,7 +110,9 @@ public class ContractTests
     [Fact]
     public void Raised_of_changed_to_need_be_correction_event()
     {
-        var contract = new Builders.ContractBuilder().BuildOfComplete();
+        var contractResult = new Builders.ContractBuilder().BuildOfComplete();
+
+        var contract = contractResult.Value;
 
         contract.NeedToBeCorrect();
 
