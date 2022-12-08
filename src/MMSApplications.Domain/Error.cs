@@ -47,6 +47,9 @@ public static class Errors
     {
         public static Error StateCannotBeChanged() =>
             new Error("state.cannot.be.changed", "state cannot be changed");
+
+        public static Error ContractNoWasDuplicated() =>
+            new Error("contractNo.was.duplicated", "contractNo was duplicated");
     }
 
     public static class CellPhoneNumber

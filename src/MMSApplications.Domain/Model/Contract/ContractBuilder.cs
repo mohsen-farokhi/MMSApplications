@@ -14,10 +14,17 @@ public class ContractBuilder
     private Result<Shop, Error> _shop;
     private IList<Error> _errors = new List<Error>();
     private MerchantType _merchantType;
+    private readonly IContractRepository _contractRepository;
+
+    public ContractBuilder(IContractRepository contractRepository)
+    {
+        _contractRepository = contractRepository;
+    }
 
     public ContractBuilder WithContractNo(string value)
     {
-        _contractNo = ContractNo.Create(value);
+        _contractNo = ContractNo.Create
+            (value, _contractRepository).Result;
 
         if (_contractNo.IsFailure)
             _errors.Add(_contractNo.Error);

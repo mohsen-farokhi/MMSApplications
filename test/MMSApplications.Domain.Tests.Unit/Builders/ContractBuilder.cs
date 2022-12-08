@@ -1,13 +1,22 @@
 ﻿using MMSApplications.Domain.Model.Contract;
+using Moq;
 
 namespace MMSApplications.Domain.Tests.Unit.Builders;
 
 internal class ContractBuilder
 {
+    private Mock<IContractRepository> _contractRepostiroy;
+    public ContractBuilder()
+    {
+        _contractRepostiroy = new Mock<IContractRepository>();
+        _contractRepostiroy.Setup(c => c.HasContractNo(It.IsAny<string>()))
+            .ReturnsAsync(false);
+    }
+
     public Contract BuildOfDraft()
     {
         var contract =
-            new Model.Contract.ContractBuilder()
+            new Model.Contract.ContractBuilder(_contractRepostiroy.Object)
             .WithContractNo(value: Constants.Contract.ContractNo)
             .WithAccountInfo(value: Constants.AccountInfo.Account)
             .WithLegalMerchant(c =>
@@ -49,7 +58,7 @@ internal class ContractBuilder
     public Contract BuildOfComplete()
     {
         var contract =
-            new Model.Contract.ContractBuilder()
+            new Model.Contract.ContractBuilder(_contractRepostiroy.Object)
             .WithContractNo(value: Constants.Contract.ContractNo)
             .WithAccountInfo(value: Constants.AccountInfo.Account)
             .WithLegalMerchant(c =>

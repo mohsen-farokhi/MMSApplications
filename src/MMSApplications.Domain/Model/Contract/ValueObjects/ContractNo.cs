@@ -11,7 +11,8 @@ public class ContractNo : ValueObject
     public const int MaxLength = 50;
     #endregion /Constant(s)
 
-    public static Result<ContractNo, Error> Create(string value)
+    public static async Task<Result<ContractNo, Error>> Create
+        (string value, IContractRepository contractRepository)
     {
         if (value.Length < MinLength ||
             value.Length > MaxLength ||
@@ -19,6 +20,9 @@ public class ContractNo : ValueObject
         {
             return Errors.General.ValueIsInvalid(nameof(ContractNo));
         }
+
+        if (await contractRepository.HasContractNo(value))
+            return Errors.Contract.ContractNoWasDuplicated();
 
         return new ContractNo(value);
     }
@@ -34,5 +38,4 @@ public class ContractNo : ValueObject
     }
 
     public string Value { get; set; }
-
 }
