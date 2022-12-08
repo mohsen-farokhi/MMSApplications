@@ -76,12 +76,9 @@ public class Contract : AggregateRoot<long>
     }
 
     public ContractState State { get; private set; }
-
     public AccountInfo AccountInfo { get; private set; }
-
     public ContractNo ContractNo { get; private set; }
-
-    public Shop Shop { get; set; }
+    public Shop Shop { get; private set; }
 
     private readonly MerchantContainer _merchant = new MerchantContainer();
     public Merchant Merchant

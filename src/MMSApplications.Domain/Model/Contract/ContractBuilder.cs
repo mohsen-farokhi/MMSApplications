@@ -159,7 +159,8 @@ public class ContractBuilder
         if (phoneNumber2.IsFailure)
             _errors.Add(phoneNumber2.Error);
 
-        var contactInfo = ContactInfo.Create(phoneNumber1.Value, phoneNumber2.Value);
+        var contactInfo = ContactInfo.Create
+            (phoneNumber1.Value, phoneNumber2.Value);
         // **************************************************
 
         // **************************************************
