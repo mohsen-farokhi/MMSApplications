@@ -10,7 +10,6 @@ namespace MMSApplications.Infrastructure.Persistence
     public class DatabaseContext : DbContext
     {
         public DbSet<Contract> Contracts { get; set; }
-        public DbSet<Terminal> Terminals { get; set; }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {

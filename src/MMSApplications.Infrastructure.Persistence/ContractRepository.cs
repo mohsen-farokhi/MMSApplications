@@ -1,21 +1,31 @@
-﻿using MMSApplications.Domain.Model.Contract;
+﻿using Microsoft.EntityFrameworkCore;
+using MMSApplications.Domain.Model.Contract;
+using MMSApplications.Domain.Model.Contract.ValueObjects;
 
 namespace MMSApplications.Infrastructure.Persistence;
 
 public class ContractRepository : IContractRepository
 {
-    public Task Add(Contract contract)
+
+    private readonly Repository<Contract> _repository;
+
+    public ContractRepository(DatabaseContext dbContext)
     {
-        throw new NotImplementedException();
+        _repository = new Repository<Contract>(dbContext);
     }
 
-    public Task<Contract> Get(long id)
-    {
-        throw new NotImplementedException();
-    }
+    public async Task Add(Contract contract) =>
+        await _repository.AddAsync(contract);
 
-    public Task<bool> HasContractNo(string contractNo)
+    public async Task<Contract> Get(long id) =>
+        await _repository.FindAsync(id);
+
+    public async Task<bool> HasContractNo(ContractNo contractNo)
     {
-        throw new NotImplementedException();
+        var result =
+            await _repository.DbSet
+            .AnyAsync(c => c.ContractNo == contractNo);
+
+        return result;
     }
 }
