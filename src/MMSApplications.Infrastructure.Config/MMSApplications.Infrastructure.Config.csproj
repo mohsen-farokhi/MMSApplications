@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Framework\src\Framework.Application\Framework.Application.csproj" />
+    <ProjectReference Include="..\MMSApplications.Domain\MMSApplications.Domain.csproj" />
+    <ProjectReference Include="..\MMSApplications.Infrastructure.Persistence\MMSApplications.Infrastructure.Persistence.csproj" />
+  </ItemGroup>
+
+</Project>
