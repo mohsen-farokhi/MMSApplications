@@ -23,9 +23,13 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MMSApplications.Domain.Test
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Infrastructure", "Infrastructure", "{4AAF6345-C6B0-47C5-AF20-F984CD6BA0A6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MMSApplications.Infrastructure.ACL", "src\MMSApplications.Infrastructure.ACL\MMSApplications.Infrastructure.ACL.csproj", "{2D196703-A872-44E4-88F8-3CA097695DF5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MMSApplications.Infrastructure.ACL", "src\MMSApplications.Infrastructure.ACL\MMSApplications.Infrastructure.ACL.csproj", "{2D196703-A872-44E4-88F8-3CA097695DF5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MMSApplications.Infrastructure.Persistence", "src\MMSApplications.Infrastructure.Persistence\MMSApplications.Infrastructure.Persistence.csproj", "{4D35BD0B-F1F3-49EC-BAF4-C732A6DAD3A6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MMSApplications.Infrastructure.Persistence", "src\MMSApplications.Infrastructure.Persistence\MMSApplications.Infrastructure.Persistence.csproj", "{4D35BD0B-F1F3-49EC-BAF4-C732A6DAD3A6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{A2DBE3B9-0852-41D2-A5FC-7A60FCD0FE67}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MMSApplications.Application", "src\MMSApplications.Application\MMSApplications.Application.csproj", "{32F5A789-BED5-4EC5-BF96-72179A95EA15}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -57,6 +61,10 @@ Global
 		{4D35BD0B-F1F3-49EC-BAF4-C732A6DAD3A6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4D35BD0B-F1F3-49EC-BAF4-C732A6DAD3A6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4D35BD0B-F1F3-49EC-BAF4-C732A6DAD3A6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{32F5A789-BED5-4EC5-BF96-72179A95EA15}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{32F5A789-BED5-4EC5-BF96-72179A95EA15}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{32F5A789-BED5-4EC5-BF96-72179A95EA15}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{32F5A789-BED5-4EC5-BF96-72179A95EA15}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -71,6 +79,8 @@ Global
 		{4AAF6345-C6B0-47C5-AF20-F984CD6BA0A6} = {9EB8C6AB-FE06-455F-A188-562E09DCF575}
 		{2D196703-A872-44E4-88F8-3CA097695DF5} = {4AAF6345-C6B0-47C5-AF20-F984CD6BA0A6}
 		{4D35BD0B-F1F3-49EC-BAF4-C732A6DAD3A6} = {4AAF6345-C6B0-47C5-AF20-F984CD6BA0A6}
+		{A2DBE3B9-0852-41D2-A5FC-7A60FCD0FE67} = {9EB8C6AB-FE06-455F-A188-562E09DCF575}
+		{32F5A789-BED5-4EC5-BF96-72179A95EA15} = {A2DBE3B9-0852-41D2-A5FC-7A60FCD0FE67}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5EF95B40-1BCA-4036-913F-9FB49D2EEB1E}

@@ -1,4 +1,5 @@
 ﻿using CSharpFunctionalExtensions;
+using MMSApplications.Domain.Services;
 using System.Text.RegularExpressions;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;
