@@ -22,10 +22,12 @@ public class ContractNo : ValueObject
             return Errors.General.ValueIsInvalid(nameof(ContractNo));
         }
 
-        if (await contractRepository.HasContractNo(value))
+        var contract = new ContractNo(value);
+
+        if (await contractRepository.HasContractNo(contract))
             return Errors.Contract.ContractNoWasDuplicated();
 
-        return new ContractNo(value);
+        return contract;
     }
 
     private ContractNo(string value)

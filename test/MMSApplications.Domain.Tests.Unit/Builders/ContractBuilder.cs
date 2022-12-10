@@ -1,5 +1,6 @@
 ﻿using CSharpFunctionalExtensions;
 using MMSApplications.Domain.Model.Contract;
+using MMSApplications.Domain.Model.Contract.ValueObjects;
 using Moq;
 
 namespace MMSApplications.Domain.Tests.Unit.Builders;
@@ -10,13 +11,13 @@ internal class ContractBuilder
     public ContractBuilder()
     {
         _contractRepostiroy = new Mock<IContractRepository>();
-        _contractRepostiroy.Setup(c => c.HasContractNo(It.IsAny<string>()))
+        _contractRepostiroy.Setup(c => c.HasContractNo(It.IsAny<ContractNo>()))
             .ReturnsAsync(false);
     }
 
     public ContractBuilder WithDuplicateContractNo()
     {
-        _contractRepostiroy.Setup(c => c.HasContractNo(It.IsAny<string>()))
+        _contractRepostiroy.Setup(c => c.HasContractNo(It.IsAny<ContractNo>()))
             .ReturnsAsync(true);
 
         return this;
@@ -110,5 +111,14 @@ internal class ContractBuilder
             return contract.Error;
 
         return contract.Value;
+    }
+
+    public Result<Contract, Error[]> BuildOfNeedToBeCorrectionState()
+    {
+        var contract = BuildOfComplete();
+
+        contract.Value.NeedToBeCorrect();
+
+        return contract;
     }
 }
