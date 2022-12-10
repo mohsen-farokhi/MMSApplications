@@ -121,4 +121,13 @@ internal class ContractBuilder
 
         return contract;
     }
+
+    public Result<Contract, Error[]> BuildOfWaitingForTheDefinitionState()
+    {
+        var contract = BuildOfComplete();
+
+        contract.Value.WaitingForTheDefinition();
+
+        return contract;
+    }
 }

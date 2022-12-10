@@ -1,6 +1,4 @@
 using FluentAssertions;
-using MMSApplications.Domain.Model.Contract.Events;
-using MMSApplications.Domain.Model.Contract.States;
 using MMSApplications.Domain.Tests.Unit.Builders;
 
 namespace MMSApplications.Domain.Tests.Unit;
@@ -99,91 +97,5 @@ public class ContractTests
             (c => c.Code == Errors.Contract.ContractNoWasDuplicated().Code);
 
         error.Should().NotBeNull();
-    }
-
-    [Fact]
-    public void Changed_need_to_correct_from_complete_state()
-    {
-        var contractResult = 
-            new Builders.ContractBuilder()
-            .BuildOfComplete();
-
-        var contract = contractResult.Value;
-
-        contract.NeedToBeCorrect();
-
-        contract.State.Should().BeOfType<NeedToBeCorrected>();
-    }
-
-    [Fact]
-    public void Changed_need_to_correct_from_draft_state()
-    {
-        var contractResult =
-            new Builders.ContractBuilder()
-            .BuildOfDraft();
-
-        var contract = contractResult.Value;
-
-        contract.NeedToBeCorrect();
-
-        contract.State.Should().BeOfType<NeedToBeCorrected>();
-    }
-
-    [Fact]
-    public void Raised_changed_to_need_to_be_correction_event_with_changed_state_to_need_to_be_correction()
-    {
-        var contractResult = 
-            new Builders.ContractBuilder()
-            .BuildOfComplete();
-
-        var contract = contractResult.Value;
-
-        contract.NeedToBeCorrect();
-
-        contract.GetChanges().Should().HaveCount(1);
-        contract.GetChanges()[0].Should().BeOfType<ChangedToNeedBeCorrection>();
-    }
-
-    [Fact]
-    public void Changed_to_initial_confirmation_from_draft()
-    {
-        var contractResult =
-            new Builders.ContractBuilder()
-            .BuildOfDraft();
-
-        var contract = contractResult.Value;
-
-        contract.InitialConfirmation();
-
-        contract.State.Should().BeOfType<InitialConfirmation>();
-    }
-
-    [Fact]
-    public void Changed_to_initial_confirmation_from_need_to_be_correction()
-    {
-        var contractResult =
-            new Builders.ContractBuilder()
-            .BuildOfNeedToBeCorrectionState();
-
-        var contract = contractResult.Value;
-
-        contract.InitialConfirmation();
-
-        contract.State.Should().BeOfType<InitialConfirmation>();
-    }
-
-    [Fact]
-    public void Raised_changed_to_initial_confirmation_event_with_changed_state_to_initial_confirmation()
-    {
-        var contractResult =
-            new Builders.ContractBuilder()
-            .BuildOfDraft();
-
-        var contract = contractResult.Value;
-
-        contract.InitialConfirmation();
-
-        contract.GetChanges().Should().HaveCount(1);
-        contract.GetChanges()[0].Should().BeOfType<ChangedToInitialConfirmation>();
     }
 }
