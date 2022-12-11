@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers
     (c => c.Conventions.Add(new CqsModelConvention()))
-    .AddApplicationPart(Assembly.Load(new AssemblyName("MMSApplications.Interface.RestApi")));
+    .AddApplicationPart(typeof(MMSApplications.Interface.RestApi.ContractsController).Assembly);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
