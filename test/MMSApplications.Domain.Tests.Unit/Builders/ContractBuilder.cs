@@ -118,6 +118,7 @@ internal class ContractBuilder
         var contract = BuildOfComplete();
 
         contract.Value.NeedToBeCorrect();
+        contract.Value.ClearChanges();
 
         return contract;
     }
@@ -127,6 +128,7 @@ internal class ContractBuilder
         var contract = BuildOfComplete();
 
         contract.Value.WaitingForTheDefinition();
+        contract.Value.ClearChanges();
 
         return contract;
     }
