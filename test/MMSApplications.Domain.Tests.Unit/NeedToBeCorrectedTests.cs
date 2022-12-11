@@ -7,7 +7,7 @@ namespace MMSApplications.Domain.Tests.Unit;
 public class NeedToBeCorrectedTests
 {
     [Fact]
-    public void Changed_need_to_correct_from_initial_confirmation_state()
+    public void Changed_to_need_to_correct_from_initial_confirmation_state()
     {
         var contractResult =
             new Builders.ContractBuilder()
@@ -21,7 +21,7 @@ public class NeedToBeCorrectedTests
     }
 
     [Fact]
-    public void Changed_need_to_correct_from_draft_state()
+    public void Changed_to_need_to_correct_from_draft_state()
     {
         var contractResult =
             new Builders.ContractBuilder()
@@ -35,7 +35,7 @@ public class NeedToBeCorrectedTests
     }
 
     [Fact]
-    public void Changed_need_to_correct_from_waiting_for_definition()
+    public void Changed_to_need_to_correct_from_waiting_for_definition()
     {
         var contractResult =
             new Builders.ContractBuilder()
