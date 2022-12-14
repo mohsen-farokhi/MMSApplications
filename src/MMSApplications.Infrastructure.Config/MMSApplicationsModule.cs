@@ -14,6 +14,8 @@ public class MMSApplicationsModule : Module
         //        .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(ICommandHandler<>))))
         //    .InstancePerLifetimeScope();
 
+        builder.RegisterType<ContractBuilder>().InstancePerLifetimeScope();
+
         builder.RegisterType<AutofacCommandBus>().As<ICommandBus>()
             .SingleInstance();
 

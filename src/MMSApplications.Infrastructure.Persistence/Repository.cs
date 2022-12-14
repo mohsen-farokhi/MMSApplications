@@ -1,5 +1,6 @@
 ﻿using Framework.Domain;
 using Microsoft.EntityFrameworkCore;
+using MMSApplications.Domain;
 
 namespace MMSApplications.Infrastructure.Persistence;
 
@@ -22,6 +23,19 @@ internal sealed class Repository<T> where T : class, IAggregateRoot
 
         var result =
             await DbSet.AddAsync(entity, cancellationToken);
+
+        //foreach (var domainEvent in entity.GetChanges())
+        //{
+        //    var data =
+        //        System.Text.Json.JsonSerializer.Serialize((dynamic)domainEvent);
+
+        //    var type = domainEvent.GetType().Name;
+
+        //    await DatabaseContext.Set<IntegrationEventOutbox>().AddAsync
+        //        (new IntegrationEventOutbox(Guid.NewGuid(), type, data));
+        //}
+
+        //entity.ClearChanges();
 
         return result.Entity;
     }

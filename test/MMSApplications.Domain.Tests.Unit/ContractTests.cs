@@ -44,7 +44,6 @@ public class ContractTests
         contract.Shop.SuggestedPSPTypeId.Should().Be(Constants.Shop.SuggestedPSPTypeId);
     }
 
-
     [Fact]
     public void Contract_is_created_with_complete_values()
     {

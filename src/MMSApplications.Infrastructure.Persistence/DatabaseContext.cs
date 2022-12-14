@@ -1,5 +1,6 @@
 ﻿using Framework.Domain;
 using Microsoft.EntityFrameworkCore;
+using MMSApplications.Domain;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Terminal;
 using MMSApplications.Infrastructure.Persistence.Mappings;
@@ -11,22 +12,49 @@ namespace MMSApplications.Infrastructure.Persistence
     {
         public DbSet<Contract> Contracts { get; set; }
 
+        public DbSet<IntegrationEventOutbox> IntegrationEventOutboxes { get; set; }
+
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
             optionsBuilder.UseSqlServer("");
             base.OnConfiguring(optionsBuilder);
         }
 
-        private void OnSavingChanges(object sender, SavingChangesEventArgs e)
+        public override async Task<int> SaveChangesAsync
+            (CancellationToken cancellationToken = default)
         {
-            var aggregateRoots = ChangeTracker.Entries()
-                .Where(a => a.State != EntityState.Unchanged)
-                .Select(a => a.Entity)
-                .OfType<IAggregateRoot>()
-                .ToList();
+            await using var transaction = await base.Database.BeginTransactionAsync(cancellationToken);
 
-            //var itemsToAddIntoOutbox = OutboxItemFactory.CreateOutboxItemsFromAggregateRoots(aggregateRoots);
-            //itemsToAddIntoOutbox.ForEach(a => OutboxItems.Add(a));
+            var affectedRows =
+                await base.SaveChangesAsync(cancellationToken: cancellationToken);
+
+            if (affectedRows > 0)
+            {
+                var aggregateRoot =
+                    ChangeTracker.Entries()
+                        .Where(current => current.Entity is IAggregateRoot)
+                        .Select(current => current.Entity as IAggregateRoot)
+                        .First();
+
+                foreach (var domainEvent in aggregateRoot.GetChanges())
+                {
+                    var data =
+                        System.Text.Json.JsonSerializer.Serialize((dynamic)domainEvent);
+
+                    var type = domainEvent.GetType().Name;
+
+                    IntegrationEventOutboxes.Add
+                        (new IntegrationEventOutbox(domainEvent.EventId, type, data));
+                }
+
+                await base.SaveChangesAsync(cancellationToken);
+
+                aggregateRoot.ClearChanges();
+            }
+
+            await transaction.CommitAsync(cancellationToken);
+
+            return affectedRows;
         }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
