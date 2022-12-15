@@ -8,12 +8,8 @@ namespace MMSApplications.Domain.Tests.Unit;
 
 public class Tests_of_state_transitions_in_a_draft_contract
 {
-    private Contract _contract;
-    static Func<bool,Error> changeResult;
-    public Tests_of_state_transitions_in_a_draft_contract()
-    {
-        _contract = new ContractBuilder().BuildOfDraft().Value;
-    }
+    private static Contract _contract =
+        new ContractBuilder().BuildOfDraft().Value;
 
     public static IEnumerable<object[]> ValidTransitions =>
         new List<object[]>
@@ -23,13 +19,13 @@ public class Tests_of_state_transitions_in_a_draft_contract
         };
 
     public static IEnumerable<object[]> InvalidTransitions =>
-        new List<object[]>
-        {
-            new object[] { new Action<Contract>(c => c.WaitingForTheDefinition()) },
-            new object[] { new Action<Contract>(c => c.DefinitionInSwitch()) },
-            new object[] { new Action<Contract>(c => c.SerialAssignment()) },
-            new object[] { new Action<Contract>(c => c.Install()) },
-        };
+       new List<object[]>
+       {
+            new object[] { new Func<Result<bool,Error>>(_contract.Install) },
+            new object[] { new Func<Result<bool,Error>>(_contract.WaitingForTheDefinition) },
+            new object[] { new Func<Result<bool,Error>>(_contract.DefinitionInSwitch) },
+            new object[] { new Func<Result<bool,Error>>(_contract.SerialAssignment) },
+       };
 
     [Theory]
     [MemberData(nameof(ValidTransitions))]
@@ -43,9 +39,11 @@ public class Tests_of_state_transitions_in_a_draft_contract
     [Theory]
     [MemberData(nameof(InvalidTransitions))]
     public void Invalid_Transitions
-        (Action<Contract> trigger)
+        (Func<Result<bool, Error>> trigger)
     {
-        trigger.Invoke(_contract);
+        var result = trigger.Invoke();
+
+        result.Error.Should().Be(Errors.Contract.StateCannotBeChanged());
         _contract.State.Should().BeOfType(typeof(Draft));
     }
 }
