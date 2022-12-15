@@ -71,7 +71,7 @@ public class Contract : AggregateRoot<long>
         Shop = shop;
     }
 
-    public Contract()
+    private Contract()
     {
     }
 
@@ -80,58 +80,88 @@ public class Contract : AggregateRoot<long>
     public ContractNo ContractNo { get; private set; }
     public Shop Shop { get; private set; }
 
-    private readonly MerchantContainer _merchant = new MerchantContainer();
+    private readonly MerchantContainer _merchant = new();
     public Merchant Merchant
     {
         get => _merchant.Merchant;
         private set => _merchant.Merchant = value;
     }
 
-    public virtual void NeedToBeCorrect()
+    public Result<bool, Error> NeedToBeCorrect()
     {
-        if (State.CanChangeNeedToBeCorrect().IsSuccess)
+        var changeResult = State.CanChangeNeedToBeCorrect();
+
+        if (changeResult.IsSuccess)
         {
             State = new NeedToBeCorrected();
             Causes(new ChangedToNeedBeCorrection(Id));
         }
+
+        return changeResult;
     }
 
-    public void WaitingForTheDefinition()
+    public Result<bool, Error> WaitingForTheDefinition()
     {
-        if (State.CanChangeToWaitingForTheDefinition().IsSuccess)
+        var changeResult = State.CanChangeToWaitingForTheDefinition();
+
+        if (changeResult.IsSuccess)
         {
             State = new WaitingForTheDefinition();
             Causes(new ChangedToWaitingForTheDefinition(Id));
         }
+
+        return changeResult;
     }
 
-    public void DefinitionInSwitch() // via psp agent
+    public Result<bool, Error> DefinitionInSwitch() // via psp agent
     {
-        State = new Defined();
-        Causes(new ChangedToDefinitionInSwitch(Id));
+        var changeResult = State.CanChangeToDefinitionInSwitch();
+
+        if (changeResult.IsSuccess)
+        {
+            State = new Defined();
+            Causes(new ChangedToDefinitionInSwitch(Id));
+        }
+
+        return changeResult;
     }
 
-    public void SerialAssignment()
+    public Result<bool, Error> SerialAssignment()
     {
-        if (State.CanChangeToSerialAssignment().IsSuccess)
+        var changeResult = State.CanChangeToSerialAssignment();
+
+        if (changeResult.IsSuccess)
         {
             State = new SerialAssignment();
             Causes(new ChangedToSerialAssignment(Id));
         }
+
+        return changeResult;
     }
 
-    public void Install() // via pos transaction
+    public Result<bool, Error> Install() // via pos transaction
     {
-        State = new Installed();
-        Causes(new ChangedToInstall(Id));
+        var canChange = State.CanChangeToInstall();
+
+        if (canChange.IsSuccess)
+        {
+            State = new Installed();
+            Causes(new ChangedToInstall(Id));
+        }
+
+        return canChange;
     }
 
-    public void InitialConfirmation()
+    public Result<bool, Error> InitialConfirmation()
     {
-        if (State.CanChangeToInitialConfirmation().IsSuccess)
+        var changeResult = State.CanChangeToInitialConfirmation();
+
+        if (changeResult.IsSuccess)
         {
             State = new InitialConfirmation();
             Causes(new ChangedToInitialConfirmation(Id));
         }
+
+        return changeResult;
     }
 }

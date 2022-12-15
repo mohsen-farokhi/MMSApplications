@@ -10,15 +10,15 @@ public class MerchantContainer
     private Name _lastName;
     private DateTime? _birthDate;
     private NationalCode _nationalCode;
-    private string? _enFirstName;
-    private string? _enLastName;
-    private string? _fatherName;
-    private string? _enFatherName;
+    private Name? _enFirstName;
+    private Name? _enLastName;
+    private Name? _fatherName;
+    private Name? _enFatherName;
 
     public string? _corporationNationalId;
     public string? _registrationNumber;
     public DateTime? _registrationDate;
-    public string? _corporationName;
+    public Name? _corporationName;
     public string? _registrationLocation;
 
     internal Merchant Merchant
@@ -72,7 +72,7 @@ public class MerchantContainer
                     _corporationNationalId = legalMerchant.CorporationNationalId;
                     _registrationNumber = legalMerchant.RegistrationNumber;
                     _registrationDate = legalMerchant.RegistrationDate;
-                    _corporationName = legalMerchant.CorporationNationalId;
+                    _corporationName = legalMerchant.CorporationName;
                     _registrationLocation = legalMerchant.RegistrationLocation;
                     _type = MerchantType.Legal;
                     break;

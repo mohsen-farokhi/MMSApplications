@@ -1,5 +1,4 @@
 ﻿using CSharpFunctionalExtensions;
-using MMSApplications.Domain.Services;
 using System.Text.RegularExpressions;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;
@@ -12,8 +11,7 @@ public class ContractNo : ValueObject
     public const int MaxLength = 50;
     #endregion /Constant(s)
 
-    internal static async Task<Result<ContractNo, Error>> Create
-        (string value, IContractRepository contractRepository)
+    internal static Result<ContractNo, Error> Create(string value)
     {
         if (value.Length < MinLength ||
             value.Length > MaxLength ||
@@ -23,9 +21,6 @@ public class ContractNo : ValueObject
         }
 
         var contract = new ContractNo(value);
-
-        if (await contractRepository.HasContractNo(contract))
-            return Errors.Contract.ContractNoWasDuplicated();
 
         return contract;
     }

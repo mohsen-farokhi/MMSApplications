@@ -9,6 +9,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="DefinedTests.cs" />
+    <Compile Remove="InitialConfirmationTests.cs" />
+    <Compile Remove="NeedToBeCorrectedTests.cs" />
+    <Compile Remove="WaitingForTheDefinitionTests.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="fluentassertions" Version="6.8.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.1.0" />
     <PackageReference Include="Moq" Version="4.18.3" />

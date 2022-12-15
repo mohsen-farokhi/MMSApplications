@@ -7,6 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Model\Contract\DTOs\**" />
+    <EmbeddedResource Remove="Model\Contract\DTOs\**" />
+    <None Remove="Model\Contract\DTOs\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="CSharpFunctionalExtensions" Version="2.37.0" />
   </ItemGroup>
 

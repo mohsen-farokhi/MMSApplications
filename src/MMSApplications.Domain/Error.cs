@@ -58,7 +58,16 @@ public static class Errors
             new Error("cellPhoneNumber.already.verified", "cell phone number already verified");
 
         public static Error InvalidVerificationKey() =>
-            new Error("invalid.verification.key", "invalid verification key");
+            new Error("invalid.verification.key", "verification key is invalid");
+    }
+
+    public static class Merchant
+    {
+        public static Error FirstNameIsInvalid()
+            => new Error("invalid.merchant.firstName", "firstName is invalid");
+
+        public static Error LastNameIsInvalid()
+            => new Error("invalid.merchant.lastName", "lastName is invalid");
     }
 
     public static class General

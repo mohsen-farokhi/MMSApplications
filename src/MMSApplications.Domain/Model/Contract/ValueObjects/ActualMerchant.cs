@@ -6,13 +6,12 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 public class ActualMerchant : Merchant
 {
     internal static new Result<ActualMerchant, Error> Create
-        (Name firstName, Name lastName, string? enFirstName, string? enLastName,
-        NationalCode nationalCode, DateTime? birthDate, string? fatherName, string? enFatherName)
+        (Name firstName, Name lastName, Name? enFirstName, Name? enLastName,
+        NationalCode nationalCode, DateTime? birthDate, Name? fatherName, Name? enFatherName)
     {
         // **************************************************
         var merchantResult = Create
-            (firstName, lastName, enFirstName, enLastName,
-            nationalCode, birthDate, fatherName, enFatherName);
+            (firstName, lastName, nationalCode, birthDate);
 
         if (merchantResult.IsFailure)
             return merchantResult.Value;
@@ -24,8 +23,8 @@ public class ActualMerchant : Merchant
     }
 
     private ActualMerchant
-        (Name firstName, Name lastName, string? enFirstName, string? enLastName,
-        NationalCode nationalCode, DateTime? birthDate, string? fatherName, string? enFatherName) :
+        (Name firstName, Name lastName, Name? enFirstName, Name? enLastName,
+        NationalCode nationalCode, DateTime? birthDate, Name? fatherName, Name? enFatherName) :
         base(firstName, lastName, enFirstName, enLastName, nationalCode, birthDate, fatherName, enFatherName)
     {
     }

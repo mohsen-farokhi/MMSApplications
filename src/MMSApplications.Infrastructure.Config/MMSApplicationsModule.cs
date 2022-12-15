@@ -1,6 +1,7 @@
 ﻿using Autofac;
 using Framework.Application;
 using MMSApplications.Domain.Model.Contract;
+using MMSApplications.Domain.Model.Contract.Builders;
 using MMSApplications.Infrastructure.Persistence;
 
 namespace MMSApplications.Infrastructure.Config;

@@ -1,6 +1,7 @@
 ﻿using CSharpFunctionalExtensions;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using MMSApplications.Domain.SharedKernel.ValueObjects;
+using System.Diagnostics.Contracts;
 
 namespace MMSApplications.Domain.Model.Contract;
 
@@ -8,67 +9,54 @@ public class Shop : Entity<long>
 {
     #region Constant(s)
     public const int BusinessLicenseMaxLength = 20;
-    public const int ReceiptNameMaxLength = 50;
-    public const int SupporterNameMaxLength = 50;
     #endregion /Constant(s)
 
     internal static Result<Shop, Error> Create
         (string businessLicense, NationalCode nationalCode,
         Address address, ContactInfo contactInfo,
         Name name, Name enName, short? businessTypeId, short? subBusinessTypeId,
-        Name ownerName, Name ownerLastName, string? receiptName, int? propertyTypeId,
-        int? suggestedPSPTypeId, short? projectTypeId, short? groupId, string? supporter)
+        Name ownerName, Name ownerLastName, Name? receiptName, int? propertyTypeId,
+        int? suggestedPSPTypeId, short? projectTypeId, short? groupId, Name? supporter)
     {
         // **************************************************
         businessLicense = Framework.Core.String.Fix(businessLicense);
 
+        if (businessLicense is null)
+            return Errors.General.ValueIsRequired(nameof(businessLicense));
+
         if (businessLicense?.Length > BusinessLicenseMaxLength)
-            return Errors.General.InvalidLength("BusinessLicense");
-        // **************************************************
-
-        // **************************************************
-        receiptName = Framework.Core.String.Fix(receiptName);
-
-        if (receiptName?.Length > ReceiptNameMaxLength)
-            return Errors.General.InvalidLength("ReceiptName");
-        // **************************************************
-
-        // **************************************************
-        supporter = Framework.Core.String.Fix(supporter);
-
-        if (supporter?.Length > SupporterNameMaxLength)
-            return Errors.General.InvalidLength("SupporterName");
+            return Errors.General.InvalidLength(nameof(businessLicense));
         // **************************************************
 
         if (ownerName is null)
-            return Errors.General.ValueIsRequired("OwnerName");
+            return Errors.General.ValueIsRequired(nameof(ownerName));
 
         if (ownerLastName is null)
-            return Errors.General.ValueIsRequired("OwnerLastName");
+            return Errors.General.ValueIsRequired(nameof(ownerLastName));
 
         if (name is null)
-            return Errors.General.ValueIsRequired("Name");
+            return Errors.General.ValueIsRequired(nameof(name));
 
         if (nationalCode is null)
-            return Errors.General.ValueIsRequired("NationalCode");
+            return Errors.General.ValueIsRequired(nameof(nationalCode));
 
         if (address is null)
-            return Errors.General.ValueIsRequired("Address");
+            return Errors.General.ValueIsRequired(nameof(address));
 
         if (contactInfo is null)
-            return Errors.General.ValueIsRequired("ContactInfo");
+            return Errors.General.ValueIsRequired(nameof(contactInfo));
 
         if (businessTypeId.HasValue == false)
-            return Errors.General.ValueIsRequired("BusinessTypeId");
+            return Errors.General.ValueIsRequired(nameof(businessTypeId));
 
         if (subBusinessTypeId.HasValue == false)
-            return Errors.General.ValueIsRequired("SubBusinessTypeId");
+            return Errors.General.ValueIsRequired(nameof(subBusinessTypeId));
 
         if (projectTypeId.HasValue == false)
-            return Errors.General.ValueIsRequired("ProjectTypeId");
+            return Errors.General.ValueIsRequired(nameof(projectTypeId));
 
         if (groupId.HasValue == false)
-            return Errors.General.ValueIsRequired("GroupId");
+            return Errors.General.ValueIsRequired(nameof(groupId));
 
         return new Shop
             (businessLicense, nationalCode, address,
@@ -87,9 +75,9 @@ public class Shop : Entity<long>
         Name name, Name enName,
         short businessTypeId, short subBusinessTypeId,
         Name ownerName, Name ownerLastName,
-        string? receiptName, int? propertyTypeId,
+        Name? receiptName, int? propertyTypeId,
         int? suggestedPSPTypeId, short projectTypeId, short groupId,
-        string? supporter)
+        Name? supporter)
     {
         NationalCode = nationalCode;
         BusinessLicense = businessLicense;
@@ -113,8 +101,8 @@ public class Shop : Entity<long>
     public Name EnName { get; private set; }
     public Name OwnerName { get; private set; }
     public Name OwnerLastName { get; private set; }
-    public string? ReceiptName { get; private set; }
-    public string? Supporter { get; private set; }
+    public Name? ReceiptName { get; private set; }
+    public Name? Supporter { get; private set; }
     public string BusinessLicense { get; private set; }
     public short BusinessTypeId { get; private set; }
     public short SubBusinessTypeId { get; private set; }

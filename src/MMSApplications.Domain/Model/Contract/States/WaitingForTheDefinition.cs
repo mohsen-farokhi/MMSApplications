@@ -8,5 +8,5 @@ namespace MMSApplications.Domain.Model.Contract.States;
 public class WaitingForTheDefinition : ContractState
 {
     public override Result<bool, Error> CanChangeNeedToBeCorrect() => true;
-    public override Result<bool, Error> CanChangeToIsDefined() => true;
+    public override Result<bool, Error> CanChangeToDefinitionInSwitch() => true;
 }

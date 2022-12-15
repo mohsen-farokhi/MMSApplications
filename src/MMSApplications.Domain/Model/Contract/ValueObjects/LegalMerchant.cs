@@ -12,15 +12,14 @@ public class LegalMerchant : Merchant
     #endregion /Constant(s)
 
     internal static Result<LegalMerchant, Error> Create
-        (Name firstName, Name lastName, string? enFirstName, string? enLastName,
-        NationalCode nationalCode, DateTime? birthDate, string? fatherName, string? enFatherName,
+        (Name firstName, Name lastName, Name? enFirstName, Name? enLastName,
+        NationalCode nationalCode, DateTime? birthDate, Name? fatherName, Name? enFatherName,
         string? corporationNationalId, string? registrationNumber, DateTime? registrationDate,
-        string? corporationName, string? registrationLocation)
+        Name? corporationName, string? registrationLocation)
     {
         // **************************************************
-        var merchantResult = Create
-            (firstName, lastName, enFirstName, enLastName,
-            nationalCode, birthDate, fatherName, enFatherName);
+        var merchantResult =
+            Create(firstName, lastName, nationalCode, birthDate);
 
         if (merchantResult.IsFailure)
             return merchantResult.Value;
@@ -41,21 +40,6 @@ public class LegalMerchant : Merchant
         // **************************************************
 
         // **************************************************
-        corporationName = Framework.Core.String.Fix(corporationName);
-        Name corporationNameValue = null;
-
-        if (corporationName != null)
-        {
-            var corporationNameResult = Name.Create(corporationName);
-
-            if (corporationNameResult.IsFailure)
-                return corporationNameResult.Error;
-
-            corporationNameValue = corporationNameResult.Value;
-        }
-        // **************************************************
-
-        // **************************************************
         registrationLocation = Framework.Core.String.Fix(registrationLocation);
 
         if (registrationLocation?.Length > RegistrationLocationMaxLength)
@@ -66,12 +50,12 @@ public class LegalMerchant : Merchant
                 (firstName, lastName, enFirstName, enLastName,
                 nationalCode, birthDate, fatherName, enFatherName,
                 corporationNationalId, registrationNumber, registrationDate,
-                corporationNameValue, registrationLocation);
+                corporationName, registrationLocation);
     }
 
     private LegalMerchant
-        (Name firstName, Name lastName, string? enFirstName, string? enLastName,
-        NationalCode nationalCode, DateTime? birthDate, string? fatherName, string? enFatherName,
+        (Name firstName, Name lastName, Name? enFirstName, Name? enLastName,
+        NationalCode nationalCode, DateTime? birthDate, Name? fatherName, Name? enFatherName,
         string? corporationNationalId, string? registrationNumber, DateTime? registrationDate,
         Name? corporationName, string? registrationLocation) :
         base(firstName, lastName, enFirstName, enLastName, nationalCode, birthDate, fatherName, enFatherName)

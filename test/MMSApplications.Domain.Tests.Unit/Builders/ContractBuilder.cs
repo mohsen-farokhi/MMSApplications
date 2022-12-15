@@ -1,23 +1,24 @@
 ﻿using CSharpFunctionalExtensions;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
+using MMSApplications.Domain.Services;
 using Moq;
 
 namespace MMSApplications.Domain.Tests.Unit.Builders;
 
 internal class ContractBuilder
 {
-    private Mock<IContractRepository> _contractRepostiroy;
+    private Mock<IContractNoChecker> _contractNoChecker;
     public ContractBuilder()
     {
-        _contractRepostiroy = new Mock<IContractRepository>();
-        _contractRepostiroy.Setup(c => c.HasContractNo(It.IsAny<ContractNo>()))
+        _contractNoChecker = new Mock<IContractNoChecker>();
+        _contractNoChecker.Setup(c => c.IsDuplicated(It.IsAny<ContractNo>()))
             .ReturnsAsync(false);
     }
 
     public ContractBuilder WithDuplicateContractNo()
     {
-        _contractRepostiroy.Setup(c => c.HasContractNo(It.IsAny<ContractNo>()))
+        _contractNoChecker.Setup(c => c.IsDuplicated(It.IsAny<ContractNo>()))
             .ReturnsAsync(true);
 
         return this;
@@ -26,41 +27,35 @@ internal class ContractBuilder
     public Result<Contract, Error[]> BuildOfDraft()
     {
         var contract =
-            new Model.Contract.ContractBuilder(_contractRepostiroy.Object)
+            new Model.Contract.Builders.ContractBuilder(_contractNoChecker.Object)
             .WithContractNo(value: Constants.Contract.ContractNo)
             .WithAccountInfo(value: Constants.AccountInfo.Account)
-            .WithLegalMerchant(c =>
-            {
-                c.FirstName = Constants.Merchant.FirstName;
-                c.LastName = Constants.Merchant.LastName;
-                c.EnFirstName = Constants.Merchant.EnFirstName;
-                c.FatherName = Constants.Merchant.FatherName;
-                c.EnFatherName = Constants.Merchant.EnFatherName;
-                c.EnLastName = Constants.Merchant.EnLastName;
-                c.BirthDate = Constants.Merchant.BirthDate;
-                c.NationalCode = Constants.Merchant.NationalCode;
-            })
-            .WithShop(c =>
-            {
-                c.BusinessLicense = Constants.Shop.BusinessLicense;
-                c.NationalCode = Constants.Shop.NationalCode;
-                c.PostalCode = Constants.Shop.PostalCode;
-                c.Address = Constants.Shop.Address;
-                c.PhoneNumber1 = Constants.Shop.ShopPhoneNumber1;
-                c.PhoneNumber2 = Constants.Shop.ShopPhoneNumber2;
-                c.Name = Constants.Shop.ShopName;
-                c.EnName = Constants.Shop.ShopEnName;
-                c.BusinessTypeId = Constants.Shop.BusinessTypeId;
-                c.SubBusinessTypeId = Constants.Shop.SubBusinessTypeId;
-                c.OwnerName = Constants.Shop.OwnerName;
-                c.OwnerLastName = Constants.Shop.OwnerLastName;
-                c.ReceiptName = Constants.Shop.ReceiptName;
-                c.PropertyTypeId = Constants.Shop.PropertyTypeId;
-                c.SuggestedPSPTypeId = Constants.Shop.SuggestedPSPTypeId;
-                c.ProjectTypeId = Constants.Shop.ProjectTypeId;
-                c.GroupId = Constants.Shop.GroupId;
-                c.Supporter = Constants.Shop.Supporter;
-            }).BuildOfDraft();
+            .WithLegalMerchant(c => c
+                .WithName(Constants.Merchant.FirstName, Constants.Merchant.LastName)
+                .WithEnName(Constants.Merchant.EnFirstName, Constants.Merchant.EnLastName)
+                .WithFatherName(Constants.Merchant.FatherName, Constants.Merchant.EnFatherName)
+                .WithBirthDate(Constants.Merchant.BirthDate)
+                .WithNationalCode(Constants.Merchant.NationalCode)
+                .WithCorporationNationalId(Constants.Merchant.CorporationNationalId)
+                .WithRegistrationLocation(Constants.Merchant.RegistrationLocation)
+                .WithRegistrationNumber(Constants.Merchant.RegistrationNumber)
+                .WithRegistrationDate(Constants.Merchant.RegistrationDate))
+            .WithShop(c => c
+                .WithBusinessLicense(Constants.Shop.BusinessLicense)
+                .WithNationalCode(Constants.Shop.NationalCode)
+                .WithAddress(Constants.Shop.PostalCode, Constants.Shop.Address)
+                .WithContactInfo(Constants.Shop.ShopPhoneNumber1, Constants.Shop.ShopPhoneNumber2)
+                .WithShopName(Constants.Shop.ShopName, Constants.Shop.ShopEnName)
+                .WithBusinessTypeId(Constants.Shop.BusinessTypeId)
+                .WithSubBusinessTypeId(Constants.Shop.SubBusinessTypeId)
+                .WithOwnerName(Constants.Shop.OwnerName, Constants.Shop.OwnerLastName)
+                .WithReceiptName(Constants.Shop.ReceiptName)
+                .WithPropertyTypeId(Constants.Shop.PropertyTypeId)
+                .WithSuggestedPSPTypeId(Constants.Shop.SuggestedPSPTypeId)
+                .WithProjectTypeId(Constants.Shop.ProjectTypeId)
+                .WithGroupId(Constants.Shop.GroupId)
+                .WithSupporter(Constants.Shop.Supporter))
+            .BuildOfDraft().Result;
 
         if (contract.IsFailure)
             return contract.Error;
@@ -71,41 +66,31 @@ internal class ContractBuilder
     public Result<Contract, Error[]> BuildOfComplete()
     {
         var contract =
-            new Model.Contract.ContractBuilder(_contractRepostiroy.Object)
+            new Model.Contract.Builders.ContractBuilder(_contractNoChecker.Object)
             .WithContractNo(value: Constants.Contract.ContractNo)
             .WithAccountInfo(value: Constants.AccountInfo.Account)
-            .WithLegalMerchant(c =>
-            {
-                c.FirstName = Constants.Merchant.FirstName;
-                c.LastName = Constants.Merchant.LastName;
-                c.EnFirstName = Constants.Merchant.EnFirstName;
-                c.FatherName = Constants.Merchant.FatherName;
-                c.EnFatherName = Constants.Merchant.EnFatherName;
-                c.EnLastName = Constants.Merchant.EnLastName;
-                c.BirthDate = Constants.Merchant.BirthDate;
-                c.NationalCode = Constants.Merchant.NationalCode;
-            })
-            .WithShop(c =>
-            {
-                c.BusinessLicense = Constants.Shop.BusinessLicense;
-                c.NationalCode = Constants.Shop.NationalCode;
-                c.PostalCode = Constants.Shop.PostalCode;
-                c.Address = Constants.Shop.Address;
-                c.PhoneNumber1 = Constants.Shop.ShopPhoneNumber1;
-                c.PhoneNumber2 = Constants.Shop.ShopPhoneNumber2;
-                c.Name = Constants.Shop.ShopName;
-                c.EnName = Constants.Shop.ShopEnName;
-                c.BusinessTypeId = Constants.Shop.BusinessTypeId;
-                c.SubBusinessTypeId = Constants.Shop.SubBusinessTypeId;
-                c.OwnerName = Constants.Shop.OwnerName;
-                c.OwnerLastName = Constants.Shop.OwnerLastName;
-                c.ReceiptName = Constants.Shop.ReceiptName;
-                c.PropertyTypeId = Constants.Shop.PropertyTypeId;
-                c.SuggestedPSPTypeId = Constants.Shop.SuggestedPSPTypeId;
-                c.ProjectTypeId = Constants.Shop.ProjectTypeId;
-                c.GroupId = Constants.Shop.GroupId;
-                c.Supporter = Constants.Shop.Supporter;
-            }).BuildOfComplete();
+            .WithActualMerchant(c => c
+                .WithName(Constants.Merchant.FirstName, Constants.Merchant.LastName)
+                .WithEnName(Constants.Merchant.EnFirstName, Constants.Merchant.EnLastName)
+                .WithFatherName(Constants.Merchant.FatherName, Constants.Merchant.EnFatherName)
+                .WithBirthDate(Constants.Merchant.BirthDate)
+                .WithNationalCode(Constants.Merchant.NationalCode))
+            .WithShop(c => c
+                .WithBusinessLicense(Constants.Shop.BusinessLicense)
+                .WithNationalCode(Constants.Shop.NationalCode)
+                .WithAddress(Constants.Shop.PostalCode, Constants.Shop.Address)
+                .WithContactInfo(Constants.Shop.ShopPhoneNumber1, Constants.Shop.ShopPhoneNumber2)
+                .WithShopName(Constants.Shop.ShopName, Constants.Shop.ShopEnName)
+                .WithBusinessTypeId(Constants.Shop.BusinessTypeId)
+                .WithSubBusinessTypeId(Constants.Shop.SubBusinessTypeId)
+                .WithOwnerName(Constants.Shop.OwnerName, Constants.Shop.OwnerLastName)
+                .WithReceiptName(Constants.Shop.ReceiptName)
+                .WithPropertyTypeId(Constants.Shop.PropertyTypeId)
+                .WithSuggestedPSPTypeId(Constants.Shop.SuggestedPSPTypeId)
+                .WithProjectTypeId(Constants.Shop.ProjectTypeId)
+                .WithGroupId(Constants.Shop.GroupId)
+                .WithSupporter(Constants.Shop.Supporter))
+            .BuildOfComplete().Result;
 
         if (contract.IsFailure)
             return contract.Error;
@@ -120,7 +105,10 @@ internal class ContractBuilder
         contract.Value.NeedToBeCorrect();
         contract.Value.ClearChanges();
 
-        return contract;
+        if (contract.IsFailure)
+            return contract.Error;
+
+        return contract.Value;
     }
 
     public Result<Contract, Error[]> BuildOfWaitingForTheDefinitionState()
@@ -129,6 +117,9 @@ internal class ContractBuilder
 
         contract.Value.WaitingForTheDefinition();
         contract.Value.ClearChanges();
+
+        if (contract.IsFailure)
+            return contract.Error;
 
         return contract;
     }

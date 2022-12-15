@@ -26,7 +26,7 @@ namespace MMSApplications.Infrastructure.Persistence
             await using var transaction = await base.Database.BeginTransactionAsync(cancellationToken);
 
             var affectedRows =
-                await base.SaveChangesAsync(cancellationToken: cancellationToken);
+                await base.SaveChangesAsync(cancellationToken);
 
             if (affectedRows > 0)
             {
