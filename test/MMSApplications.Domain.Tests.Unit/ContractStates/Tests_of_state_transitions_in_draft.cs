@@ -6,14 +6,14 @@ using MMSApplications.Domain.Tests.Unit.Builders;
 
 namespace MMSApplications.Domain.Tests.Unit.ContractStates;
 
-public class Tests_of_state_transitions_in_draft_contract
+public class Tests_of_state_transitions_in_draft
 {
     private Contract _contractForValidTransition;
 
     private static Contract _contractForInvalidTransition =
         new ContractBuilder().BuildOfDraft().Value;
 
-    public Tests_of_state_transitions_in_draft_contract()
+    public Tests_of_state_transitions_in_draft()
     {
         _contractForValidTransition =
             new ContractBuilder().BuildOfDraft().Value;

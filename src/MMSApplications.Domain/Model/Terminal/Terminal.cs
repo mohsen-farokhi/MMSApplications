@@ -14,26 +14,26 @@ public class Terminal : AggregateRoot<long>
         (long? contractId, string merchantNo, string terminalNo)
     {
         if (contractId.HasValue == false)
-            return Errors.General.ValueIsRequired("ContractId");
+            return Errors.General.ValueIsRequired(nameof(contractId));
 
         // **************************************************
         merchantNo = Framework.Core.String.Fix(merchantNo);
 
         if (merchantNo is null)
-            return Errors.General.ValueIsRequired("MerchantNo");
+            return Errors.General.ValueIsRequired(nameof(merchantNo));
 
         if (merchantNo.Length > MerchantNoMaxLength)
-            return Errors.General.InvalidLength("MerchantNo");
+            return Errors.General.InvalidLength(nameof(merchantNo));
         // **************************************************
 
         // **************************************************
         terminalNo = Framework.Core.String.Fix(terminalNo);
 
         if (terminalNo is null)
-            return Errors.General.ValueIsRequired("TerminalNo");
+            return Errors.General.ValueIsRequired(nameof(terminalNo));
 
         if (terminalNo.Length > TerminalNoMaxLength)
-            return Errors.General.InvalidLength("TerminalNo");
+            return Errors.General.InvalidLength(nameof(terminalNo));
         // **************************************************
 
         return new Terminal(contractId.Value, merchantNo, terminalNo);
