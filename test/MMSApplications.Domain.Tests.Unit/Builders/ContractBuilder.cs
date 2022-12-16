@@ -145,4 +145,16 @@ internal class ContractBuilder
 
         return contract;
     }
+
+    public Result<Contract, Error[]> BuildOfSerialAssegmentState()
+    {
+        var contract = BuildOfDefinitionState();
+
+        contract.Value.SerialAssignment();
+
+        if (contract.IsFailure)
+            return contract.Error;
+
+        return contract;
+    }
 }
