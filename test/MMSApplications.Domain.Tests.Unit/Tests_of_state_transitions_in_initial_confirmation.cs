@@ -6,25 +6,30 @@ using MMSApplications.Domain.Tests.Unit.Builders;
 
 namespace MMSApplications.Domain.Tests.Unit;
 
-public class Tests_of_state_transitions_in_a_draft_contract
+public class Tests_of_state_transitions_in_initial_confirmation
 {
-    private static Contract _contract =
-        new ContractBuilder().BuildOfDraft().Value;
+    private static Contract _contract = 
+        new ContractBuilder().BuildOfInitialComfirmation().Value;
+
+    public Tests_of_state_transitions_in_initial_confirmation()
+    {
+        _contract = new ContractBuilder().BuildOfInitialComfirmation().Value;
+    }
 
     public static IEnumerable<object[]> ValidTransitions =>
         new List<object[]>
         {
             new object[] { new Action<Contract>(c => c.NeedToBeCorrect()), typeof(NeedToBeCorrected) },
-            new object[] { new Action<Contract>(c => c.InitialConfirmation()), typeof(InitialConfirmation) },
+            new object[] { new Action<Contract>(c => c.WaitingForTheDefinition()), typeof(WaitingForTheDefinition) },
         };
 
     public static IEnumerable<object[]> InvalidTransitions =>
        new List<object[]>
        {
             new object[] { new Func<Result<bool,Error>>(_contract.Install) },
-            new object[] { new Func<Result<bool,Error>>(_contract.WaitingForTheDefinition) },
             new object[] { new Func<Result<bool,Error>>(_contract.DefinitionInSwitch) },
             new object[] { new Func<Result<bool,Error>>(_contract.SerialAssignment) },
+            new object[] { new Func<Result<bool,Error>>(_contract.InitialConfirmation) },
        };
 
     [Theory]
@@ -38,12 +43,12 @@ public class Tests_of_state_transitions_in_a_draft_contract
 
     [Theory]
     [MemberData(nameof(InvalidTransitions))]
-    public void Invalid_Transitions
+    public void An_error_should_be_returned_when_transit_to_invalid_state
         (Func<Result<bool, Error>> trigger)
     {
         var result = trigger.Invoke();
 
         result.Error.Should().Be(Errors.Contract.StateCannotBeChanged());
-        _contract.State.Should().BeOfType(typeof(Draft));
+        _contract.State.Should().BeOfType(typeof(InitialConfirmation));
     }
 }

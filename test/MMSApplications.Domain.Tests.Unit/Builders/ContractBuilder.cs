@@ -98,12 +98,23 @@ internal class ContractBuilder
         return contract.Value;
     }
 
+    public Result<Contract, Error[]> BuildOfInitialComfirmation()
+    {
+        var contract = BuildOfDraft();
+
+        contract.Value.InitialConfirmation();
+
+        if (contract.IsFailure)
+            return contract.Error;
+
+        return contract;
+    }
+
     public Result<Contract, Error[]> BuildOfNeedToBeCorrectionState()
     {
         var contract = BuildOfComplete();
 
         contract.Value.NeedToBeCorrect();
-        contract.Value.ClearChanges();
 
         if (contract.IsFailure)
             return contract.Error;
@@ -116,7 +127,6 @@ internal class ContractBuilder
         var contract = BuildOfComplete();
 
         contract.Value.WaitingForTheDefinition();
-        contract.Value.ClearChanges();
 
         if (contract.IsFailure)
             return contract.Error;
