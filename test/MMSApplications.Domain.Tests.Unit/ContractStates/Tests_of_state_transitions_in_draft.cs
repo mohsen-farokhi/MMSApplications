@@ -25,8 +25,8 @@ public class Tests_of_state_transitions_in_draft
     public static IEnumerable<object[]> ValidTransitions =>
         new List<object[]>
         {
-            new object[] { new Action<Contract>(c => c.NeedToBeCorrect()), typeof(NeedToBeCorrected) },
             new object[] { new Action<Contract>(c => c.InitialConfirmation()), typeof(InitialConfirmation) },
+            new object[] { new Action<Contract>(c => c.NeedToBeCorrect()), typeof(NeedToBeCorrected) },
         };
 
     public static IEnumerable<object[]> InvalidTransitions =>

@@ -2,7 +2,7 @@
 {
     public interface IEvent
     {
-        public DateTime PublishDateTime { get; }
+        public DateTime CreatedDate { get; }
         public Guid EventId { get; }
     }
 }

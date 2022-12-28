@@ -1,19 +1,20 @@
 ﻿using CSharpFunctionalExtensions;
 
-namespace Framework.Domain
+namespace Framework.Domain;
+
+public abstract class AggregateRoot<TKey> : 
+    Entity<TKey>, IAggregateRoot
 {
-    public abstract class AggregateRoot<TKey> : Entity<TKey>, IAggregateRoot
+    private List<DomainEvent> _domainEvents = new();
+
+    public IReadOnlyCollection<DomainEvent> GetDomainEvents() => _domainEvents;
+
+    protected void Causes(DomainEvent @event)
     {
-        private List<IDomainEvent> _changes = new List<IDomainEvent>();
-        protected void Causes(IDomainEvent @event)
-        {
-            _changes.Add(@event);
-        }
-        public IReadOnlyList<IDomainEvent> GetChanges() => _changes;
-        public void ClearChanges()
-        {
-            _changes.Clear();
-        }
+        _domainEvents.Add(@event);
+    }
+    public void ClearDomainEvents()
+    {
+        _domainEvents.Clear();
     }
 }
- 

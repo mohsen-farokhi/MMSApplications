@@ -7,5 +7,9 @@ namespace MMSApplications.Domain.Model.Contract.States;
 /// </summary>
 public class SerialAssignment : ContractState
 {
+    public SerialAssignment() :
+        base(SerialAssignment.Value, SerialAssignment.Name)
+    {
+    }
     public override Result<bool, Error> CanChangeToInstall() => true;
 }

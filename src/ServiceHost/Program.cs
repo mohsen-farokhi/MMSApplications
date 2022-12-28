@@ -2,7 +2,8 @@ using MMSApplications.Infrastructure.Config;
 using ServiceHost.Conventions;
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
-using System.Reflection;
+using Microsoft.EntityFrameworkCore;
+using MMSApplications.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +19,14 @@ builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
     {
         builder.RegisterModule(new MMSApplicationsModule());
     });
+
+
+builder.Services.AddDbContext<DatabaseContext>(options =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("ConnectionString");
+    options.UseSqlServer(connectionString);
+});
+
 
 var app = builder.Build();
 

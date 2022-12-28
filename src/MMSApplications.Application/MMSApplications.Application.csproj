@@ -7,7 +7,19 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="MediatR" Version="11.1.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="7.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="11.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Framework\src\Framework.Application\Framework.Application.csproj" />
+    <ProjectReference Include="..\MMSApplications.Application.Contracts\MMSApplications.Application.Contracts.csproj" />
     <ProjectReference Include="..\MMSApplications.Domain\MMSApplications.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="IntegrationEventHandlers\" />
   </ItemGroup>
 
 </Project>

@@ -7,12 +7,12 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 public class AccountInfo : ValueObject
 {
     #region Constant(s)
-    public const int MaxLength = 200;
+    public const int MaxLength = 30;
     public const string AccountRegularExpression = @"^(?=.{13}$)[0-9]*$";
     public const string IBanRegularExpression = @"^(?=.{24}$)[0-9]*$";
     #endregion /Constant(s)
 
-    internal static Result<AccountInfo, Error> Create(string value)
+    public static Result<AccountInfo, Error> Create(string value)
     {
         value = Framework.Core.String.Fix(value);
 
@@ -33,16 +33,22 @@ public class AccountInfo : ValueObject
 
         var bank = Bank.From(int.Parse(value.Substring(3, 2)));
 
-        return new AccountInfo(value, bank);
+        return new AccountInfo(value, bank.Value);
     }
 
-    private AccountInfo(string iban, Bank bank)
+    private AccountInfo(string iban, int bankId)
     {
         Iban = iban;
-        Bank = bank;
+        BankId = bankId;
+    }
+
+    private AccountInfo()
+    {
     }
 
     public string Iban { get; private set; }
+
+    public int BankId { get; private set; }
     public Bank Bank { get; private set; }
 
     protected override IEnumerable<object?> GetEqualityComponents()

@@ -10,4 +10,9 @@
     <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.2.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\..\Framework\src\Framework.Application\Framework.Application.csproj" />
+    <ProjectReference Include="..\MMSApplications.Application.Contracts\MMSApplications.Application.Contracts.csproj" />
+  </ItemGroup>
+
 </Project>

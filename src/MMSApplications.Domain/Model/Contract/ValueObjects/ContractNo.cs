@@ -11,7 +11,7 @@ public class ContractNo : ValueObject
     public const int MaxLength = 50;
     #endregion /Constant(s)
 
-    internal static Result<ContractNo, Error> Create(string value)
+    public static Result<ContractNo, Error> Create(string value)
     {
         if (value.Length < MinLength ||
             value.Length > MaxLength ||

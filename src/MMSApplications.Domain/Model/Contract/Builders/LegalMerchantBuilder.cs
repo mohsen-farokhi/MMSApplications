@@ -16,7 +16,7 @@ public class LegalMerchantBuilder
     private string? _corporationNationalId;
     private string? _registrationNumber;
     private DateTime? _registrationDate;
-    private Name? _corporationName;
+    private string? _corporationName;
     private string _registrationLocation;
     private NationalCode _nationalCode;
 
@@ -131,17 +131,19 @@ public class LegalMerchantBuilder
 
     public LegalMerchantBuilder WithCorporationName(string? value)
     {
-        value = Framework.Core.String.Fix(value);
+        _corporationName = value;
 
-        if (value != null)
-        {
-            var result = Name.Create(value);
+        //value = Framework.Core.String.Fix(value);
 
-            if (result.IsFailure)
-                _errors.Add(result.Error);
-            else
-                _corporationName = result.Value;
-        }
+        //if (value != null)
+        //{
+        //    var result = Name.Create(value);
+
+        //    if (result.IsFailure)
+        //        _errors.Add(result.Error);
+        //    else
+        //        _corporationName = result.Value;
+        //}
 
         return this;
     }

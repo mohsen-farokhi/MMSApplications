@@ -7,5 +7,9 @@ namespace MMSApplications.Domain.Model.Contract.States;
 /// </summary>
 public class NeedToBeCorrected : ContractState
 {
+    public NeedToBeCorrected() : 
+        base(NeedToBeCorrected.Value, NeedToBeCorrected.Name)
+    {
+    }
     public override Result<bool, Error> CanChangeToInitialConfirmation() => true;
 }

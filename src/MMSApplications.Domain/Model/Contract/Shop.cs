@@ -113,4 +113,6 @@ public class Shop : Entity<long>
     public NationalCode NationalCode { get; private set; }
     public Address Address { get; private set; }
     public ContactInfo ContactInfo { get; private set; }
+    public long ContractId { get; private set; }
+    public virtual Contract Contract { get; private set; }
 }

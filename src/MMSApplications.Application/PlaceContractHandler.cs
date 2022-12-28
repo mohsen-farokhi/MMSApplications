@@ -1,0 +1,61 @@
+﻿using Framework.Application;
+using MMSApplications.Application.Contracts;
+using MMSApplications.Application.TestBuilders;
+using MMSApplications.Domain.Model.Contract;
+using MMSApplications.Domain.Model.Contract.Builders;
+
+namespace MMSApplications.Application;
+
+public partial class PlaceContractHandler : 
+    ICommandHandler<PlaceContract>
+{
+    private readonly IContractRepository _contractRepository;
+    private readonly ContractBuilder _contractBuilder;
+
+    public PlaceContractHandler
+        (IContractRepository contractRepository,
+        ContractBuilder contractBuilder)
+    {
+        _contractRepository = contractRepository;
+        _contractBuilder = contractBuilder;
+    }
+    
+    public async Task Handle(PlaceContract command)
+    {
+        var contract = await _contractBuilder
+            .WithContractNo(value: Constants.Contract.ContractNo)
+            .WithAccountInfo(value: Constants.AccountInfo.Account)
+            .WithLegalMerchant(c => c
+                .WithName(Constants.Merchant.FirstName, Constants.Merchant.LastName)
+                .WithEnName(Constants.Merchant.EnFirstName, Constants.Merchant.EnLastName)
+                .WithFatherName(Constants.Merchant.FatherName, Constants.Merchant.EnFatherName)
+                .WithBirthDate(Constants.Merchant.BirthDate)
+                .WithNationalCode(Constants.Merchant.NationalCode)
+                .WithCorporationNationalId(Constants.Merchant.CorporationNationalId)
+                .WithRegistrationLocation(Constants.Merchant.RegistrationLocation)
+                .WithRegistrationNumber(Constants.Merchant.RegistrationNumber)
+                .WithRegistrationDate(Constants.Merchant.RegistrationDate))
+            .WithShop(c => c
+                .WithBusinessLicense(Constants.Shop.BusinessLicense)
+                .WithNationalCode(Constants.Shop.NationalCode)
+                .WithAddress(Constants.Shop.PostalCode, Constants.Shop.Address)
+                .WithContactInfo(Constants.Shop.ShopPhoneNumber1, Constants.Shop.ShopPhoneNumber2)
+                .WithShopName(Constants.Shop.ShopName, Constants.Shop.ShopEnName)
+                .WithBusinessTypeId(Constants.Shop.BusinessTypeId)
+                .WithSubBusinessTypeId(Constants.Shop.SubBusinessTypeId)
+                .WithOwnerName(Constants.Shop.OwnerName, Constants.Shop.OwnerLastName)
+                .WithReceiptName(Constants.Shop.ReceiptName)
+                .WithPropertyTypeId(Constants.Shop.PropertyTypeId)
+                .WithSuggestedPSPTypeId(Constants.Shop.SuggestedPSPTypeId)
+                .WithProjectTypeId(Constants.Shop.ProjectTypeId)
+                .WithGroupId(Constants.Shop.GroupId)
+                .WithSupporter(Constants.Shop.Supporter))
+            .BuildOfDraft();
+
+        if (contract.IsFailure)
+            throw new Exception(string.Join(",",contract.Error.Select(c => c.Message)));
+
+        await _contractRepository.InsertAsync(contract.Value);
+        await _contractRepository.UnitOfWork.CommitAsync();
+    }
+}

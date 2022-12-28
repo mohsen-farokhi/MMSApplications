@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Framework.Domain;
+using System.Linq;
+using Microsoft.EntityFrameworkCore;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 
@@ -6,25 +8,33 @@ namespace MMSApplications.Infrastructure.Persistence;
 
 public class ContractRepository : IContractRepository
 {
-
-    private readonly Repository<Contract> _repository;
+    private readonly Repository<Contract, DatabaseContext> _repository;
 
     public ContractRepository(DatabaseContext dbContext)
     {
-        _repository = new Repository<Contract>(dbContext);
+        _repository =
+            new Repository<Contract, DatabaseContext>(dbContext);
     }
 
-    public async Task Add(Contract contract) =>
+    public IUnitOfWork UnitOfWork => _repository.Context;
+
+    public async Task InsertAsync(Contract contract) =>
         await _repository.AddAsync(contract);
 
-    public async Task<Contract> Get(long id) =>
-        await _repository.FindAsync(id);
+    public async Task<Contract> GetByIdAsync(long id)
+    {
+        var contract = await _repository.DbSet
+            .Where(c => c.Id == id)
+            .Include(c => c.Shop)
+            .FirstOrDefaultAsync();
+
+        return contract;
+    }
 
     public async Task<bool> HasContractNo(ContractNo contractNo)
     {
-        var result =
-            await _repository.DbSet
-            .AnyAsync(c => c.ContractNo == contractNo);
+        var result = await _repository.DbSet.AsNoTracking().AnyAsync
+            (c => c.ContractNo == contractNo);
 
         return result;
     }

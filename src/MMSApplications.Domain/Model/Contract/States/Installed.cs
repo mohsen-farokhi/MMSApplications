@@ -4,5 +4,7 @@
 /// </summary>
 public class Installed : ContractState
 {
-
+    public Installed() : base(Installed.Value, Installed.Name)
+    {
+    }
 }

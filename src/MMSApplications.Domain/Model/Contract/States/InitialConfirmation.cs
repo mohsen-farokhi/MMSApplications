@@ -7,6 +7,10 @@ namespace MMSApplications.Domain.Model.Contract.States;
 /// </summary>
 public class InitialConfirmation : ContractState
 {
+    public InitialConfirmation() : 
+        base(InitialConfirmation.Value, InitialConfirmation.Name)
+    {
+    }
     public override Result<bool, Error> CanChangeNeedToBeCorrect() => true;
     public override Result<bool, Error> CanChangeToWaitingForTheDefinition() => true;
 }

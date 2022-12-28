@@ -3,6 +3,7 @@ using Framework.Domain;
 using MMSApplications.Domain.Model.Contract.Events;
 using MMSApplications.Domain.Model.Contract.States;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MMSApplications.Domain.Model.Contract;
 
@@ -65,7 +66,7 @@ public class Contract : AggregateRoot<long>
         ContractNo contractNo, Shop shop)
     {
         Merchant = merchant;
-        State = new Draft();
+        State = ContractStateFactory.Create<Draft>();
         AccountInfo = accountInfo;
         ContractNo = contractNo;
         Shop = shop;
@@ -75,12 +76,22 @@ public class Contract : AggregateRoot<long>
     {
     }
 
-    public ContractState State { get; private set; }
+    public int StateId { get; private set; }
+
+    private ContractState _state;
+    public ContractState State
+    {
+        get => StateId > 0 ? ContractStateFactory.GetByValue(StateId) : _state;
+        private set => _state = value;
+    }
+
     public AccountInfo AccountInfo { get; private set; }
     public ContractNo ContractNo { get; private set; }
     public Shop Shop { get; private set; }
 
     private readonly MerchantContainer _merchant = new();
+
+    [NotMapped]
     public Merchant Merchant
     {
         get => _merchant.Merchant;
@@ -93,7 +104,7 @@ public class Contract : AggregateRoot<long>
 
         if (changeResult.IsSuccess)
         {
-            State = new NeedToBeCorrected();
+            State = ContractStateFactory.Create<NeedToBeCorrected>();
             Causes(new ChangedToNeedBeCorrection(Id));
         }
 
@@ -106,7 +117,7 @@ public class Contract : AggregateRoot<long>
 
         if (changeResult.IsSuccess)
         {
-            State = new WaitingForTheDefinition();
+            State = ContractStateFactory.Create<WaitingForTheDefinition>();
             Causes(new ChangedToWaitingForTheDefinition(Id));
         }
 
@@ -119,7 +130,7 @@ public class Contract : AggregateRoot<long>
 
         if (changeResult.IsSuccess)
         {
-            State = new Defined();
+            State = ContractStateFactory.Create<Defined>();
             Causes(new ChangedToDefinitionInSwitch(Id));
         }
 
@@ -132,7 +143,7 @@ public class Contract : AggregateRoot<long>
 
         if (changeResult.IsSuccess)
         {
-            State = new SerialAssignment();
+            State = ContractStateFactory.Create<SerialAssignment>();
             Causes(new ChangedToSerialAssignment(Id));
         }
 
@@ -141,15 +152,15 @@ public class Contract : AggregateRoot<long>
 
     public Result<bool, Error> Install() // via pos transaction
     {
-        var canChange = State.CanChangeToInstall();
+        var changeResult = State.CanChangeToInstall();
 
-        if (canChange.IsSuccess)
+        if (changeResult.IsSuccess)
         {
-            State = new Installed();
+            State = ContractStateFactory.Create<Installed>();
             Causes(new ChangedToInstall(Id));
         }
 
-        return canChange;
+        return changeResult;
     }
 
     public Result<bool, Error> InitialConfirmation()
@@ -158,7 +169,7 @@ public class Contract : AggregateRoot<long>
 
         if (changeResult.IsSuccess)
         {
-            State = new InitialConfirmation();
+            State = ContractStateFactory.Create<InitialConfirmation>();
             Causes(new ChangedToInitialConfirmation(Id));
         }
 

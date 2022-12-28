@@ -1,0 +1,6 @@
+﻿namespace Framework.Application;
+
+public interface IIntegrationEventHandler<T> where T : IntegrationEvent
+{
+    Task Handle(T @event);
+}

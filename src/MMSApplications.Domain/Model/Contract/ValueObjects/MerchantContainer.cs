@@ -1,4 +1,5 @@
 ﻿using MMSApplications.Domain.SharedKernel.ValueObjects;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 
@@ -18,10 +19,11 @@ public class MerchantContainer
     public string? _corporationNationalId;
     public string? _registrationNumber;
     public DateTime? _registrationDate;
-    public Name? _corporationName;
+    public string? _corporationName;
     public string? _registrationLocation;
 
-    internal Merchant Merchant
+    [NotMapped]
+    public Merchant Merchant
     {
         get
         {

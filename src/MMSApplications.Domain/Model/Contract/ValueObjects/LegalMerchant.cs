@@ -15,7 +15,7 @@ public class LegalMerchant : Merchant
         (Name firstName, Name lastName, Name? enFirstName, Name? enLastName,
         NationalCode nationalCode, DateTime? birthDate, Name? fatherName, Name? enFatherName,
         string? corporationNationalId, string? registrationNumber, DateTime? registrationDate,
-        Name? corporationName, string? registrationLocation)
+        string? corporationName, string? registrationLocation)
     {
         // **************************************************
         var merchantResult =
@@ -57,7 +57,7 @@ public class LegalMerchant : Merchant
         (Name firstName, Name lastName, Name? enFirstName, Name? enLastName,
         NationalCode nationalCode, DateTime? birthDate, Name? fatherName, Name? enFatherName,
         string? corporationNationalId, string? registrationNumber, DateTime? registrationDate,
-        Name? corporationName, string? registrationLocation) :
+        string? corporationName, string? registrationLocation) :
         base(firstName, lastName, enFirstName, enLastName, nationalCode, birthDate, fatherName, enFatherName)
     {
         CorporationNationalId = corporationNationalId;
@@ -74,7 +74,7 @@ public class LegalMerchant : Merchant
     public string? CorporationNationalId { get; private set; }
     public string? RegistrationNumber { get; private set; }
     public DateTime? RegistrationDate { get; private set; }
-    public Name? CorporationName { get; private set; }
+    public string? CorporationName { get; private set; }
     public string? RegistrationLocation { get; private set; }
 
     protected override IEnumerable<object> GetEqualityComponents()

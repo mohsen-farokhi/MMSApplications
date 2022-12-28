@@ -8,10 +8,13 @@
 
   <ItemGroup>
     <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="MediatR.Extensions.Autofac.DependencyInjection" Version="9.1.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\Framework\src\Framework.Application\Framework.Application.csproj" />
+    <ProjectReference Include="..\MMSApplications.Application.Contracts\MMSApplications.Application.Contracts.csproj" />
+    <ProjectReference Include="..\MMSApplications.Application\MMSApplications.Application.csproj" />
     <ProjectReference Include="..\MMSApplications.Domain\MMSApplications.Domain.csproj" />
     <ProjectReference Include="..\MMSApplications.Infrastructure.Persistence\MMSApplications.Infrastructure.Persistence.csproj" />
   </ItemGroup>

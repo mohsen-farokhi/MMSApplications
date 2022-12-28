@@ -1,14 +1,6 @@
-﻿namespace Framework.Domain
-{
-    public abstract class DomainEvent : IDomainEvent
-    {
-        protected DomainEvent()
-        {
-            PublishDateTime = DateTime.Now;
-            EventId = Guid.NewGuid();
-        }
+﻿using MediatR;
 
-        public DateTime PublishDateTime { get; private set; }
-        public Guid EventId { get; private set; }
-    }
+namespace Framework.Domain
+{
+    public abstract record DomainEvent : INotification;
 }

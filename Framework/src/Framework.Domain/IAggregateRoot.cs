@@ -2,7 +2,7 @@
 {
     public interface IAggregateRoot
     {
-        IReadOnlyList<IDomainEvent> GetChanges();
-        void ClearChanges();
+        IReadOnlyCollection<DomainEvent> GetDomainEvents();
+        void ClearDomainEvents();
     }
 }

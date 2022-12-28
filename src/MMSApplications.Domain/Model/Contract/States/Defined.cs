@@ -7,5 +7,8 @@ namespace MMSApplications.Domain.Model.Contract.States;
 /// </summary>
 public class Defined : ContractState
 {
+    public Defined() : base(Defined.Value, Defined.Name)
+    {
+    }
     public override Result<bool, Error> CanChangeToSerialAssignment() => true;
 }

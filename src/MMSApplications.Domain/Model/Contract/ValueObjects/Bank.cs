@@ -5,7 +5,15 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 
 public class Bank : Enumeration
 {
-    internal Bank(int id, string name) : base(id, name)
+    #region Constant(s)
+    public const int MaxLength = 50;
+    #endregion /Constant(s)
+
+    internal Bank(int value, string name) : base(value, name)
+    {
+    }
+
+    private Bank()
     {
     }
 
@@ -20,13 +28,13 @@ public class Bank : Enumeration
         return new[] { Ayandeh, Meli, Parsian, Mellat, Saman };
     }
 
-    public static Bank From(int id)
+    public static Bank From(int value)
     {
-        var bank = List().SingleOrDefault(s => s.Id == id);
+        var bank = List().SingleOrDefault(s => s.Value == value);
 
         if (bank is null)
             throw new KeyNotFoundException
-                ($"Possible values for Bank: {string.Join(",", List().Select(s => s.Name))}");
+                ($"Possible values for Bank: {string.Join(",", List().Select(s => s.Value))}");
 
         return bank;
     }
