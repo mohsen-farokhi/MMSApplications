@@ -4,8 +4,7 @@ using MMSApplications.Domain.Model.Contract.Events;
 
 namespace MMSApplications.Application.Services;
 
-public interface IContractIntegrationEventMapper : 
-    IIntegrationEventMapper
+public interface IContractIntegrationEventMapper : IIntegrationEventMapper
 {
 }
 

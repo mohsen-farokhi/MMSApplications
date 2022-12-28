@@ -15,7 +15,7 @@ public abstract class IntegrationEventMapper :
 
     public IIntegrationEventFactory Factory { get; }
 
-    public List<OutboxIntegrationEvent> Map
+    public IList<OutboxIntegrationEvent> Map
         (IEnumerable<DomainEvent> domainEvents)
     {
         var integrationEvents = domainEvents

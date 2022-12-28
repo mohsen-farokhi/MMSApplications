@@ -4,6 +4,7 @@ using MediatR;
 using MediatR.Extensions.Autofac.DependencyInjection;
 using MediatR.Extensions.Autofac.DependencyInjection.Builder;
 using MMSApplications.Application;
+using MMSApplications.Application.EventHandlers;
 using MMSApplications.Application.Services;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.Builders;
@@ -21,6 +22,9 @@ public class MMSApplicationsModule : Module
             .As(type => type.GetInterfaces()
                 .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(ICommandHandler<>))))
             .InstancePerLifetimeScope();
+
+        builder.RegisterAssemblyTypes(typeof(ChangedToInitialConfirmationHandler).Assembly)
+                .AsClosedTypesOf(typeof(INotificationHandler<>));
 
         builder.RegisterMediatR(MediatRConfigurationBuilder
             .Create(typeof(ChangedToInitialConfirmation).Assembly)

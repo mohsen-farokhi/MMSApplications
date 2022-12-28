@@ -65,8 +65,5 @@ public abstract class DbContextBase<T> :
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        //modelBuilder.Ignore(typeof(AggregateRoot<>));
-        //modelBuilder.Entity(typeof(AggregateRoot<>))
-        //    .Ignore(propertyName: "DomainEvents");
     }
 }

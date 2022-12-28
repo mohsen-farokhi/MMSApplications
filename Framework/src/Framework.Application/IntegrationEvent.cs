@@ -13,6 +13,6 @@ public abstract class IntegrationEvent
         CreatedDate = DateTime.Now;
     }
 
-    public readonly Guid Id;
-    public readonly DateTime CreatedDate;
+    public Guid Id { get; }
+    public DateTime CreatedDate { get; }
 }

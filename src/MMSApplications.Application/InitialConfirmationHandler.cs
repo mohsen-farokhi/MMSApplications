@@ -14,6 +14,7 @@ public class InitialConfirmationHandler :
     {
         _contractRepository = contractRepository;
     }
+
     public async Task Handle(InitialConfirmation command)
     {
         var foundContract =
