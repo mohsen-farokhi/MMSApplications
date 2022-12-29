@@ -16,7 +16,7 @@ internal class ContractMapping : IEntityTypeConfiguration<Contract>
         builder.ToTable("Contracts");
 
         builder.Property(c => c.State)
-            .HasConversion(c => c.Value, c => Enumeration.FromValue<ContractState>(c));
+            .HasConversion(c => c.Value, c => ContractStateFactory.GetByValue(c));
 
         builder.OwnsOne(c => c.AccountInfo, c =>
         {

@@ -18,6 +18,9 @@ public class ContractIntegrationEventMapper :
             ChangedToInitialConfirmation @event => 
                 new ChangedToInitialConfirmationIntegrationEvent(@event.ContractId),
 
+            ChangedToNeedToBeCorrection @event =>
+                new ChangedToNeedToBeCorrectIntegrationEvent(@event.ContractId),
+
             { } => null
         };
     }

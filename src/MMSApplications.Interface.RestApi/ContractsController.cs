@@ -33,4 +33,14 @@ public class ContractsController : ControllerBase
 
         return Ok();
     }
+
+    [HttpPatch("{contractId}/NeedToBeCorrect")]
+    public async Task<IActionResult> NeedToBeCorrect
+        (long contractId)
+    {
+        await _commandBus.Dispatch
+            (new NeedToBeCorrect(contractId));
+
+        return Ok();
+    }
 }

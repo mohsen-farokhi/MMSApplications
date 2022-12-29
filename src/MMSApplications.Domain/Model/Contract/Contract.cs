@@ -97,7 +97,7 @@ public class Contract : AggregateRoot<long>
         if (changeResult.IsSuccess)
         {
             State = ContractStateFactory.Create<NeedToBeCorrected>();
-            Causes(new ChangedToNeedBeCorrection(Id));
+            Causes(new ChangedToNeedToBeCorrection(Id));
         }
 
         return changeResult;
