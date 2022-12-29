@@ -60,21 +60,7 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                     State = table.Column<int>(type: "int", nullable: false),
                     Iban = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
                     BankId = table.Column<int>(type: "int", nullable: false),
-                    ContractNo = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false),
-                    BirthDate = table.Column<DateTime>(type: "date", nullable: true),
-                    CorporationName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    CorporationNationalId = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
-                    EnFatherName = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
-                    EnFirstName = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
-                    EnLastName = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
-                    FatherName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    FirstName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    LastName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
-                    NationalCode = table.Column<string>(type: "varchar(10)", unicode: false, maxLength: 10, nullable: true),
-                    RegistrationDate = table.Column<DateTime>(type: "date", nullable: true),
-                    RegistrationLocation = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
-                    RegistrationNumber = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
-                    Type = table.Column<int>(type: "int", nullable: true)
+                    ContractNo = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false)
                 },
                 constraints: table =>
                 {
@@ -84,6 +70,37 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                         column: x => x.BankId,
                         principalTable: "Banks",
                         principalColumn: "Value",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Merchants",
+                columns: table => new
+                {
+                    ContractId = table.Column<long>(type: "bigint", nullable: false),
+                    BirthDate = table.Column<DateTime>(type: "date", nullable: true),
+                    CorporationName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    CorporationNationalId = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
+                    EnFatherName = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
+                    EnFirstName = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
+                    EnLastName = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
+                    FatherName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: true),
+                    FirstName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    LastName = table.Column<string>(type: "nvarchar(50)", maxLength: 50, nullable: false),
+                    NationalCode = table.Column<string>(type: "varchar(10)", unicode: false, maxLength: 10, nullable: false),
+                    RegistrationDate = table.Column<DateTime>(type: "date", nullable: true),
+                    RegistrationLocation = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: true),
+                    RegistrationNumber = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: true),
+                    Type = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Merchants", x => x.ContractId);
+                    table.ForeignKey(
+                        name: "FK_Merchants_Contracts_ContractId",
+                        column: x => x.ContractId,
+                        principalTable: "Contracts",
+                        principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
@@ -167,6 +184,9 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "ContractStates");
+
+            migrationBuilder.DropTable(
+                name: "Merchants");
 
             migrationBuilder.DropTable(
                 name: "OutboxIntegrationEvents");

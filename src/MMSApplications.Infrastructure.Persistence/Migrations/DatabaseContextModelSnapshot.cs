@@ -367,7 +367,7 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
                             b1.HasKey("ContractId");
 
-                            b1.ToTable("Contracts");
+                            b1.ToTable("Merchants", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("ContractId");

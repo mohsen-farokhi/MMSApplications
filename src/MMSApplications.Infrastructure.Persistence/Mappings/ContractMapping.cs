@@ -50,6 +50,10 @@ internal class ContractMapping : IEntityTypeConfiguration<Contract>
 
         builder.OwnsOne<MerchantContainer>("_merchant", c =>
         {
+            c.ToTable("Merchants");
+
+            c.WithOwner().HasForeignKey("ContractId");
+
             c.Property<Name>("_firstName")
                 .HasColumnName(nameof(Merchant.FirstName))
                 .HasMaxLength(Name.MaxLength)

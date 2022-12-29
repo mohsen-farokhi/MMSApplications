@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MMSApplications.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20221229073831_Init")]
+    [Migration("20221229111602_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -370,7 +370,7 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
                             b1.HasKey("ContractId");
 
-                            b1.ToTable("Contracts");
+                            b1.ToTable("Merchants", (string)null);
 
                             b1.WithOwner()
                                 .HasForeignKey("ContractId");

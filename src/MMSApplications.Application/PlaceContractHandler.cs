@@ -31,6 +31,7 @@ public partial class PlaceContractHandler :
                 .WithFatherName(Constants.Merchant.FatherName, Constants.Merchant.EnFatherName)
                 .WithBirthDate(Constants.Merchant.BirthDate)
                 .WithNationalCode(Constants.Merchant.NationalCode)
+                .WithCorporationName(Constants.Merchant.CorporationName)
                 .WithCorporationNationalId(Constants.Merchant.CorporationNationalId)
                 .WithRegistrationLocation(Constants.Merchant.RegistrationLocation)
                 .WithRegistrationNumber(Constants.Merchant.RegistrationNumber)
