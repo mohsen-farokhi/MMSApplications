@@ -1,5 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Framework.Domain;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.States;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
@@ -13,13 +15,8 @@ internal class ContractMapping : IEntityTypeConfiguration<Contract>
     {
         builder.ToTable("Contracts");
 
-        builder.HasOne(c => c.State)
-                .WithMany()
-                .HasForeignKey(foreignKeyPropertyNames: "StateId")
-                .IsRequired(required: true);
-
-        builder.Property<int>("StateId")
-            .HasColumnName("StateId");
+        builder.Property(c => c.State)
+            .HasConversion(c => c.Value, c => Enumeration.FromValue<ContractState>(c));
 
         builder.OwnsOne(c => c.AccountInfo, c =>
         {

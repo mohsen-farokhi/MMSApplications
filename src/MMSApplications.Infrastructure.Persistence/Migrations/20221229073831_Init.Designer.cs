@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MMSApplications.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20221228021940_Init")]
+    [Migration("20221229073831_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -64,13 +64,10 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                         .HasColumnType("varchar(50)")
                         .HasColumnName("ContractNo");
 
-                    b.Property<int>("StateId")
-                        .HasColumnType("int")
-                        .HasColumnName("StateId");
+                    b.Property<int>("State")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("StateId");
 
                     b.ToTable("Contracts", (string)null);
                 });
@@ -256,12 +253,6 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
             modelBuilder.Entity("MMSApplications.Domain.Model.Contract.Contract", b =>
                 {
-                    b.HasOne("MMSApplications.Domain.Model.Contract.States.ContractState", "State")
-                        .WithMany()
-                        .HasForeignKey("StateId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.OwnsOne("MMSApplications.Domain.Model.Contract.ValueObjects.AccountInfo", "AccountInfo", b1 =>
                         {
                             b1.Property<long>("ContractId")
@@ -387,8 +378,6 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
                     b.Navigation("AccountInfo")
                         .IsRequired();
-
-                    b.Navigation("State");
 
                     b.Navigation("_merchant");
                 });

@@ -56,7 +56,7 @@ public class Contract : AggregateRoot<long>
             return Errors.General.ValueIsInvalid(nameof(merchant.EnFatherName));
 
         var contract = draftResult.Value;
-        contract.State = new InitialConfirmation();
+        contract.State = ContractStateFactory.Create<InitialConfirmation>();
 
         return contract;
     }
@@ -76,15 +76,7 @@ public class Contract : AggregateRoot<long>
     {
     }
 
-    public int StateId { get; private set; }
-
-    private ContractState _state;
-    public ContractState State
-    {
-        get => StateId > 0 ? ContractStateFactory.GetByValue(StateId) : _state;
-        private set => _state = value;
-    }
-
+    public ContractState State { get; set; }
     public AccountInfo AccountInfo { get; private set; }
     public ContractNo ContractNo { get; private set; }
     public Shop Shop { get; private set; }

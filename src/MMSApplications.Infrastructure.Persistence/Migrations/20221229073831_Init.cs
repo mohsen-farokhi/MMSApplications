@@ -57,7 +57,7 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    StateId = table.Column<int>(type: "int", nullable: false),
+                    State = table.Column<int>(type: "int", nullable: false),
                     Iban = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
                     BankId = table.Column<int>(type: "int", nullable: false),
                     ContractNo = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false),
@@ -83,12 +83,6 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                         name: "FK_Contracts_Banks_BankId",
                         column: x => x.BankId,
                         principalTable: "Banks",
-                        principalColumn: "Value",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Contracts_ContractStates_StateId",
-                        column: x => x.StateId,
-                        principalTable: "ContractStates",
                         principalColumn: "Value",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -162,11 +156,6 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 column: "BankId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Contracts_StateId",
-                table: "Contracts",
-                column: "StateId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Shop_ContractId",
                 table: "Shop",
                 column: "ContractId",
@@ -176,6 +165,9 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "ContractStates");
+
             migrationBuilder.DropTable(
                 name: "OutboxIntegrationEvents");
 
@@ -187,9 +179,6 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "Banks");
-
-            migrationBuilder.DropTable(
-                name: "ContractStates");
         }
     }
 }

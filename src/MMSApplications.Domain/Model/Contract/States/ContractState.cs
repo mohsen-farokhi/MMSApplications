@@ -55,3 +55,4 @@ public class ContractState : Enumeration
     public virtual Result<bool, Error> CanChangeToInstall() => Errors.Contract.StateCannotBeChanged();
     public virtual Result<bool, Error> CanChangeToDefinitionInSwitch() => Errors.Contract.StateCannotBeChanged();
 }
+

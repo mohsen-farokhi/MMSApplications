@@ -11,6 +11,7 @@ internal sealed class Repository<T, TContext> : IRepository<T>
     {
         DbSet = dbContext.Set<T>();
         Context = dbContext;
+        //Context.Database.EnsureCreated();
     }
 
     public DbContextBase<TContext> Context { get; }
