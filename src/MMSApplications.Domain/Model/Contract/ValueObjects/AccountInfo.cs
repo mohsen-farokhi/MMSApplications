@@ -39,7 +39,7 @@ public class AccountInfo : ValueObject
     private AccountInfo(string iban, int bankId)
     {
         Iban = iban;
-        BankId = bankId;
+        Bank = Bank.From(bankId);
     }
 
     private AccountInfo()
@@ -48,7 +48,6 @@ public class AccountInfo : ValueObject
 
     public string Iban { get; private set; }
 
-    public int BankId { get; private set; }
     public Bank Bank { get; private set; }
 
     protected override IEnumerable<object?> GetEqualityComponents()

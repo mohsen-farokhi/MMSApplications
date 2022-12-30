@@ -20,13 +20,9 @@ internal class ContractMapping : IEntityTypeConfiguration<Contract>
 
         builder.OwnsOne(c => c.AccountInfo, c =>
         {
-            c.HasOne(a => a.Bank)
-                .WithMany()
-                .HasForeignKey("BankId")
-                .IsRequired();
-
-            c.Property<int>("BankId")
-                .HasColumnName("BankId");
+            c.Property(a => a.Bank)
+                .HasColumnName(nameof(Bank))
+                .HasConversion(c => c.Value, c => Enumeration.FromValue<Bank>(c));    
 
             c.Property(a => a.Iban)
                 .HasColumnName(nameof(AccountInfo.Iban))

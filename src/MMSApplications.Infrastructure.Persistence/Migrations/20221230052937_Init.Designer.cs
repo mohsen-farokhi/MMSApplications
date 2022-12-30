@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MMSApplications.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20221229155449_Init")]
+    [Migration("20221230052937_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -258,9 +258,9 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                             b1.Property<long>("ContractId")
                                 .HasColumnType("bigint");
 
-                            b1.Property<int>("BankId")
+                            b1.Property<int>("Bank")
                                 .HasColumnType("int")
-                                .HasColumnName("BankId");
+                                .HasColumnName("Bank");
 
                             b1.Property<string>("Iban")
                                 .IsRequired()
@@ -271,20 +271,10 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
                             b1.HasKey("ContractId");
 
-                            b1.HasIndex("BankId");
-
                             b1.ToTable("Contracts");
-
-                            b1.HasOne("MMSApplications.Domain.Model.Contract.ValueObjects.Bank", "Bank")
-                                .WithMany()
-                                .HasForeignKey("BankId")
-                                .OnDelete(DeleteBehavior.Cascade)
-                                .IsRequired();
 
                             b1.WithOwner()
                                 .HasForeignKey("ContractId");
-
-                            b1.Navigation("Bank");
                         });
 
                     b.OwnsOne("MMSApplications.Domain.Model.Contract.ValueObjects.MerchantContainer", "_merchant", b1 =>

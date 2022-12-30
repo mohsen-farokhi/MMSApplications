@@ -18,6 +18,8 @@ public class OutboxIntegrationEvent : AggregateRoot<Guid>
 
     public string Data { get; private set; }
 
+    public DateTime CreatedDate { get; private set; } = DateTime.Now;
+
     public bool IsRead { get; private set; }
 
     public void Read() => IsRead = true;

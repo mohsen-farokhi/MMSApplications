@@ -26,6 +26,22 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Contracts",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    State = table.Column<int>(type: "int", nullable: false),
+                    Iban = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
+                    Bank = table.Column<int>(type: "int", nullable: false),
+                    ContractNo = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Contracts", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "ContractStates",
                 columns: table => new
                 {
@@ -49,28 +65,6 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_OutboxIntegrationEvents", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "Contracts",
-                columns: table => new
-                {
-                    Id = table.Column<long>(type: "bigint", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    State = table.Column<int>(type: "int", nullable: false),
-                    Iban = table.Column<string>(type: "nvarchar(30)", maxLength: 30, nullable: false),
-                    BankId = table.Column<int>(type: "int", nullable: false),
-                    ContractNo = table.Column<string>(type: "varchar(50)", unicode: false, maxLength: 50, nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Contracts", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Contracts_Banks_BankId",
-                        column: x => x.BankId,
-                        principalTable: "Banks",
-                        principalColumn: "Value",
-                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -168,11 +162,6 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Contracts_BankId",
-                table: "Contracts",
-                column: "BankId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Shop_ContractId",
                 table: "Shop",
                 column: "ContractId",
@@ -182,6 +171,9 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
         /// <inheritdoc />
         protected override void Down(MigrationBuilder migrationBuilder)
         {
+            migrationBuilder.DropTable(
+                name: "Banks");
+
             migrationBuilder.DropTable(
                 name: "ContractStates");
 
@@ -196,9 +188,6 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
             migrationBuilder.DropTable(
                 name: "Contracts");
-
-            migrationBuilder.DropTable(
-                name: "Banks");
         }
     }
 }
