@@ -80,13 +80,13 @@ public static class Errors
 
         public static Error ValueIsInvalid(string name = null)
         {
-            string value = name == null ? "Value " : name + " ";
-            return new Error("value.is.invalid", $"{value} is required");
+            string value = name == null ? "Value" : name;
+            return new Error("value.is.invalid", $"{value} is invalid");
         }
 
         public static Error ValueIsRequired(string name = null)
         {
-            string value = name == null ? "Value " : name + " ";
+            string value = name == null ? "Value" : name;
             return new Error("value.is.required", $"{value} is required");
         }
 
