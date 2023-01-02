@@ -1,5 +1,4 @@
 ﻿using Framework.Application;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Infrastructure.Persistence.Mappings;
@@ -10,9 +9,9 @@ public class DatabaseContext : DbContextBase<DatabaseContext>
 {
     public DatabaseContext
         (DbContextOptions<DatabaseContext> options,
-        IMediator mediator,
+        IEventBus eventBus,
         IIntegrationEventMapper eventMapper) : 
-        base(options, mediator, eventMapper)
+        base(options, eventBus, eventMapper)
     {
     }
 

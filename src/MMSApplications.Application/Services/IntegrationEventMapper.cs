@@ -1,4 +1,5 @@
 ﻿using Framework.Application;
+using Framework.Core;
 using Framework.Domain;
 using Newtonsoft.Json;
 
@@ -16,7 +17,7 @@ public abstract class IntegrationEventMapper :
     public IIntegrationEventFactory Factory { get; }
 
     public IList<OutboxIntegrationEvent> Map
-        (IEnumerable<DomainEvent> domainEvents)
+        (IEnumerable<IEvent> domainEvents)
     {
         var integrationEvents = domainEvents
             .Select(c => MapDomainEvent(c))
@@ -28,7 +29,7 @@ public abstract class IntegrationEventMapper :
     }
 
     protected abstract IntegrationEvent MapDomainEvent<T>
-        (T domainEvent) where T : DomainEvent;
+        (T domainEvent) where T : IEvent;
 
     private OutboxIntegrationEvent MapIntegrationEvent
         (IntegrationEvent integrationEvent)

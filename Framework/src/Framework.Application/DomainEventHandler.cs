@@ -1,21 +1,9 @@
-﻿using Framework.Domain;
-using MediatR;
+﻿using Framework.Core;
+using Framework.Domain;
 
 namespace Framework.Application;
 
-public interface IDomainEventHandler<T> where T : DomainEvent
+public interface IDomainEventHandler<T> where T : IEvent
 {
-    Task Handle(T @event);
-}
-
-public abstract class DomainEventHandler<T> : 
-    IDomainEventHandler<T>, INotificationHandler<T> where T : DomainEvent
-{
-    public async Task Handle
-        (T notification, CancellationToken cancellationToken)
-    {
-        await Handle(notification);
-    }
-
-    public abstract Task Handle(T @event);
+    Task Handle(T @event, CancellationToken cancellationToken = default);
 }

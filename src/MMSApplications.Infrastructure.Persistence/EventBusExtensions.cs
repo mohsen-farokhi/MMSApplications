@@ -1,12 +1,14 @@
-﻿using Framework.Domain;
-using MediatR;
+﻿using Framework.Application;
+using Framework.Core;
+using Framework.Domain;
 
 namespace MMSApplications.Infrastructure.Persistence;
 
-public static class MediatorExtensions
+public static class EventBusExtensions
 {
     public static async Task DispatchEventsAsync<T>
-        (this IMediator mediator, DbContextBase<T> context) where T : DbContextBase<T>
+        (this IEventBus eventBus, DbContextBase<T> context) 
+        where T : DbContextBase<T>
     {
         var aggregateRoots = context.ChangeTracker
             .Entries<IAggregateRoot>()
@@ -19,36 +21,35 @@ public static class MediatorExtensions
             .SelectMany(c => c.GetDomainEvents())
             .ToList();
 
-        await mediator.DispatchDomainEventsAsync(domainEvents);
+        await eventBus.DispatchDomainEventsAsync(domainEvents);
         await DispatchIntegrationEventsAsync(domainEvents, context);
 
         ClearDomainEvents(aggregateRoots);
     }
 
     private static async Task DispatchDomainEventsAsync
-        (this IMediator mediator, List<DomainEvent> domainEvents)
+        (this IEventBus eventBus, IList<IEvent> domainEvents)
     {
         foreach (var domainEvent in domainEvents)
-        {
-            await mediator.Publish(domainEvent);
-        }
+            await eventBus.Publish((dynamic)domainEvent);
     }
 
     private static async Task DispatchIntegrationEventsAsync<T>
-        (IEnumerable<DomainEvent> domainEvents, DbContextBase<T> context) where T : DbContextBase<T>
+        (IEnumerable<IEvent> domainEvents, 
+        DbContextBase<T> context) where T : DbContextBase<T>
     {
-        var integrationEvents = context.EventMapper.Map(domainEvents);
+        var integrationEvents = 
+            context.EventMapper.Map(domainEvents);
+
         if (integrationEvents != null)
-        {
             await context.OutboxIntegrationEvents.AddRangeAsync
                 (integrationEvents);
-        }
     }
 
     private static void ClearDomainEvents
-        (List<IAggregateRoot> aggregateRoots)
+        (IList<IAggregateRoot> aggregateRoots)
     {
-        aggregateRoots.ForEach
-            (aggregate => aggregate.ClearDomainEvents());
+        foreach (var aggregate in aggregateRoots)
+            aggregate.ClearDomainEvents();
     }
 }

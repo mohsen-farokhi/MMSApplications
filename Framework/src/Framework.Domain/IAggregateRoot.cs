@@ -1,8 +1,10 @@
-﻿namespace Framework.Domain
+﻿using Framework.Core;
+
+namespace Framework.Domain
 {
     public interface IAggregateRoot
     {
-        IReadOnlyCollection<DomainEvent> GetDomainEvents();
+        IReadOnlyCollection<IEvent> GetDomainEvents();
         void ClearDomainEvents();
     }
 }

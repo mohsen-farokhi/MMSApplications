@@ -1,4 +1,5 @@
-﻿using Framework.Domain;
+﻿using Framework.Core;
+using Framework.Domain;
 
 namespace MMSApplications.Domain.Model.Contract.Events;
 

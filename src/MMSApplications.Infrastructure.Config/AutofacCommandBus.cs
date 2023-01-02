@@ -13,7 +13,8 @@ public class AutofacCommandBus : ICommandBus
 
     public async Task Dispatch<T>(T command) where T : ICommand
     {
-        var handler = _scope.Resolve<ICommandHandler<T>>();
+        using var scope = _scope.BeginLifetimeScope();
+        var handler = scope.Resolve<ICommandHandler<T>>();
         await handler.Handle(command);
     }
 }

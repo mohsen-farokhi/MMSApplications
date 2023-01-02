@@ -1,6 +1,5 @@
 ﻿using Framework.Domain;
 using Microsoft.EntityFrameworkCore;
-using MediatR;
 using MMSApplications.Domain.Model.Contract.States;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using Framework.Application;
@@ -22,14 +21,14 @@ public abstract class DbContextBase<T> :
         typeof(Bank),
     };
 
-    private readonly IMediator _mediator;
+    private readonly IEventBus _eventBus;
     public readonly IIntegrationEventMapper EventMapper;
 
     protected DbContextBase(DbContextOptions<T> options,
-        IMediator mediator,
+        IEventBus eventBus,
         IIntegrationEventMapper eventMapper) : base(options)
     {
-        _mediator = mediator;
+        _eventBus = eventBus;
         EventMapper = eventMapper;
     }
 
@@ -38,7 +37,7 @@ public abstract class DbContextBase<T> :
     public async Task<bool> CommitAsync
         (CancellationToken cancellationToken = default)
     {
-        await _mediator.DispatchEventsAsync(this);
+        await _eventBus.DispatchEventsAsync(this);
         await SaveChangesAsync(cancellationToken);
 
         return true;

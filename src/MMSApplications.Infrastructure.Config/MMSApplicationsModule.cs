@@ -1,14 +1,11 @@
 ﻿using Autofac;
 using Framework.Application;
-using MediatR;
-using MediatR.Extensions.Autofac.DependencyInjection;
-using MediatR.Extensions.Autofac.DependencyInjection.Builder;
 using MMSApplications.Application;
+using MMSApplications.Application.Contracts.IntegrationEvents;
 using MMSApplications.Application.EventHandlers;
 using MMSApplications.Application.Services;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.Builders;
-using MMSApplications.Domain.Model.Contract.Events;
 using MMSApplications.Domain.Services;
 using MMSApplications.Infrastructure.Persistence;
 
@@ -23,21 +20,21 @@ public class MMSApplicationsModule : Module
                 .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(ICommandHandler<>))))
             .InstancePerLifetimeScope();
 
-        builder.RegisterAssemblyTypes(typeof(ChangedToInitialConfirmationHandler).Assembly)
-                .AsClosedTypesOf(typeof(INotificationHandler<>));
-
-        builder.RegisterMediatR(MediatRConfigurationBuilder
-            .Create(typeof(ChangedToInitialConfirmation).Assembly)
-            .WithAllOpenGenericHandlerTypesRegistered()
-            .Build());
+        builder.RegisterAssemblyTypes(typeof(ChangedToNeedToBeCorrectionHandler).Assembly)
+            .As(type => type.GetInterfaces()
+                .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IEventHandler<>))))
+            .InstancePerLifetimeScope();
 
         builder.RegisterType<ContractIntegrationEventMapper>()
-                   .AsImplementedInterfaces()
-                   .SingleInstance();
+            .AsImplementedInterfaces()
+            .SingleInstance();
 
         builder.RegisterType<ContractBuilder>().InstancePerLifetimeScope();
 
         builder.RegisterType<AutofacCommandBus>().As<ICommandBus>()
+            .SingleInstance();
+
+        builder.RegisterType<AutofacEventBus>().As<IEventBus>()
             .SingleInstance();
 
         //builder.RegisterAssemblyTypes(typeof(ContractNoChecker).Assembly).As(type => type.GetInterfaces())
