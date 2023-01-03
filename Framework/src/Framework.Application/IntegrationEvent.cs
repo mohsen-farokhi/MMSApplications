@@ -1,6 +1,6 @@
 ﻿namespace Framework.Application;
 
-public abstract class IntegrationEvent
+public abstract class IntegrationEvent : IIntegrationEvent
 {
     protected IntegrationEvent() : this(Guid.NewGuid())
     {
