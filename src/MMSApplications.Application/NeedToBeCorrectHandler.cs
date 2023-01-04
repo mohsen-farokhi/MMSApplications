@@ -20,7 +20,9 @@ public class NeedToBeCorrectHandler :
         var foundContract =
             await _contractRepository.GetByIdAsync(command.ContractId);
 
-        foundContract.NeedToBeCorrect();
-        await _contractRepository.UnitOfWork.CommitAsync();
+        var result = foundContract.NeedToBeCorrect();
+
+        if (result.IsSuccess)
+            await _contractRepository.UnitOfWork.CommitAsync();
     }
 }

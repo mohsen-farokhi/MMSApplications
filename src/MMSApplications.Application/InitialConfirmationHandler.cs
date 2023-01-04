@@ -20,7 +20,9 @@ public class InitialConfirmationHandler :
         var foundContract =
             await _contractRepository.GetByIdAsync(command.ContractId);
 
-        foundContract.InitialConfirmation();
-        await _contractRepository.UnitOfWork.CommitAsync();
+        var result = foundContract.InitialConfirmation();
+
+        if (result.IsSuccess)
+            await _contractRepository.UnitOfWork.CommitAsync();
     }
 }
