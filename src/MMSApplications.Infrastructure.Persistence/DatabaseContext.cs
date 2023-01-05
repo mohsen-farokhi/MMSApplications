@@ -9,9 +9,8 @@ public class DatabaseContext : DbContextBase<DatabaseContext>
 {
     public DatabaseContext
         (DbContextOptions<DatabaseContext> options,
-        IEventBus eventBus,
-        IIntegrationEventMapper eventMapper) : 
-        base(options, eventBus, eventMapper)
+        IEventBus eventBus) : 
+        base(options, eventBus)
     {
     }
 

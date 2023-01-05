@@ -22,14 +22,11 @@ public abstract class DbContextBase<T> :
     };
 
     private readonly IEventBus _eventBus;
-    public readonly IIntegrationEventMapper EventMapper;
 
     protected DbContextBase(DbContextOptions<T> options,
-        IEventBus eventBus,
-        IIntegrationEventMapper eventMapper) : base(options)
+        IEventBus eventBus) : base(options)
     {
         _eventBus = eventBus;
-        EventMapper = eventMapper;
     }
 
     public DbSet<OutboxIntegrationEvent> OutboxIntegrationEvents { get; set; }

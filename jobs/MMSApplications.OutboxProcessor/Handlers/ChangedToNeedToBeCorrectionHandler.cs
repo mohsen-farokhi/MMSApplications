@@ -1,22 +1,22 @@
 ﻿using Framework.Application;
 using Microsoft.Extensions.Logging;
-using MMSApplications.Application.Contracts.IntegrationEvents;
+using MMSApplications.Domain.Model.Contract.Events;
 
 namespace MMSApplications.OutboxProcessor.Handlers;
 
 public class ChangedToNeedToBeCorrectionHandler :
-    IIntegrationEventHandler<ChangedToNeedToBeCorrectIntegrationEvent>
+    IDomainEventHandler<ChangedToNeedToBeCorrection>
 {
-    private readonly ILogger<ChangedToNeedToBeCorrectionHandler> _logger;
+    private readonly ILogger<ChangedToNeedToBeCorrection> _logger;
 
     public ChangedToNeedToBeCorrectionHandler
-        (ILogger<ChangedToNeedToBeCorrectionHandler> logger)
+        (ILogger<ChangedToNeedToBeCorrection> logger)
     {
         _logger = logger;
     }
 
     public async Task Handle
-        (ChangedToNeedToBeCorrectIntegrationEvent @event)
+        (ChangedToNeedToBeCorrection @event, CancellationToken cancellationToken)
     {
         _logger.LogInformation("Contract changed to need to be correction!");
 

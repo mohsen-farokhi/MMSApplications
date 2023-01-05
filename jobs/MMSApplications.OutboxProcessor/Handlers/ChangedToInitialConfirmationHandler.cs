@@ -1,22 +1,22 @@
 ﻿using Framework.Application;
 using Microsoft.Extensions.Logging;
-using MMSApplications.Application.Contracts.IntegrationEvents;
+using MMSApplications.Domain.Model.Contract.Events;
 
 namespace MMSApplications.OutboxProcessor.Handlers;
 
 public class ChangedToInitialConfirmationHandler :
-    IIntegrationEventHandler<ChangedToInitialConfirmationIntegrationEvent>
+    IDomainEventHandler<ChangedToInitialConfirmation>
 {
-    private readonly ILogger<ChangedToInitialConfirmationHandler> _logger;
+    private readonly ILogger<ChangedToInitialConfirmation> _logger;
 
     public ChangedToInitialConfirmationHandler
-        (ILogger<ChangedToInitialConfirmationHandler> logger)
+        (ILogger<ChangedToInitialConfirmation> logger)
     {
         _logger = logger;
     }
 
     public async Task Handle
-        (ChangedToInitialConfirmationIntegrationEvent @event)
+        (ChangedToInitialConfirmation @event, CancellationToken cancellationToken)
     {
         _logger.LogInformation("Contract changed to initial confirmation!");
 

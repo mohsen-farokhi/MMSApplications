@@ -34,7 +34,7 @@ public static class EventBusExtensions
             await eventBus.Publish((dynamic)domainEvent);
 
         var integrationEvents =
-            context.EventMapper.Map(domainEvents);
+            IntegrationEventMapper.Map(domainEvents);
 
         if (domainEvents != null)
             await context.OutboxIntegrationEvents.AddRangeAsync

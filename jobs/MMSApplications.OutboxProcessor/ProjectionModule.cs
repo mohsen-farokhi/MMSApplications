@@ -1,6 +1,5 @@
 ﻿using Autofac;
 using Framework.Application;
-using MMSApplications.Application.Contracts.IntegrationEvents;
 using MMSApplications.OutboxProcessor.Framework;
 using MMSApplications.OutboxProcessor.Handlers;
 
@@ -10,17 +9,15 @@ public class ProjectionModule : Module
 {
     protected override void Load(ContainerBuilder builder)
     {
-        builder.RegisterType<AutofacEventBus>().As<IIntegrationEventBus>().SingleInstance();
+        builder.RegisterType<AutofacEventBus>().As<IEventBus>().SingleInstance();
 
         builder.RegisterType<EventTypeResolver>().As<IEventTypeResolver>().SingleInstance();
 
         builder.Register(c => new MMSApplicationRepository()).InstancePerLifetimeScope();
 
-        builder.RegisterType<ContractIntegrationEventMapper>().As<IContractIntegrationEventMapper>().SingleInstance();
-
         builder.RegisterAssemblyTypes(typeof(ChangedToInitialConfirmationHandler).Assembly)
             .As(type => type.GetInterfaces()
-                .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IIntegrationEventHandler<>))))
+                .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IDomainEventHandler<>))))
             .InstancePerLifetimeScope();
 
         base.Load(builder);

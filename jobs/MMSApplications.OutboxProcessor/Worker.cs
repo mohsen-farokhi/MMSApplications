@@ -1,7 +1,6 @@
 ﻿using Framework.Application;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using MMSApplications.Application.Contracts.IntegrationEvents;
 using MMSApplications.Domain.Model.Contract.Events;
 using MMSApplications.OutboxProcessor.Framework;
 using Newtonsoft.Json;
@@ -12,25 +11,23 @@ public class Worker : BackgroundService
 {
     private readonly ILogger<Worker> _logger;
     private readonly IEventTypeResolver _typeResolver;
-    private readonly IIntegrationEventBus _eventBus;
+    private readonly IEventBus _eventBus;
     private readonly MMSApplicationRepository _repository;
-    private readonly IContractIntegrationEventMapper _mapper;
 
     public Worker
         (ILogger<Worker> logger,
         IEventTypeResolver typeResolver,
-        IIntegrationEventBus eventBus,
-        MMSApplicationRepository repository,
-        IContractIntegrationEventMapper mapper)
+        IEventBus eventBus,
+        MMSApplicationRepository repository)
     {
         _logger = logger;
         _typeResolver = typeResolver;
         _eventBus = eventBus;
         _repository = repository;
-        _mapper = mapper;
     }
 
-    protected override async Task ExecuteAsync(CancellationToken stoppingToken)
+    protected override async Task ExecuteAsync
+        (CancellationToken stoppingToken)
     {
         _typeResolver.AddTypesFromAssembly
             (typeof(ChangedToInitialConfirmation).Assembly);
@@ -47,11 +44,7 @@ public class Worker : BackgroundService
                 var domainEvent =
                     (JsonConvert.DeserializeObject(@event.Data, type));
 
-                var integrationEvent =
-                    _mapper.MapDomainEvent((dynamic)domainEvent);
-
-                if (integrationEvent != null)
-                    await _eventBus.Publish(integrationEvent);
+                await _eventBus.Publish((dynamic)domainEvent);
 
                 // TODO: change flag of event to read
             }

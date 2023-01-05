@@ -1,7 +1,6 @@
 ﻿using Autofac;
 using Framework.Application;
 using MMSApplications.Application;
-using MMSApplications.Application.Contracts.IntegrationEvents;
 using MMSApplications.Application.EventHandlers;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.Builders;
@@ -23,10 +22,6 @@ public class MMSApplicationsModule : Module
             .As(type => type.GetInterfaces()
                 .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IEventHandler<>))))
             .InstancePerLifetimeScope();
-
-        builder.RegisterType<ContractIntegrationEventMapper>()
-            .AsImplementedInterfaces()
-            .SingleInstance();
 
         builder.RegisterType<ContractBuilder>().InstancePerLifetimeScope();
 

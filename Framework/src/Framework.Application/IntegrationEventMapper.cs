@@ -1,22 +1,12 @@
-﻿using Framework.Application;
-using Framework.Core;
+﻿using Framework.Core;
 using Framework.Domain;
 using Newtonsoft.Json;
 
-namespace MMSApplications.Application.Contracts.IntegrationEvents;
+namespace Framework.Application;
 
-public abstract class IntegrationEventMapper :
-    IIntegrationEventMapper
+public static class IntegrationEventMapper
 {
-    public IntegrationEventMapper()
-    {
-        Factory = new IntegrationEventFactory
-            (GetType().Assembly);
-    }
-
-    public IIntegrationEventFactory Factory { get; }
-
-    public IList<OutboxIntegrationEvent> Map
+    public static IList<OutboxIntegrationEvent> Map
         (IEnumerable<IEvent> domainEvents)
     {
         var integrationEvents = domainEvents
@@ -27,7 +17,7 @@ public abstract class IntegrationEventMapper :
         return integrationEvents;
     }
 
-    private OutboxIntegrationEvent MapDomainEvent
+    private static OutboxIntegrationEvent MapDomainEvent
         (IEvent domainEvent)
     {
         var json =
