@@ -2,11 +2,6 @@
 
 public abstract class IntegrationEvent : IIntegrationEvent
 {
-    protected IntegrationEvent() : this(Guid.NewGuid())
-    {
-        CreatedDate = DateTime.Now;
-    }
-
     protected IntegrationEvent(Guid id)
     {
         Id = id;

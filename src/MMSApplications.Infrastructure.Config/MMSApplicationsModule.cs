@@ -20,7 +20,7 @@ public class MMSApplicationsModule : Module
                 .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(ICommandHandler<>))))
             .InstancePerLifetimeScope();
 
-        builder.RegisterAssemblyTypes(typeof(ChangedToNeedToBeCorrectionHandler).Assembly)
+        builder.RegisterAssemblyTypes(typeof(ChangedToInitialConfirmationHandler).Assembly)
             .As(type => type.GetInterfaces()
                 .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IEventHandler<>))))
             .InstancePerLifetimeScope();

@@ -24,21 +24,20 @@ public abstract class IntegrationEventMapper :
             .Where(c => c != null)
             .ToList();
 
-        return integrationEvents.Select
-            (c => MapIntegrationEvent(c)).ToList();
+        return integrationEvents;
     }
 
     protected abstract IntegrationEvent MapDomainEvent<T>
         (T domainEvent) where T : IEvent;
 
-    private OutboxIntegrationEvent MapIntegrationEvent
-        (IntegrationEvent integrationEvent)
+    private OutboxIntegrationEvent MapDomainEvent
+        (IEvent domainEvent)
     {
         var json =
-            JsonConvert.SerializeObject(integrationEvent);
+            JsonConvert.SerializeObject(domainEvent);
 
         return
             new OutboxIntegrationEvent
-            (integrationEvent.GetType().Name, json);
+            (domainEvent.EventId, domainEvent.GetType().Name, json);
     }
 }

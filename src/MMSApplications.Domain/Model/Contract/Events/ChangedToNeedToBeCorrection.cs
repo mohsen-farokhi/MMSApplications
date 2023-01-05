@@ -1,4 +1,8 @@
 ﻿namespace MMSApplications.Domain.Model.Contract.Events;
 
-public record ChangedToNeedToBeCorrection(long ContractId) : 
-    StateChanged(ContractId);
+public class ChangedToNeedToBeCorrection : StateChanged
+{
+    public ChangedToNeedToBeCorrection(long contractId) :
+        base(contractId)
+    { }
+}

@@ -2,9 +2,15 @@
 
 namespace Framework.Domain
 {
-    public abstract record DomainEvent : IEvent
+    public abstract class DomainEvent : IEvent
     {
-        public DateTime CreatedDate => DateTime.Now;
-        public Guid EventId => Guid.NewGuid();
+        public DomainEvent()
+        {
+            EventId = Guid.NewGuid();
+            CreatedDate = DateTime.Now;
+        }
+
+        public DateTime CreatedDate { get; private set; }
+        public Guid EventId { get; private set; }
     }
 }

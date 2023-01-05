@@ -1,4 +1,8 @@
 ﻿namespace MMSApplications.Domain.Model.Contract.Events;
 
-public record ChangedToInstall(long ContractId) : 
-    StateChanged(ContractId);
+public class ChangedToInstall : StateChanged
+{
+    public ChangedToInstall(long contractId) :
+        base(contractId)
+    { }
+}

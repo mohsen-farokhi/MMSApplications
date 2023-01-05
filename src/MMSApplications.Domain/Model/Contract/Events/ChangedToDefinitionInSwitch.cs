@@ -1,4 +1,7 @@
 ﻿namespace MMSApplications.Domain.Model.Contract.Events;
 
-public record ChangedToDefinitionInSwitch(long ContractId) : 
-    StateChanged(ContractId);
+public class ChangedToDefinitionInSwitch: StateChanged
+{
+    public ChangedToDefinitionInSwitch(long contractId) : 
+        base(contractId) { }
+}

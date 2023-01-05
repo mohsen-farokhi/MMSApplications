@@ -12,11 +12,14 @@ public class AutofacEventBus : IEventBus
     {
         _scope = scope;
     }
-    
+
     public async Task Publish<T>(T @event) where T : IEvent
     {
         using var scope = _scope.BeginLifetimeScope();
-        var handler = scope.Resolve<IEventHandler<T>>();
-        await handler.Handle(@event);
+
+        scope.TryResolve(out IEventHandler<T>? handler);
+
+        if (handler != null)
+            await handler.Handle(@event);
     }
 }

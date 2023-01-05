@@ -5,7 +5,7 @@ namespace MMSApplications.Application.Contracts.IntegrationEvents
     public class ChangedToNeedToBeCorrectIntegrationEvent : IntegrationEvent
     {
         public ChangedToNeedToBeCorrectIntegrationEvent
-            (long contractId)
+            (Guid id, long contractId) : base(id)
         {
             ContractId = contractId;
         }

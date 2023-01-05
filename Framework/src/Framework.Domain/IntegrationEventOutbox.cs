@@ -3,9 +3,9 @@
 public class OutboxIntegrationEvent : AggregateRoot<Guid>
 {
     public OutboxIntegrationEvent
-        (string type, string data)
+        (Guid id, string type, string data)
     {
-        Id = Guid.NewGuid();
+        Id = id;
         Type = type;
         Data = data;
     }

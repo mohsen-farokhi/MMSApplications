@@ -1,4 +1,8 @@
 ﻿namespace MMSApplications.Domain.Model.Contract.Events;
 
-public record ChangedToWaitingForTheDefinition(long ContractId) : 
-    StateChanged(ContractId);
+public class ChangedToWaitingForTheDefinition : StateChanged
+{
+    public ChangedToWaitingForTheDefinition(long contractId) :
+        base(contractId)
+    { }
+}

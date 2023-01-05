@@ -7,7 +7,7 @@ namespace MMSApplications.Infrastructure.Persistence;
 public static class EventBusExtensions
 {
     public static async Task DispatchEventsAsync<T>
-        (this IEventBus eventBus, DbContextBase<T> context) 
+        (this IEventBus eventBus, DbContextBase<T> context)
         where T : DbContextBase<T>
     {
         var aggregateRoots = context.ChangeTracker
@@ -21,27 +21,22 @@ public static class EventBusExtensions
             .SelectMany(c => c.GetDomainEvents())
             .ToList();
 
-        await eventBus.DispatchDomainEventsAsync(domainEvents);
-        await DispatchIntegrationEventsAsync(domainEvents, context);
+        await eventBus.DispatchDomainEventsAsync(domainEvents, context);
 
         ClearDomainEvents(aggregateRoots);
     }
 
-    private static async Task DispatchDomainEventsAsync
-        (this IEventBus eventBus, IList<IEvent> domainEvents)
+    private static async Task DispatchDomainEventsAsync<T>
+        (this IEventBus eventBus, IList<IEvent> domainEvents, 
+        DbContextBase<T> context) where T : DbContextBase<T>
     {
         foreach (var domainEvent in domainEvents)
             await eventBus.Publish((dynamic)domainEvent);
-    }
 
-    private static async Task DispatchIntegrationEventsAsync<T>
-        (IEnumerable<IEvent> domainEvents, 
-        DbContextBase<T> context) where T : DbContextBase<T>
-    {
-        var integrationEvents = 
+        var integrationEvents =
             context.EventMapper.Map(domainEvents);
 
-        if (integrationEvents != null)
+        if (domainEvents != null)
             await context.OutboxIntegrationEvents.AddRangeAsync
                 (integrationEvents);
     }

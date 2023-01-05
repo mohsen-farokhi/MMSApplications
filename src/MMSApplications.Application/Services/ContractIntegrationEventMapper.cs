@@ -8,18 +8,18 @@ public interface IContractIntegrationEventMapper : IIntegrationEventMapper
 {
 }
 
-public class ContractIntegrationEventMapper : 
+public class ContractIntegrationEventMapper :
     IntegrationEventMapper, IContractIntegrationEventMapper
 {
     protected override IntegrationEvent? MapDomainEvent<T>(T domainEvent)
     {
         return domainEvent switch
         {
-            ChangedToInitialConfirmation @event => 
-                new ChangedToInitialConfirmationIntegrationEvent(@event.ContractId),
+            ChangedToInitialConfirmation @event =>
+                new ChangedToInitialConfirmationIntegrationEvent(@event.EventId, @event.ContractId),
 
             ChangedToNeedToBeCorrection @event =>
-                new ChangedToNeedToBeCorrectIntegrationEvent(@event.ContractId),
+                new ChangedToNeedToBeCorrectIntegrationEvent(@event.EventId, @event.ContractId),
 
             { } => null
         };

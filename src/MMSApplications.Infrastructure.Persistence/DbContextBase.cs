@@ -43,25 +43,27 @@ public abstract class DbContextBase<T> :
         return true;
     }
 
-    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+    public override Task<int> SaveChangesAsync
+        (CancellationToken cancellationToken = default)
     {
         var enumerationEntries =
                 ChangeTracker.Entries()
-                .Where(current => _enumerationTypes.Contains(current.Entity.GetType()));
+                .Where(current => _enumerationTypes.Contains
+                    (current.Entity.GetType()));
 
         foreach (var enumerationEntry in enumerationEntries)
-        {
             enumerationEntry.State = EntityState.Unchanged;
-        }
 
         return base.SaveChangesAsync(cancellationToken);
     }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    protected override void OnConfiguring
+        (DbContextOptionsBuilder optionsBuilder)
     {
     }
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    protected override void OnModelCreating
+        (ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
     }

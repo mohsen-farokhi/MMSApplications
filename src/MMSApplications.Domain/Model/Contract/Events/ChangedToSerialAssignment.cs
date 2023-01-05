@@ -1,4 +1,8 @@
 ﻿namespace MMSApplications.Domain.Model.Contract.Events;
 
-public record ChangedToSerialAssignment(long ContractId) : 
-    StateChanged(ContractId);
+public class ChangedToSerialAssignment : StateChanged
+{
+    public ChangedToSerialAssignment(long contractId) :
+        base(contractId)
+    { }
+}
