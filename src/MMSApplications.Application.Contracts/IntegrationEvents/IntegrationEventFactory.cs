@@ -3,7 +3,7 @@ using Framework.Domain;
 using Newtonsoft.Json;
 using System.Reflection;
 
-namespace MMSApplications.Application.Services;
+namespace MMSApplications.Application.Contracts.IntegrationEvents;
 
 public class IntegrationEventFactory : IIntegrationEventFactory
 {
@@ -23,10 +23,10 @@ public class IntegrationEventFactory : IIntegrationEventFactory
     public IntegrationEvent Create
         (OutboxIntegrationEvent integrationEvent)
     {
-        var eventType = 
+        var eventType =
             _eventTypes[integrationEvent.Type];
 
-        var @event = 
+        var @event =
             JsonConvert.DeserializeObject(integrationEvent.Data, eventType);
 
         return (IntegrationEvent)@event;

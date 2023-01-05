@@ -1,4 +1,5 @@
 ﻿using Framework.Application;
+using Framework.Domain;
 using System.Reflection;
 
 namespace MMSApplications.OutboxProcessor.Framework;
@@ -10,7 +11,7 @@ public class EventTypeResolver : IEventTypeResolver
     public void AddTypesFromAssembly(Assembly assembly)
     {
         var events = assembly.GetTypes()
-            .Where(type => type.IsSubclassOf(typeof(IntegrationEvent))).ToList();
+            .Where(type => type.IsSubclassOf(typeof(DomainEvent))).ToList();
 
         events.ForEach(a =>
             _types.Add(a.Name, a));

@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using Framework.Application;
+using MMSApplications.Application.Contracts.IntegrationEvents;
 using MMSApplications.OutboxProcessor.Framework;
 using MMSApplications.OutboxProcessor.Handlers;
 
@@ -15,14 +16,12 @@ public class ProjectionModule : Module
 
         builder.Register(c => new MMSApplicationRepository()).InstancePerLifetimeScope();
 
-        //builder.RegisterGenericDecorator(typeof(CursorAwareHandler<>), typeof(IEventHandler<>));
+        builder.RegisterType<ContractIntegrationEventMapper>().As<IContractIntegrationEventMapper>().SingleInstance();
 
         builder.RegisterAssemblyTypes(typeof(ChangedToInitialConfirmationHandler).Assembly)
             .As(type => type.GetInterfaces()
                 .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IIntegrationEventHandler<>))))
             .InstancePerLifetimeScope();
-
-        //builder.Register(a => new LoanApplicationContext()).InstancePerLifetimeScope();
 
         base.Load(builder);
     }

@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Logging;
 using MMSApplications.Application.Contracts.IntegrationEvents;
 
-namespace MMSApplications.Application.EventHandlers;
+namespace MMSApplications.OutboxProcessor.Handlers;
 
 public class ChangedToNeedToBeCorrectionHandler :
     IIntegrationEventHandler<ChangedToNeedToBeCorrectIntegrationEvent>

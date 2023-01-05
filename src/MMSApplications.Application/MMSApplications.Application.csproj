@@ -21,4 +21,8 @@
     <ProjectReference Include="..\MMSApplications.Domain\MMSApplications.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Services\" />
+  </ItemGroup>
+
 </Project>

@@ -7,7 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="11.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\Framework\src\Framework.Application\Framework.Application.csproj" />
+    <ProjectReference Include="..\MMSApplications.Domain\MMSApplications.Domain.csproj" />
   </ItemGroup>
 
 </Project>

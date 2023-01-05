@@ -3,7 +3,6 @@ using Framework.Application;
 using MMSApplications.Application;
 using MMSApplications.Application.Contracts.IntegrationEvents;
 using MMSApplications.Application.EventHandlers;
-using MMSApplications.Application.Services;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.Builders;
 using MMSApplications.Domain.Services;

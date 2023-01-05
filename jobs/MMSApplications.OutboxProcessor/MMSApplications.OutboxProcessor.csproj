@@ -18,6 +18,7 @@
 	<ItemGroup>
 	  <ProjectReference Include="..\..\Framework\src\Framework.Application\Framework.Application.csproj" />
 	  <ProjectReference Include="..\..\src\MMSApplications.Application.Contracts\MMSApplications.Application.Contracts.csproj" />
+	  <ProjectReference Include="..\..\src\MMSApplications.Domain\MMSApplications.Domain.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

@@ -14,7 +14,11 @@ public class AutofacEventBus : IIntegrationEventBus
     public async Task Publish<T>(T eventToPublish) where T : IntegrationEvent
     {
         using var scope = _lifetimeScope.BeginLifetimeScope();
-        var handler = scope.Resolve<IIntegrationEventHandler<T>>();
-        await handler.Handle(eventToPublish);
+
+        scope.TryResolve
+            (out IIntegrationEventHandler<T>? handler);
+
+        if (handler != null)
+            await handler.Handle(eventToPublish);
     }
 }

@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using MMSApplications.Application.Contracts.IntegrationEvents;
+using MMSApplications.Domain.Model.Contract.Events;
 using MMSApplications.OutboxProcessor.Framework;
 using Newtonsoft.Json;
 
@@ -13,23 +14,26 @@ public class Worker : BackgroundService
     private readonly IEventTypeResolver _typeResolver;
     private readonly IIntegrationEventBus _eventBus;
     private readonly MMSApplicationRepository _repository;
+    private readonly IContractIntegrationEventMapper _mapper;
 
     public Worker
         (ILogger<Worker> logger,
         IEventTypeResolver typeResolver,
         IIntegrationEventBus eventBus,
-        MMSApplicationRepository repository)
+        MMSApplicationRepository repository,
+        IContractIntegrationEventMapper mapper)
     {
         _logger = logger;
         _typeResolver = typeResolver;
         _eventBus = eventBus;
         _repository = repository;
+        _mapper = mapper;
     }
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         _typeResolver.AddTypesFromAssembly
-            (typeof(ChangedToInitialConfirmationIntegrationEvent).Assembly);
+            (typeof(ChangedToInitialConfirmation).Assembly);
 
         var events =
             await _repository.GetIntegrationEvents();
@@ -40,8 +44,15 @@ public class Worker : BackgroundService
 
             if (type != null)
             {
-                var domainEvent = (JsonConvert.DeserializeObject(@event.Data, type));
-                await _eventBus.Publish((dynamic)domainEvent);
+                var domainEvent =
+                    (JsonConvert.DeserializeObject(@event.Data, type));
+
+                var integrationEvent =
+                    _mapper.MapDomainEvent((dynamic)domainEvent);
+
+                if (integrationEvent != null)
+                    await _eventBus.Publish(integrationEvent);
+
                 // TODO: change flag of event to read
             }
         }

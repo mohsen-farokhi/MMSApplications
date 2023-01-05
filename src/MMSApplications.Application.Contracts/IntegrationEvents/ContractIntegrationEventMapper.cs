@@ -1,17 +1,17 @@
 ﻿using Framework.Application;
-using MMSApplications.Application.Contracts.IntegrationEvents;
 using MMSApplications.Domain.Model.Contract.Events;
 
-namespace MMSApplications.Application.Services;
+namespace MMSApplications.Application.Contracts.IntegrationEvents;
 
 public interface IContractIntegrationEventMapper : IIntegrationEventMapper
 {
+    IntegrationEvent? MapDomainEvent<T>(T domainEvent);
 }
 
 public class ContractIntegrationEventMapper :
     IntegrationEventMapper, IContractIntegrationEventMapper
 {
-    protected override IntegrationEvent? MapDomainEvent<T>(T domainEvent)
+    public IntegrationEvent? MapDomainEvent<T>(T domainEvent)
     {
         return domainEvent switch
         {
