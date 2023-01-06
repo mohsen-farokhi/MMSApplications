@@ -1,7 +1,7 @@
 ﻿using Framework.Application;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
-using MMSApplications.Domain.Model.Contract.Events;
+using MMSApplications.Domain.Contracts;
 using MMSApplications.OutboxProcessor.Framework;
 using Newtonsoft.Json;
 

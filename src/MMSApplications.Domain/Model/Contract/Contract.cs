@@ -1,6 +1,6 @@
 ﻿using CSharpFunctionalExtensions;
 using Framework.Domain;
-using MMSApplications.Domain.Model.Contract.Events;
+using MMSApplications.Domain.Contracts;
 using MMSApplications.Domain.Model.Contract.States;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using System.ComponentModel.DataAnnotations.Schema;

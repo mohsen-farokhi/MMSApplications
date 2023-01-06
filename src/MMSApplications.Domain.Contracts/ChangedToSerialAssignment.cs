@@ -1,4 +1,4 @@
-﻿namespace MMSApplications.Domain.Model.Contract.Events;
+﻿namespace MMSApplications.Domain.Contracts;
 
 public class ChangedToSerialAssignment : StateChanged
 {

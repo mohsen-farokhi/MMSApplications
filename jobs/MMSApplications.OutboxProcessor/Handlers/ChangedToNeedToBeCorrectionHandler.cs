@@ -1,6 +1,6 @@
 ﻿using Framework.Application;
 using Microsoft.Extensions.Logging;
-using MMSApplications.Domain.Model.Contract.Events;
+using MMSApplications.Domain.Contracts;
 
 namespace MMSApplications.OutboxProcessor.Handlers;
 

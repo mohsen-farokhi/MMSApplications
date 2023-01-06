@@ -45,7 +45,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MMSApplications.Application
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "jobs", "jobs", "{5F7E10FE-6ECE-4C4F-A2C5-D4CAB1B3E4B0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MMSApplications.OutboxProcessor", "jobs\MMSApplications.OutboxProcessor\MMSApplications.OutboxProcessor.csproj", "{AF0282AE-0ED8-4778-AB82-C096A0DE5E7B}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MMSApplications.OutboxProcessor", "jobs\MMSApplications.OutboxProcessor\MMSApplications.OutboxProcessor.csproj", "{AF0282AE-0ED8-4778-AB82-C096A0DE5E7B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MMSApplications.Domain.Contracts", "src\MMSApplications.Domain.Contracts\MMSApplications.Domain.Contracts.csproj", "{1C5DA9D9-39B7-4261-8003-F8254BCAE0B2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -105,6 +107,10 @@ Global
 		{AF0282AE-0ED8-4778-AB82-C096A0DE5E7B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AF0282AE-0ED8-4778-AB82-C096A0DE5E7B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AF0282AE-0ED8-4778-AB82-C096A0DE5E7B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1C5DA9D9-39B7-4261-8003-F8254BCAE0B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1C5DA9D9-39B7-4261-8003-F8254BCAE0B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1C5DA9D9-39B7-4261-8003-F8254BCAE0B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1C5DA9D9-39B7-4261-8003-F8254BCAE0B2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -128,6 +134,7 @@ Global
 		{042EBB79-8E21-4338-B354-626DA347B347} = {4AAF6345-C6B0-47C5-AF20-F984CD6BA0A6}
 		{587D188F-77F0-4C2B-B82D-174A1EF7ED0C} = {A2DBE3B9-0852-41D2-A5FC-7A60FCD0FE67}
 		{AF0282AE-0ED8-4778-AB82-C096A0DE5E7B} = {5F7E10FE-6ECE-4C4F-A2C5-D4CAB1B3E4B0}
+		{1C5DA9D9-39B7-4261-8003-F8254BCAE0B2} = {A120EAFD-4D4B-4CCD-ACF2-66B96EB7C535}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5EF95B40-1BCA-4036-913F-9FB49D2EEB1E}
