@@ -27,6 +27,6 @@ public class SqlDataStore
         using var connection = Connection;
 
         return await connection.QueryAsync<OutboxItem>
-            ("SELECT * FROM OutboxIntegrationEvents WHERE IsRead = 0");
+            ("SELECT * FROM OutboxItems WHERE IsRead = 0");
     }
 }

@@ -1,7 +1,7 @@
 ﻿using Autofac;
 using Framework.Core;
 using Framework.OutboxProcessor;
-using MMSApplications.Application.EventHandlers.DomainEventHandlers;
+using MMSApplications.Application.EventHandlers.IntegrationEventHandlers;
 
 namespace MMSApplications.OutboxProcessor;
 
@@ -17,7 +17,7 @@ public class ProjectionModule : Module
 
         builder.RegisterAssemblyTypes(typeof(ChangedToInitialConfirmationHandler).Assembly)
             .As(type => type.GetInterfaces()
-                .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IDomainEventHandler<>))))
+                .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IIntegrationEventHandler<>))))
             .InstancePerLifetimeScope();
 
         base.Load(builder);
