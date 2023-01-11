@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using Framework.Core;
+using System.Collections.Generic;
 
 namespace MMSApplications.OutboxProcessor;
 
@@ -16,9 +17,10 @@ public class AutofacEventBus : IEventBus
         using var scope = _lifetimeScope.BeginLifetimeScope();
 
         scope.TryResolve
-            (out IIntegrationEventHandler<T>? handler);
+            (out IEnumerable<IIntegrationEventHandler<T>>? handlers);
 
-        if (handler != null)
-            await handler.Handle(eventToPublish);
+        if (handlers != null)
+            foreach (var item in handlers)
+                await item.Handle(eventToPublish);
     }
 }
