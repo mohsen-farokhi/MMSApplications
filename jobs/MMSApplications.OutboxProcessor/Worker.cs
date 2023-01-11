@@ -12,13 +12,13 @@ public class Worker : BackgroundService
     private readonly ILogger<Worker> _logger;
     private readonly IEventTypeResolver _typeResolver;
     private readonly IEventBus _eventBus;
-    private readonly MMSApplicationRepository _repository;
+    private readonly SqlDataStore _repository;
 
     public Worker
         (ILogger<Worker> logger,
         IEventTypeResolver typeResolver,
         IEventBus eventBus,
-        MMSApplicationRepository repository)
+        SqlDataStore repository)
     {
         _logger = logger;
         _typeResolver = typeResolver;

@@ -1,6 +1,5 @@
 ﻿using Autofac;
 using Framework.Core;
-using Framework.Domain;
 
 namespace MMSApplications.Infrastructure.Config;
 
@@ -16,7 +15,7 @@ public class AutofacEventBus : IEventBus
     {
         using var scope = _scope.BeginLifetimeScope();
 
-        scope.TryResolve(out IEventHandler<T>? handler);
+        scope.TryResolve(out IDomainEventHandler<T>? handler);
 
         if (handler != null)
             await handler.Handle(@event);

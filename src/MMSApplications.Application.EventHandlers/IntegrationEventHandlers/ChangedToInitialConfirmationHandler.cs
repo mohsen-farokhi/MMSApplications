@@ -1,11 +1,11 @@
-﻿using Framework.Domain;
+﻿using Framework.Core;
 using Microsoft.Extensions.Logging;
 using MMSApplications.Domain.Contracts;
 
-namespace MMSApplications.OutboxProcessor.Handlers;
+namespace MMSApplications.Application.EventHandlers.IntegrationEventHandlers;
 
 public class ChangedToInitialConfirmationHandler :
-    IDomainEventHandler<ChangedToInitialConfirmation>
+    IIntegrationEventHandler<ChangedToInitialConfirmation>
 {
     private readonly ILogger<ChangedToInitialConfirmation> _logger;
 
@@ -19,6 +19,8 @@ public class ChangedToInitialConfirmationHandler :
         (ChangedToInitialConfirmation @event, CancellationToken cancellationToken)
     {
         _logger.LogInformation("Contract changed to initial confirmation!");
+
+        //TODO Dispatch Command
 
         await Task.CompletedTask;
     }

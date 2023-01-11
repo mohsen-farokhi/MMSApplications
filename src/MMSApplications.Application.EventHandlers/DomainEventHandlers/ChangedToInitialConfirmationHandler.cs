@@ -2,10 +2,10 @@
 using Microsoft.Extensions.Logging;
 using MMSApplications.Domain.Contracts;
 
-namespace MMSApplications.Application.EventHandlers;
+namespace MMSApplications.Application.EventHandlers.DomainEventHandlers;
 
-public class ChangedToInitialConfirmationHandler : 
-    IEventHandler<ChangedToInitialConfirmation>
+public class ChangedToInitialConfirmationHandler :
+    IDomainEventHandler<ChangedToInitialConfirmation>
 {
     private readonly ILogger<ChangedToInitialConfirmationHandler> _logger;
 

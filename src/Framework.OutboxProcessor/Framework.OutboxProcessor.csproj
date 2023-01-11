@@ -1,14 +1,15 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net6.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net6.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\..\Framework\src\Framework.Core\Framework.Core.csproj" />
-    <ProjectReference Include="..\..\Framework\src\Framework.Domain\Framework.Domain.csproj" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\Framework\src\Framework.Core\Framework.Core.csproj" />
+		<ProjectReference Include="..\..\Framework\src\Framework.Domain\Framework.Domain.csproj" />
+		<ProjectReference Include="..\Framework.Persistence\Framework.Persistence.csproj" />
+	</ItemGroup>
 
 </Project>

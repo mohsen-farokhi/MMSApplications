@@ -16,9 +16,9 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\..\Framework\src\Framework.Application\Framework.Application.csproj" />
 	  <ProjectReference Include="..\..\src\Framework.OutboxProcessor\Framework.OutboxProcessor.csproj" />
 	  <ProjectReference Include="..\..\src\Framework.Persistence\Framework.Persistence.csproj" />
+	  <ProjectReference Include="..\..\src\MMSApplications.Application.EventHandlers\MMSApplications.Application.EventHandlers.csproj" />
 	  <ProjectReference Include="..\..\src\MMSApplications.Domain.Contracts\MMSApplications.Domain.Contracts.csproj" />
 	</ItemGroup>
 

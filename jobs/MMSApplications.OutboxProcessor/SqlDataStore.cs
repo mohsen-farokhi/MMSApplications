@@ -6,11 +6,11 @@ using System.Data;
 
 namespace MMSApplications.OutboxProcessor;
 
-public class MMSApplicationRepository
+public class SqlDataStore
 {
     private readonly IConfiguration _configuration;
 
-    public MMSApplicationRepository()
+    public SqlDataStore()
     {
         _configuration = new ConfigurationBuilder()
             .SetBasePath(Directory.GetCurrentDirectory())

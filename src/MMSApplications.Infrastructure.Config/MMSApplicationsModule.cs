@@ -2,7 +2,7 @@
 using Framework.Application;
 using Framework.Core;
 using MMSApplications.Application;
-using MMSApplications.Application.EventHandlers;
+using MMSApplications.Application.EventHandlers.DomainEventHandlers;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.Builders;
 using MMSApplications.Domain.Services;
@@ -21,7 +21,7 @@ public class MMSApplicationsModule : Module
 
         builder.RegisterAssemblyTypes(typeof(ChangedToInitialConfirmationHandler).Assembly)
             .As(type => type.GetInterfaces()
-                .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IEventHandler<>))))
+                .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(IDomainEventHandler<>))))
             .InstancePerLifetimeScope();
 
         builder.RegisterType<ContractBuilder>().InstancePerLifetimeScope();

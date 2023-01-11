@@ -1,8 +1,7 @@
 ﻿using Autofac;
 using Framework.Core;
-using Framework.Domain;
 using Framework.OutboxProcessor;
-using MMSApplications.OutboxProcessor.Handlers;
+using MMSApplications.Application.EventHandlers.DomainEventHandlers;
 
 namespace MMSApplications.OutboxProcessor;
 
@@ -14,7 +13,7 @@ public class ProjectionModule : Module
 
         builder.RegisterType<EventTypeResolver>().As<IEventTypeResolver>().SingleInstance();
 
-        builder.Register(c => new MMSApplicationRepository()).InstancePerLifetimeScope();
+        builder.Register(c => new SqlDataStore()).InstancePerLifetimeScope();
 
         builder.RegisterAssemblyTypes(typeof(ChangedToInitialConfirmationHandler).Assembly)
             .As(type => type.GetInterfaces()

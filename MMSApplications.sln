@@ -49,9 +49,11 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MMSApplications.OutboxProce
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MMSApplications.Domain.Contracts", "src\MMSApplications.Domain.Contracts\MMSApplications.Domain.Contracts.csproj", "{1C5DA9D9-39B7-4261-8003-F8254BCAE0B2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Framework.Persistence", "src\Framework.Persistence\Framework.Persistence.csproj", "{8A38C6C9-58CC-4742-AFCD-99DED9B215A4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Framework.Persistence", "src\Framework.Persistence\Framework.Persistence.csproj", "{8A38C6C9-58CC-4742-AFCD-99DED9B215A4}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Framework.OutboxProcessor", "src\Framework.OutboxProcessor\Framework.OutboxProcessor.csproj", "{D217C32A-7A0E-442C-A158-323607393665}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Framework.OutboxProcessor", "src\Framework.OutboxProcessor\Framework.OutboxProcessor.csproj", "{D217C32A-7A0E-442C-A158-323607393665}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MMSApplications.Application.EventHandlers", "src\MMSApplications.Application.EventHandlers\MMSApplications.Application.EventHandlers.csproj", "{75FF8364-2520-4B3C-A426-91B752A525B6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -123,6 +125,10 @@ Global
 		{D217C32A-7A0E-442C-A158-323607393665}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D217C32A-7A0E-442C-A158-323607393665}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D217C32A-7A0E-442C-A158-323607393665}.Release|Any CPU.Build.0 = Release|Any CPU
+		{75FF8364-2520-4B3C-A426-91B752A525B6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{75FF8364-2520-4B3C-A426-91B752A525B6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{75FF8364-2520-4B3C-A426-91B752A525B6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{75FF8364-2520-4B3C-A426-91B752A525B6}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -149,6 +155,7 @@ Global
 		{1C5DA9D9-39B7-4261-8003-F8254BCAE0B2} = {A120EAFD-4D4B-4CCD-ACF2-66B96EB7C535}
 		{8A38C6C9-58CC-4742-AFCD-99DED9B215A4} = {AFD2047E-08F3-4E08-B21A-706353CF30D4}
 		{D217C32A-7A0E-442C-A158-323607393665} = {AFD2047E-08F3-4E08-B21A-706353CF30D4}
+		{75FF8364-2520-4B3C-A426-91B752A525B6} = {A2DBE3B9-0852-41D2-A5FC-7A60FCD0FE67}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5EF95B40-1BCA-4036-913F-9FB49D2EEB1E}
