@@ -1,8 +1,8 @@
-﻿using Framework.Application;
+﻿using Framework.Core;
+using Framework.OutboxProcessor;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using MMSApplications.Domain.Contracts;
-using MMSApplications.OutboxProcessor.Framework;
 using Newtonsoft.Json;
 
 namespace MMSApplications.OutboxProcessor;

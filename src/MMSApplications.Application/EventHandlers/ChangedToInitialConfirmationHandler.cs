@@ -1,4 +1,4 @@
-﻿using Framework.Application;
+﻿using Framework.Core;
 using Microsoft.Extensions.Logging;
 using MMSApplications.Domain.Contracts;
 

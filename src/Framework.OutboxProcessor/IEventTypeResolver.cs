@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace MMSApplications.OutboxProcessor.Framework;
+namespace Framework.OutboxProcessor;
 
 public interface IEventTypeResolver
 {

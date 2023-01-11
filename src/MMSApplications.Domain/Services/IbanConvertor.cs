@@ -1,6 +1,6 @@
 ﻿using System.Text.RegularExpressions;
 
-namespace Framework.Core
+namespace MMSApplications.Domain.Services
 {
     public enum AccountType
     {

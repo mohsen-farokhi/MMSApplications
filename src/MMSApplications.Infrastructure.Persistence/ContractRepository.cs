@@ -1,8 +1,8 @@
-﻿using Framework.Domain;
-using System.Linq;
+﻿using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
+using Framework.Persistence;
 
 namespace MMSApplications.Infrastructure.Persistence;
 

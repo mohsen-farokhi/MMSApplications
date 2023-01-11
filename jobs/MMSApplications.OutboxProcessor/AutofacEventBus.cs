@@ -1,9 +1,8 @@
 ﻿using Autofac;
-using Framework.Application;
 using Framework.Core;
 using Framework.Domain;
 
-namespace MMSApplications.OutboxProcessor.Framework;
+namespace MMSApplications.OutboxProcessor;
 
 public class AutofacEventBus : IEventBus
 {

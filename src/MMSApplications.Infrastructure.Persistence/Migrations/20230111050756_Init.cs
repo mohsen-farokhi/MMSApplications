@@ -54,18 +54,18 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "OutboxIntegrationEvents",
+                name: "OutboxItems",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Type = table.Column<string>(type: "varchar(100)", unicode: false, maxLength: 100, nullable: false),
                     Data = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    PublishDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
                     IsRead = table.Column<bool>(type: "bit", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_OutboxIntegrationEvents", x => x.Id);
+                    table.PrimaryKey("PK_OutboxItems", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -100,7 +100,7 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Shop",
+                name: "Shops",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
@@ -127,9 +127,9 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Shop", x => x.Id);
+                    table.PrimaryKey("PK_Shops", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Shop_Contracts_ContractId",
+                        name: "FK_Shops_Contracts_ContractId",
                         column: x => x.ContractId,
                         principalTable: "Contracts",
                         principalColumn: "Id",
@@ -163,8 +163,8 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Shop_ContractId",
-                table: "Shop",
+                name: "IX_Shops_ContractId",
+                table: "Shops",
                 column: "ContractId",
                 unique: true);
         }
@@ -182,10 +182,10 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 name: "Merchants");
 
             migrationBuilder.DropTable(
-                name: "OutboxIntegrationEvents");
+                name: "OutboxItems");
 
             migrationBuilder.DropTable(
-                name: "Shop");
+                name: "Shops");
 
             migrationBuilder.DropTable(
                 name: "Contracts");

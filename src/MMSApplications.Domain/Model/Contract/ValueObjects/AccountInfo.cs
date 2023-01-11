@@ -1,5 +1,5 @@
 ﻿using CSharpFunctionalExtensions;
-using Framework.Core;
+using MMSApplications.Domain.Services;
 using System.Text.RegularExpressions;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;

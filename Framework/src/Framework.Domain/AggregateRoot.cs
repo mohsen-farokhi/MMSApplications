@@ -6,16 +6,16 @@ namespace Framework.Domain;
 public abstract class AggregateRoot<TKey> : 
     Entity<TKey>, IAggregateRoot
 {
-    private List<IEvent> _domainEvents = new();
+    private List<IEvent> _uncommittedEvents = new();
 
-    public IReadOnlyCollection<IEvent> GetDomainEvents() => _domainEvents;
+    public IReadOnlyCollection<IEvent> UncommittedEvents() => _uncommittedEvents;
 
     protected void Causes(IEvent @event)
     {
-        _domainEvents.Add(@event);
+        _uncommittedEvents.Add(@event);
     }
     public void ClearDomainEvents()
     {
-        _domainEvents.Clear();
+        _uncommittedEvents.Clear();
     }
 }

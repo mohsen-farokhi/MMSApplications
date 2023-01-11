@@ -1,4 +1,4 @@
-﻿using Framework.Domain;
+﻿using Framework.Persistence;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 
 namespace MMSApplications.Domain.Model.Contract;

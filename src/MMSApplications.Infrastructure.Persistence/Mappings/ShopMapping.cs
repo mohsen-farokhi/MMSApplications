@@ -10,6 +10,8 @@ internal class ShopMapping : IEntityTypeConfiguration<Shop>
 {
     public void Configure(EntityTypeBuilder<Shop> builder)
     {
+        builder.ToTable("Shops");
+
         builder.OwnsOne(s => s.Address, s =>
         {
             s.Property(c => c.Value)

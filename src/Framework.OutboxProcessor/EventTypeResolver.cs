@@ -1,8 +1,7 @@
-﻿using Framework.Application;
-using Framework.Domain;
+﻿using Framework.Domain;
 using System.Reflection;
 
-namespace MMSApplications.OutboxProcessor.Framework;
+namespace Framework.OutboxProcessor;
 
 public class EventTypeResolver : IEventTypeResolver
 {

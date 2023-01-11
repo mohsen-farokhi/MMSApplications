@@ -1,7 +1,6 @@
 ﻿using Framework.Core;
-using Framework.Domain;
 
-namespace Framework.Application;
+namespace Framework.Domain;
 
 public interface IDomainEventHandler<T> where T : IEvent
 {

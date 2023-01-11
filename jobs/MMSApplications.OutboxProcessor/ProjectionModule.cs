@@ -1,6 +1,7 @@
 ﻿using Autofac;
-using Framework.Application;
-using MMSApplications.OutboxProcessor.Framework;
+using Framework.Core;
+using Framework.Domain;
+using Framework.OutboxProcessor;
 using MMSApplications.OutboxProcessor.Handlers;
 
 namespace MMSApplications.OutboxProcessor;

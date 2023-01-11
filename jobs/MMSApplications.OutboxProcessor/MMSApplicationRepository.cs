@@ -1,5 +1,5 @@
 ﻿using Dapper;
-using Framework.Domain;
+using Framework.Persistence;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using System.Data;
@@ -22,11 +22,11 @@ public class MMSApplicationRepository
     private IDbConnection Connection => new SqlConnection
         (_configuration.GetConnectionString("ConnectionString"));
 
-    public async Task<IEnumerable<OutboxIntegrationEvent>> GetIntegrationEvents()
+    public async Task<IEnumerable<OutboxItem>> GetIntegrationEvents()
     {
         using var connection = Connection;
 
-        return await connection.QueryAsync<OutboxIntegrationEvent>
+        return await connection.QueryAsync<OutboxItem>
             ("SELECT * FROM OutboxIntegrationEvents WHERE IsRead = 0");
     }
 }

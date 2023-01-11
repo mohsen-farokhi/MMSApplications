@@ -1,6 +1,6 @@
-﻿using Framework.Application;
-using Framework.Core;
+﻿using Framework.Core;
 using Framework.Domain;
+using Framework.Persistence;
 
 namespace MMSApplications.Infrastructure.Persistence;
 
@@ -12,13 +12,13 @@ public static class EventBusExtensions
     {
         var aggregateRoots = context.ChangeTracker
             .Entries<IAggregateRoot>()
-            .Where(c => c.Entity.GetDomainEvents() != null &&
-                        c.Entity.GetDomainEvents().Any())
+            .Where(c => c.Entity.UncommittedEvents() != null &&
+                        c.Entity.UncommittedEvents().Any())
             .Select(c => c.Entity)
             .ToList();
 
         var domainEvents = aggregateRoots
-            .SelectMany(c => c.GetDomainEvents())
+            .SelectMany(c => c.UncommittedEvents())
             .ToList();
 
         await eventBus.DispatchDomainEventsAsync(domainEvents, context);
@@ -34,10 +34,10 @@ public static class EventBusExtensions
             await eventBus.Publish((dynamic)domainEvent);
 
         var integrationEvents =
-            IntegrationEventMapper.Map(domainEvents);
+            OutboxItemMapper.Map(domainEvents);
 
         if (domainEvents != null)
-            await context.OutboxIntegrationEvents.AddRangeAsync
+            await context.OutboxItems.AddRangeAsync
                 (integrationEvents);
     }
 

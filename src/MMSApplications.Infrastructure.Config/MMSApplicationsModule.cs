@@ -1,5 +1,6 @@
 ﻿using Autofac;
 using Framework.Application;
+using Framework.Core;
 using MMSApplications.Application;
 using MMSApplications.Application.EventHandlers;
 using MMSApplications.Domain.Model.Contract;

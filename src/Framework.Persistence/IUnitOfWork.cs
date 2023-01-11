@@ -1,4 +1,4 @@
-﻿namespace Framework.Domain;
+﻿namespace Framework.Persistence;
 public interface IUnitOfWork : IDisposable
 {
     Task<int> SaveChangesAsync

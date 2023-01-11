@@ -1,4 +1,5 @@
 ﻿using Framework.Domain;
+using Framework.Persistence;
 using Microsoft.EntityFrameworkCore;
 
 namespace MMSApplications.Infrastructure.Persistence;

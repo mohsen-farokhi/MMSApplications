@@ -1,4 +1,4 @@
-﻿using Framework.Application;
+﻿using Framework.Core;
 using Microsoft.EntityFrameworkCore;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Infrastructure.Persistence.Mappings;

@@ -1,8 +1,10 @@
-﻿namespace Framework.Domain;
+﻿using Framework.Domain;
 
-public class OutboxIntegrationEvent : AggregateRoot<Guid>
+namespace Framework.Persistence;
+
+public class OutboxItem : AggregateRoot<Guid>
 {
-    public OutboxIntegrationEvent
+    public OutboxItem
         (Guid id, string type, string data)
     {
         Id = id;
@@ -10,7 +12,7 @@ public class OutboxIntegrationEvent : AggregateRoot<Guid>
         Data = data;
     }
 
-    private OutboxIntegrationEvent()
+    private OutboxItem()
     {
     }
 
@@ -18,7 +20,7 @@ public class OutboxIntegrationEvent : AggregateRoot<Guid>
 
     public string Data { get; private set; }
 
-    public DateTime CreatedDate { get; private set; } = DateTime.Now;
+    public DateTime PublishDateTime { get; private set; } = DateTime.Now;
 
     public bool IsRead { get; private set; }
 

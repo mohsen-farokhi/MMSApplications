@@ -1,8 +1,8 @@
-﻿using Framework.Domain;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using MMSApplications.Domain.Model.Contract.States;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
-using Framework.Application;
+using Framework.Persistence;
+using Framework.Core;
 
 namespace MMSApplications.Infrastructure.Persistence;
 
@@ -29,7 +29,7 @@ public abstract class DbContextBase<T> :
         _eventBus = eventBus;
     }
 
-    public DbSet<OutboxIntegrationEvent> OutboxIntegrationEvents { get; set; }
+    public DbSet<OutboxItem> OutboxItems { get; set; }
 
     public async Task<bool> CommitAsync
         (CancellationToken cancellationToken = default)

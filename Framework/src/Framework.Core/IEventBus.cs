@@ -1,6 +1,4 @@
-﻿using Framework.Core;
-
-namespace Framework.Application
+﻿namespace Framework.Core
 {
     public interface IEventBus
     {

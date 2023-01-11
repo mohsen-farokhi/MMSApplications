@@ -1,5 +1,4 @@
 ﻿using Autofac;
-using Framework.Application;
 using Framework.Core;
 using Framework.Domain;
 

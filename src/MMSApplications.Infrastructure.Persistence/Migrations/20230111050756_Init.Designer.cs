@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace MMSApplications.Infrastructure.Persistence.Migrations
 {
     [DbContext(typeof(DatabaseContext))]
-    [Migration("20221230173426_Init")]
+    [Migration("20230111050756_Init")]
     partial class Init
     {
         /// <inheritdoc />
@@ -25,14 +25,11 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Framework.Domain.OutboxIntegrationEvent", b =>
+            modelBuilder.Entity("Framework.Persistence.OutboxItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
 
                     b.Property<string>("Data")
                         .IsRequired()
@@ -40,6 +37,9 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
                     b.Property<bool>("IsRead")
                         .HasColumnType("bit");
+
+                    b.Property<DateTime>("PublishDateTime")
+                        .HasColumnType("datetime2");
 
                     b.Property<string>("Type")
                         .IsRequired()
@@ -49,7 +49,7 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("OutboxIntegrationEvents");
+                    b.ToTable("OutboxItems");
                 });
 
             modelBuilder.Entity("MMSApplications.Domain.Model.Contract.Contract", b =>
@@ -157,7 +157,7 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                     b.HasIndex("ContractId")
                         .IsUnique();
 
-                    b.ToTable("Shop");
+                    b.ToTable("Shops", (string)null);
                 });
 
             modelBuilder.Entity("MMSApplications.Domain.Model.Contract.States.ContractState", b =>
@@ -403,7 +403,7 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
                             b1.HasKey("ShopId");
 
-                            b1.ToTable("Shop");
+                            b1.ToTable("Shops");
 
                             b1.WithOwner()
                                 .HasForeignKey("ShopId");
@@ -430,7 +430,7 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
                             b1.HasKey("ShopId");
 
-                            b1.ToTable("Shop");
+                            b1.ToTable("Shops");
 
                             b1.WithOwner()
                                 .HasForeignKey("ShopId");

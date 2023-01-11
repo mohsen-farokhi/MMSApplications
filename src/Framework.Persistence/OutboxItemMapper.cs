@@ -1,12 +1,11 @@
 ﻿using Framework.Core;
-using Framework.Domain;
 using Newtonsoft.Json;
 
-namespace Framework.Application;
+namespace Framework.Persistence;
 
-public static class IntegrationEventMapper
+public static class OutboxItemMapper
 {
-    public static IList<OutboxIntegrationEvent> Map
+    public static IList<OutboxItem> Map
         (IEnumerable<IEvent> domainEvents)
     {
         var integrationEvents = domainEvents
@@ -17,14 +16,14 @@ public static class IntegrationEventMapper
         return integrationEvents;
     }
 
-    private static OutboxIntegrationEvent MapDomainEvent
+    private static OutboxItem MapDomainEvent
         (IEvent domainEvent)
     {
         var json =
             JsonConvert.SerializeObject(domainEvent);
 
         return
-            new OutboxIntegrationEvent
+            new OutboxItem
             (domainEvent.EventId, domainEvent.GetType().Name, json);
     }
 }

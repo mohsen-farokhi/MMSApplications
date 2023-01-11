@@ -1,7 +1,4 @@
-﻿using Framework.Core;
-using Framework.Domain;
-
-namespace Framework.Application
+﻿namespace Framework.Core
 {
     public interface IEventHandler<T> where T : IEvent
     {

@@ -4,7 +4,7 @@ namespace Framework.Domain
 {
     public interface IAggregateRoot
     {
-        IReadOnlyCollection<IEvent> GetDomainEvents();
+        IReadOnlyCollection<IEvent> UncommittedEvents();
         void ClearDomainEvents();
     }
 }
