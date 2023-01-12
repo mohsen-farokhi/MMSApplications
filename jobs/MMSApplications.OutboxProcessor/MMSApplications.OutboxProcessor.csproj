@@ -19,7 +19,10 @@
 	  <ProjectReference Include="..\..\src\Framework.OutboxProcessor\Framework.OutboxProcessor.csproj" />
 	  <ProjectReference Include="..\..\src\Framework.Persistence\Framework.Persistence.csproj" />
 	  <ProjectReference Include="..\..\src\MMSApplications.Application.EventHandlers\MMSApplications.Application.EventHandlers.csproj" />
+	  <ProjectReference Include="..\..\src\MMSApplications.Application\MMSApplications.Application.csproj" />
 	  <ProjectReference Include="..\..\src\MMSApplications.Domain.Contracts\MMSApplications.Domain.Contracts.csproj" />
+	  <ProjectReference Include="..\..\src\MMSApplications.Infrastructure.ACL\MMSApplications.Infrastructure.ACL.csproj" />
+	  <ProjectReference Include="..\..\src\MMSApplications.Infrastructure.Persistence\MMSApplications.Infrastructure.Persistence.csproj" />
 	</ItemGroup>
 
 	<ItemGroup>

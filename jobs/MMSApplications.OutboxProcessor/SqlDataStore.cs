@@ -27,6 +27,17 @@ public class SqlDataStore
         using var connection = Connection;
 
         return await connection.QueryAsync<OutboxItem>
-            ("SELECT * FROM OutboxItems WHERE IsRead = 0");
+            ("SELECT * FROM OutboxItems WHERE IsRead = 0 ORDER BY PublishDateTime");
+    }
+
+    public async Task Read(Guid id)
+    {
+        using var connection = Connection;
+
+        await connection.ExecuteAsync
+            ("UPDATE OutboxItems SET IsRead = 1 WHERE Id = @Id", new
+            {
+                Id = id,
+            });
     }
 }

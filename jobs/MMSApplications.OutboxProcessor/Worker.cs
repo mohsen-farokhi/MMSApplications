@@ -46,7 +46,7 @@ public class Worker : BackgroundService
 
                 await _eventBus.Publish((dynamic)domainEvent);
 
-                // TODO: change flag of event to read
+                await _repository.Read(@event.Id);
             }
         }
     }

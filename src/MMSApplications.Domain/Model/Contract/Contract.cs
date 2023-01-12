@@ -162,7 +162,10 @@ public class Contract : AggregateRoot<long>
         if (changeResult.IsSuccess)
         {
             State = ContractStateFactory.Create<InitialConfirmation>();
-            Causes(new ChangedToInitialConfirmation(Id));
+
+            Causes(new ChangedToInitialConfirmation(Id,
+                Shop.ContactInfo.PhoneNumber.Value,
+                Merchant.NationalCode.Value));
         }
 
         return changeResult;

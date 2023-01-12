@@ -62,27 +62,18 @@ public class ShopBuilder
         return this;
     }
 
-    public ShopBuilder WithContactInfo(string phoneNumber1, string phoneNumber2)
+    public ShopBuilder WithContactInfo(string phoneNumber)
     {
         // **************************************************
-        var phoneNumber1Result = CellPhoneNumber.Create(phoneNumber1);
+        var phoneNumberResult = CellPhoneNumber.Create(phoneNumber);
 
-        if (phoneNumber1Result.IsFailure)
-            _errors.Add(phoneNumber1Result.Error);
+        if (phoneNumberResult.IsFailure)
+            _errors.Add(phoneNumberResult.Error);
         // **************************************************
 
-        // **************************************************
-        var phoneNumber2Result = CellPhoneNumber.Create(phoneNumber2);
-
-        if (phoneNumber2Result.IsFailure)
-            _errors.Add(phoneNumber2Result.Error);
-        // **************************************************
-
-        if (phoneNumber1Result.IsSuccess &&
-            phoneNumber2Result.IsSuccess)
+        if (phoneNumberResult.IsSuccess)
         {
-            var result = ContactInfo.Create
-            (phoneNumber1Result.Value, phoneNumber2Result.Value);
+            var result = ContactInfo.Create(phoneNumberResult.Value);
 
             if (result.IsFailure)
                 _errors.Add(result.Error);

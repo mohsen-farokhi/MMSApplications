@@ -40,7 +40,7 @@ public partial class PlaceContractHandler :
                 .WithBusinessLicense(Constants.Shop.BusinessLicense)
                 .WithNationalCode(Constants.Shop.NationalCode)
                 .WithAddress(Constants.Shop.PostalCode, Constants.Shop.Address)
-                .WithContactInfo(Constants.Shop.ShopPhoneNumber1, Constants.Shop.ShopPhoneNumber2)
+                .WithContactInfo(Constants.Shop.ShopPhoneNumber1)
                 .WithShopName(Constants.Shop.ShopName, Constants.Shop.ShopEnName)
                 .WithBusinessTypeId(Constants.Shop.BusinessTypeId)
                 .WithSubBusinessTypeId(Constants.Shop.SubBusinessTypeId)

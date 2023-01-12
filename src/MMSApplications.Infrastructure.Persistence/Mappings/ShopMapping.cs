@@ -71,19 +71,15 @@ internal class ShopMapping : IEntityTypeConfiguration<Shop>
 
         builder.OwnsOne(s => s.ContactInfo, s =>
         {
-            s.Property(c => c.PhoneNumber1)
-                .HasColumnName(nameof(ContactInfo.PhoneNumber1))
+            s.Property(c => c.PhoneNumber)
+                .HasColumnName(nameof(ContactInfo.PhoneNumber))
                 .HasMaxLength(CellPhoneNumber.FixLength)
                 .IsUnicode(false)
                 .IsRequired()
                 .HasConversion(c => c.Value, c => CellPhoneNumber.Create(c).Value);
 
-            s.Property(c => c.PhoneNumber2)
-                                .HasColumnName(nameof(ContactInfo.PhoneNumber2))
-                                .HasMaxLength(CellPhoneNumber.FixLength)
-                                .IsUnicode(false)
-                                .IsRequired()
-                                .HasConversion(c => c.Value, c => CellPhoneNumber.Create(c).Value);
+            s.Property(c => c.IsVerify)
+                .HasColumnName("PhoneNumberIsVerified");
         });
 
         builder.Property(s => s.BusinessLicense)

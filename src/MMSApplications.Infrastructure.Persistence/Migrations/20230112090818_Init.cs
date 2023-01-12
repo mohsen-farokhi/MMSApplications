@@ -121,8 +121,8 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                     NationalCode = table.Column<string>(type: "varchar(10)", unicode: false, maxLength: 10, nullable: false),
                     PostalCode = table.Column<string>(type: "varchar(10)", unicode: false, maxLength: 10, nullable: false),
                     Address = table.Column<string>(type: "nvarchar(200)", maxLength: 200, nullable: false),
-                    PhoneNumber1 = table.Column<string>(type: "varchar(11)", unicode: false, maxLength: 11, nullable: false),
-                    PhoneNumber2 = table.Column<string>(type: "varchar(11)", unicode: false, maxLength: 11, nullable: false),
+                    PhoneNumber = table.Column<string>(type: "varchar(11)", unicode: false, maxLength: 11, nullable: false),
+                    PhoneNumberIsVerified = table.Column<bool>(type: "bit", nullable: false),
                     ContractId = table.Column<long>(type: "bigint", nullable: false)
                 },
                 constraints: table =>

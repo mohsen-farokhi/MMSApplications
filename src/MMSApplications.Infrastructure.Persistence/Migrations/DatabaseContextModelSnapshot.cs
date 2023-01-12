@@ -411,19 +411,16 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                             b1.Property<long>("ShopId")
                                 .HasColumnType("bigint");
 
-                            b1.Property<string>("PhoneNumber1")
-                                .IsRequired()
-                                .HasMaxLength(11)
-                                .IsUnicode(false)
-                                .HasColumnType("varchar(11)")
-                                .HasColumnName("PhoneNumber1");
+                            b1.Property<bool>("IsVerify")
+                                .HasColumnType("bit")
+                                .HasColumnName("PhoneNumberIsVerified");
 
-                            b1.Property<string>("PhoneNumber2")
+                            b1.Property<string>("PhoneNumber")
                                 .IsRequired()
                                 .HasMaxLength(11)
                                 .IsUnicode(false)
                                 .HasColumnType("varchar(11)")
-                                .HasColumnName("PhoneNumber2");
+                                .HasColumnName("PhoneNumber");
 
                             b1.HasKey("ShopId");
 

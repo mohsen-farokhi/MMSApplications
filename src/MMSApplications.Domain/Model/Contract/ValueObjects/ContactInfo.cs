@@ -6,15 +6,12 @@ namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 public class ContactInfo : ValueObject
 {
     internal static Result<ContactInfo, Error> Create
-        (CellPhoneNumber phoneNumber1, CellPhoneNumber phoneNumber2)
+        (CellPhoneNumber phoneNumber)
     {
-        if (phoneNumber1 is null)
-            return Errors.General.ValueIsRequired(nameof(phoneNumber1));
+        if (phoneNumber is null)
+            return Errors.General.ValueIsRequired(nameof(phoneNumber));
 
-        if (phoneNumber2 is null)
-            return Errors.General.ValueIsRequired(nameof(phoneNumber2));
-
-        return new ContactInfo(phoneNumber1, phoneNumber2);
+        return new ContactInfo(phoneNumber);
     }
 
     private ContactInfo()
@@ -22,18 +19,21 @@ public class ContactInfo : ValueObject
     }
 
     private ContactInfo
-        (CellPhoneNumber phoneNumber1, CellPhoneNumber phoneNumber2)
+        (CellPhoneNumber phoneNumber)
     {
-        PhoneNumber1 = phoneNumber1;
-        PhoneNumber2 = phoneNumber2;
+        PhoneNumber = phoneNumber;
     }
 
-    public CellPhoneNumber PhoneNumber1 { get; set; }
-    public CellPhoneNumber PhoneNumber2 { get; set; }
+    public CellPhoneNumber PhoneNumber { get; private set; }
+    public bool IsVerify { get; private set; }
 
     protected override IEnumerable<object> GetEqualityComponents()
     {
-        yield return PhoneNumber1;
-        yield return PhoneNumber2;
+        yield return PhoneNumber;
+    }
+
+    public void VerifyCellPhoneNumber()
+    {
+        IsVerify = true;
     }
 }

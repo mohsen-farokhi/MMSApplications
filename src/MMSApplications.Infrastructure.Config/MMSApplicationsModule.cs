@@ -6,6 +6,7 @@ using MMSApplications.Application.EventHandlers.DomainEventHandlers;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.Builders;
 using MMSApplications.Domain.Services;
+using MMSApplications.Infrastructure.ACL;
 using MMSApplications.Infrastructure.Persistence;
 
 namespace MMSApplications.Infrastructure.Config;
@@ -36,6 +37,9 @@ public class MMSApplicationsModule : Module
         //    .InstancePerLifetimeScope();
 
         builder.RegisterType<ContractNoChecker>().As<IContractNoChecker>()
+            .InstancePerLifetimeScope();
+
+        builder.RegisterType<CellPhoneNumberChecker>().As<ICellPhoneNumberChecker>()
             .InstancePerLifetimeScope();
 
         builder.RegisterType<ContractRepository>().As<IContractRepository>()

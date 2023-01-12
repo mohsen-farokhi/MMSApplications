@@ -16,6 +16,7 @@
     <ProjectReference Include="..\MMSApplications.Application.EventHandlers\MMSApplications.Application.EventHandlers.csproj" />
     <ProjectReference Include="..\MMSApplications.Application\MMSApplications.Application.csproj" />
     <ProjectReference Include="..\MMSApplications.Domain\MMSApplications.Domain.csproj" />
+    <ProjectReference Include="..\MMSApplications.Infrastructure.ACL\MMSApplications.Infrastructure.ACL.csproj" />
     <ProjectReference Include="..\MMSApplications.Infrastructure.Persistence\MMSApplications.Infrastructure.Persistence.csproj" />
   </ItemGroup>
 
