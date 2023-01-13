@@ -1,11 +1,12 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
+using Framework.Domain;
 using MMSApplications.Domain.SharedKernel.ValueObjects;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 
 public abstract class Merchant : ValueObject
 {
-    protected static Result<Error> Create
+    protected static Result Create
         (Name firstName, Name lastName,
         NationalCode nationalCode, DateTime? birthDate)
     {
@@ -21,7 +22,7 @@ public abstract class Merchant : ValueObject
         if (nationalCode is null)
             return Errors.General.ValueIsRequired(nameof(nationalCode));
 
-        return new Result<Error>();
+        return Result.Ok();
     }
 
     protected Merchant()

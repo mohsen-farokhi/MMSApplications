@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using MMSApplications.Domain.SharedKernel.ValueObjects;
 
@@ -20,15 +20,16 @@ public class LegalMerchantBuilder
     private string _registrationLocation;
     private NationalCode _nationalCode;
 
-    private IList<Error> _errors = new List<Error>();
+    private Result _result = new();
 
-    public LegalMerchantBuilder WithName(string firstName, string lastName)
+    public LegalMerchantBuilder WithName
+        (string firstName, string lastName)
     {
         // **************************************************
         var firstNameResult = Name.Create(firstName);
 
-        if (firstNameResult.IsFailure)
-            _errors.Add(firstNameResult.Error);
+        if (firstNameResult.IsFailed)
+            _result.WithErrors(firstNameResult.Errors);
         else
             _firstName = firstNameResult.Value;
         // **************************************************
@@ -36,8 +37,8 @@ public class LegalMerchantBuilder
         // **************************************************
         var lastNameResult = Name.Create(lastName);
 
-        if (lastNameResult.IsFailure)
-            _errors.Add(lastNameResult.Error);
+        if (lastNameResult.IsFailed)
+            _result.WithErrors(lastNameResult.Errors);
         else
             _lastName = lastNameResult.Value;
         // **************************************************
@@ -45,7 +46,8 @@ public class LegalMerchantBuilder
         return this;
     }
 
-    public LegalMerchantBuilder WithEnName(string firstName, string lastName)
+    public LegalMerchantBuilder WithEnName
+        (string firstName, string lastName)
     {
         // **************************************************
         firstName = Framework.Core.String.Fix(firstName);
@@ -54,8 +56,8 @@ public class LegalMerchantBuilder
         {
             var firstNameResult = Name.Create(firstName);
 
-            if (firstNameResult.IsFailure)
-                _errors.Add(firstNameResult.Error);
+            if (firstNameResult.IsFailed)
+                _result.WithErrors(firstNameResult.Errors);
             else
                 _enFirstName = firstNameResult.Value;
         }
@@ -68,8 +70,8 @@ public class LegalMerchantBuilder
         {
             var lastNameResult = Name.Create(lastName);
 
-            if (lastNameResult.IsFailure)
-                _errors.Add(lastNameResult.Error);
+            if (lastNameResult.IsFailed)
+                _result.WithErrors(lastNameResult.Errors);
             else
                 _enLastName = lastNameResult.Value;
         }
@@ -82,8 +84,8 @@ public class LegalMerchantBuilder
     {
         var result = NationalCode.Create(value);
 
-        if (result.IsFailure)
-            _errors.Add(result.Error);
+        if (result.IsFailed)
+            _result.WithErrors(result.Errors);
         else
             _nationalCode = result.Value;
 
@@ -96,7 +98,8 @@ public class LegalMerchantBuilder
         return this;
     }
 
-    public LegalMerchantBuilder WithFatherName(string? faName, string? enName)
+    public LegalMerchantBuilder WithFatherName
+        (string? faName, string? enName)
     {
         // **************************************************
         faName = Framework.Core.String.Fix(faName);
@@ -105,8 +108,8 @@ public class LegalMerchantBuilder
         {
             var result = Name.Create(faName);
 
-            if (result.IsFailure)
-                _errors.Add(result.Error);
+            if (result.IsFailed)
+                _result.WithErrors(result.Errors);
             else
                 _fatherName = result.Value;
         }
@@ -119,8 +122,8 @@ public class LegalMerchantBuilder
         {
             var result = Name.Create(enName);
 
-            if (result.IsFailure)
-                _errors.Add(result.Error);
+            if (result.IsFailed)
+                _result.WithErrors(result.Errors);
             else
                 _enFatherName = result.Value;
         }
@@ -132,19 +135,6 @@ public class LegalMerchantBuilder
     public LegalMerchantBuilder WithCorporationName(string? value)
     {
         _corporationName = value;
-
-        //value = Framework.Core.String.Fix(value);
-
-        //if (value != null)
-        //{
-        //    var result = Name.Create(value);
-
-        //    if (result.IsFailure)
-        //        _errors.Add(result.Error);
-        //    else
-        //        _corporationName = result.Value;
-        //}
-
         return this;
     }
 
@@ -172,10 +162,10 @@ public class LegalMerchantBuilder
         return this;
     }
 
-    internal Result<LegalMerchant, Error[]> Build()
+    internal Result<LegalMerchant> Build()
     {
-        if (_errors.Any())
-            return _errors.ToArray();
+        if (_result.IsFailed)
+            return _result;
 
         var result =
             LegalMerchant.Create
@@ -184,12 +174,6 @@ public class LegalMerchantBuilder
             _corporationNationalId, _registrationNumber, _registrationDate,
             _corporationName, _registrationLocation);
 
-        if (result.IsFailure)
-        {
-            _errors.Add(result.Error);
-            return _errors.ToArray();
-        }
-
-        return result.Value;
+        return result;
     }
 }

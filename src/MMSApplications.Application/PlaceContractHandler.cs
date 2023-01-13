@@ -1,4 +1,5 @@
-﻿using Framework.Application;
+﻿using FluentResults;
+using Framework.Application;
 using MMSApplications.Application.Contracts;
 using MMSApplications.Application.TestBuilders;
 using MMSApplications.Domain.Model.Contract;
@@ -6,7 +7,7 @@ using MMSApplications.Domain.Model.Contract.Builders;
 
 namespace MMSApplications.Application;
 
-public partial class PlaceContractHandler : 
+public partial class PlaceContractHandler :
     ICommandHandler<PlaceContract>
 {
     private readonly IContractRepository _contractRepository;
@@ -19,10 +20,10 @@ public partial class PlaceContractHandler :
         _contractRepository = contractRepository;
         _contractBuilder = contractBuilder;
     }
-    
-    public async Task Handle(PlaceContract command)
+
+    public async Task<Result> Handle(PlaceContract command)
     {
-        var contract = await _contractBuilder
+        var contractResult = await _contractBuilder
             .WithContractNo(value: Constants.Contract.ContractNo)
             .WithAccountInfo(value: Constants.AccountInfo.Account)
             .WithLegalMerchant(c => c
@@ -53,10 +54,12 @@ public partial class PlaceContractHandler :
                 .WithSupporter(Constants.Shop.Supporter))
             .BuildOfDraft();
 
-        if (contract.IsFailure)
-            throw new Exception(string.Join(",",contract.Error.Select(c => c.Message)));
+        if (contractResult.IsFailed)
+            return contractResult.ToResult();
 
-        await _contractRepository.InsertAsync(contract.Value);
+        await _contractRepository.InsertAsync(contractResult.Value);
         await _contractRepository.UnitOfWork.CommitAsync();
+
+        return Result.Ok();
     }
 }

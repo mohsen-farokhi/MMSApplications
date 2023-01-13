@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 using Framework.Domain;
 using MMSApplications.Domain.Contracts;
 using MMSApplications.Domain.Model.Contract.States;
@@ -9,7 +9,7 @@ namespace MMSApplications.Domain.Model.Contract;
 
 public class Contract : AggregateRoot<long>
 {
-    internal static Result<Contract, Error> Create
+    internal static Result<Contract> Create
         (Merchant merchant, AccountInfo accountInfo,
         ContractNo contractNo, Shop shop)
     {
@@ -28,7 +28,7 @@ public class Contract : AggregateRoot<long>
         return new Contract(merchant, accountInfo, contractNo, shop);
     }
 
-    internal static Result<Contract, Error> Complete
+    internal static Result<Contract> Complete
         (Merchant merchant, AccountInfo accountInfo,
         ContractNo contractNo, Shop shop)
     {
@@ -36,7 +36,7 @@ public class Contract : AggregateRoot<long>
         var draftResult =
             Create(merchant, accountInfo, contractNo, shop);
 
-        if (draftResult.IsFailure)
+        if (draftResult.IsFailed)
             return draftResult;
         // **************************************************
 
@@ -90,7 +90,7 @@ public class Contract : AggregateRoot<long>
         private set => _merchant.Merchant = value;
     }
 
-    public Result<bool, Error> NeedToBeCorrect()
+    public Result<bool> NeedToBeCorrect()
     {
         var changeResult = State.CanChangeNeedToBeCorrect();
 
@@ -103,7 +103,7 @@ public class Contract : AggregateRoot<long>
         return changeResult;
     }
 
-    public Result<bool, Error> WaitingForTheDefinition()
+    public Result<bool> WaitingForTheDefinition()
     {
         var changeResult = State.CanChangeToWaitingForTheDefinition();
 
@@ -116,7 +116,7 @@ public class Contract : AggregateRoot<long>
         return changeResult;
     }
 
-    public Result<bool, Error> DefinitionInSwitch() // via psp agent
+    public Result<bool> DefinitionInSwitch() // via psp agent
     {
         var changeResult = State.CanChangeToDefinitionInSwitch();
 
@@ -129,7 +129,7 @@ public class Contract : AggregateRoot<long>
         return changeResult;
     }
 
-    public Result<bool, Error> SerialAssignment()
+    public Result<bool> SerialAssignment()
     {
         var changeResult = State.CanChangeToSerialAssignment();
 
@@ -142,7 +142,7 @@ public class Contract : AggregateRoot<long>
         return changeResult;
     }
 
-    public Result<bool, Error> Install() // via pos transaction
+    public Result<bool> Install() // via pos transaction
     {
         var changeResult = State.CanChangeToInstall();
 
@@ -155,7 +155,7 @@ public class Contract : AggregateRoot<long>
         return changeResult;
     }
 
-    public Result<bool, Error> InitialConfirmation()
+    public Result<bool> InitialConfirmation()
     {
         var changeResult = State.CanChangeToInitialConfirmation();
 

@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 
 namespace MMSApplications.Domain.Model.Contract.States;
 
@@ -11,5 +11,5 @@ public class SerialAssignment : ContractState
         base(SerialAssignment.Value, SerialAssignment.Name)
     {
     }
-    public override Result<bool, Error> CanChangeToInstall() => true;
+    public override Result<bool> CanChangeToInstall() => true;
 }

@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 
 namespace MMSApplications.Domain.Model.Contract.States;
 
@@ -10,5 +10,5 @@ public class Defined : ContractState
     public Defined() : base(Defined.Value, Defined.Name)
     {
     }
-    public override Result<bool, Error> CanChangeToSerialAssignment() => true;
+    public override Result<bool> CanChangeToSerialAssignment() => true;
 }

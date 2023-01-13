@@ -1,4 +1,5 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
+using Framework.Domain;
 using MMSApplications.Domain.SharedKernel.ValueObjects;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;
@@ -9,7 +10,7 @@ public class Address : ValueObject
     public const int MaxLength = 200;
     #endregion /Constant(s)
 
-    internal static Result<Address, Error> Create
+    internal static Result<Address> Create
         (PostalCode postalCode, string value)
     {
         if (postalCode is null)
@@ -21,7 +22,7 @@ public class Address : ValueObject
             return Errors.General.ValueIsRequired(nameof(Address));
 
         if (value.Length > MaxLength)
-            return Errors.General.InvalidLength(value);
+            return Errors.General.InvalidMaxLength(value, MaxLength);
 
         return new Address(postalCode, value);
     }

@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using MMSApplications.Domain.Services;
 
@@ -11,7 +11,7 @@ public class ContractBuilder
     private LegalMerchant _legalMerchant;
     private ActualMerchant _actualMerchant;
     private Shop _shop;
-    private List<Error> _errors = new();
+    private Result _result = new();
     private readonly IContractNoChecker _contractNoChecker;
 
     public ContractBuilder(IContractNoChecker contractNoChecker)
@@ -23,8 +23,8 @@ public class ContractBuilder
     {
         var contractNoResult = ContractNo.Create(value);
 
-        if (contractNoResult.IsFailure)
-            _errors.Add(contractNoResult.Error);
+        if (contractNoResult.IsFailed)
+            _result.WithErrors(contractNoResult.Errors);
         else
             _contractNo = contractNoResult.Value;
 
@@ -35,38 +35,40 @@ public class ContractBuilder
     {
         var accountInfoResult = AccountInfo.Create(value);
 
-        if (accountInfoResult.IsFailure)
-            _errors.Add(accountInfoResult.Error);
+        if (accountInfoResult.IsFailed)
+            _result.WithErrors(accountInfoResult.Errors);
         else
             _accountInfo = accountInfoResult.Value;
 
         return this;
     }
 
-    public ContractBuilder WithLegalMerchant(Action<LegalMerchantBuilder> builder)
+    public ContractBuilder WithLegalMerchant
+        (Action<LegalMerchantBuilder> builder)
     {
         var legalMerchantBuilder = new LegalMerchantBuilder();
         builder.Invoke(legalMerchantBuilder);
 
         var result = legalMerchantBuilder.Build();
 
-        if (result.IsFailure)
-            _errors.AddRange(result.Error);
+        if (result.IsFailed)
+            _result.WithErrors(result.Errors);
         else
             _legalMerchant = result.Value;
 
         return this;
     }
 
-    public ContractBuilder WithActualMerchant(Action<ActualMerchantBuilder> builder)
+    public ContractBuilder WithActualMerchant
+        (Action<ActualMerchantBuilder> builder)
     {
         var actualMerchantBuilder = new ActualMerchantBuilder();
         builder.Invoke(actualMerchantBuilder);
 
         var result = actualMerchantBuilder.Build();
 
-        if (result.IsFailure)
-            _errors.AddRange(result.Error);
+        if (result.IsFailed)
+            _result.WithErrors(result.Errors);
         else
             _actualMerchant = result.Value;
 
@@ -80,83 +82,59 @@ public class ContractBuilder
 
         var result = shopBuilder.Build();
 
-        if (result.IsFailure)
-            _errors.AddRange(result.Error);
+        if (result.IsFailed)
+            _result.WithErrors(result.Errors);
         else
             _shop = result.Value;
 
         return this;
     }
 
-    public async Task<Result<Contract, Error[]>> BuildOfDraft()
+    public async Task<Result<Contract>> BuildOfDraft()
     {
-        if (await _contractNoChecker.IsDuplicated(_contractNo))
-            _errors.Add(Errors.Contract.ContractNoWasDuplicated());
+        if (_result.IsFailed)
+            return _result;
 
-        if (_errors.Any())
-            return _errors.ToArray();
+        if (await _contractNoChecker.IsDuplicated(_contractNo))
+            return Errors.General.Repetitive("contractNo");
 
         if (_legalMerchant != null)
         {
             var contract = Contract.Create
                 (_legalMerchant, _accountInfo, _contractNo, _shop);
 
-            if (contract.IsFailure)
-            {
-                _errors.Add(contract.Error);
-                return _errors.ToArray();
-            }
-
-            return contract.Value;
+            return contract;
         }
         else
         {
             var contract = Contract.Create
                 (_actualMerchant, _accountInfo, _contractNo, _shop);
 
-            if (contract.IsFailure)
-            {
-                _errors.Add(contract.Error);
-                return _errors.ToArray();
-            }
-
-            return contract.Value;
+            return contract;
         }
     }
 
-    public async Task<Result<Contract, Error[]>> BuildOfComplete()
+    public async Task<Result<Contract>> BuildOfComplete()
     {
-        if (await _contractNoChecker.IsDuplicated(_contractNo))
-            _errors.Add(Errors.Contract.ContractNoWasDuplicated());
+        if (_result.IsFailed)
+            return _result;
 
-        if (_errors.Any())
-            return _errors.ToArray();
+        if (await _contractNoChecker.IsDuplicated(_contractNo))
+            return Errors.General.Repetitive("contractNo");
 
         if (_legalMerchant != null)
         {
             var contract = Contract.Complete
                 (_legalMerchant, _accountInfo, _contractNo, _shop);
 
-            if (contract.IsFailure)
-            {
-                _errors.Add(contract.Error);
-                return _errors.ToArray();
-            }
-
-            return contract.Value;
+            return contract;
         }
         else
         {
             var contract = Contract.Complete
                 (_actualMerchant, _accountInfo, _contractNo, _shop);
 
-            if (contract.IsFailure)
-            {
-                _errors.Add(contract.Error);
-                return _errors.ToArray();
-            }
-
-            return contract.Value;
+            return contract;
         }
     }
 }

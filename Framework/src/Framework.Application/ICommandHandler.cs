@@ -1,7 +1,9 @@
-﻿namespace Framework.Application
+﻿using FluentResults;
+
+namespace Framework.Application
 {
     public interface ICommandHandler<T> where T : ICommand
     {
-        Task Handle(T command);
+        Task<Result> Handle(T command);
     }
 }

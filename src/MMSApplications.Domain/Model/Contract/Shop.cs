@@ -1,7 +1,7 @@
-﻿using CSharpFunctionalExtensions;
+﻿using Framework.Domain;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using MMSApplications.Domain.SharedKernel.ValueObjects;
-using System.Diagnostics.Contracts;
+using FluentResults;
 
 namespace MMSApplications.Domain.Model.Contract;
 
@@ -11,7 +11,7 @@ public class Shop : Entity<long>
     public const int BusinessLicenseMaxLength = 20;
     #endregion /Constant(s)
 
-    internal static Result<Shop, Error> Create
+    internal static Result<Shop> Create
         (string businessLicense, NationalCode nationalCode,
         Address address, ContactInfo contactInfo,
         Name name, Name enName, short? businessTypeId, short? subBusinessTypeId,
@@ -25,7 +25,8 @@ public class Shop : Entity<long>
             return Errors.General.ValueIsRequired(nameof(businessLicense));
 
         if (businessLicense?.Length > BusinessLicenseMaxLength)
-            return Errors.General.InvalidLength(nameof(businessLicense));
+            return Errors.General.InvalidMaxLength
+                (nameof(businessLicense),BusinessLicenseMaxLength);
         // **************************************************
 
         if (ownerName is null)

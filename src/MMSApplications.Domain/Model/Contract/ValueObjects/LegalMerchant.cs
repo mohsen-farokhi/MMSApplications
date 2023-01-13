@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 using MMSApplications.Domain.SharedKernel.ValueObjects;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;
@@ -11,7 +11,7 @@ public class LegalMerchant : Merchant
     public const int RegistrationLocationMaxLength = 200;
     #endregion /Constant(s)
 
-    internal static Result<LegalMerchant, Error> Create
+    internal static Result<LegalMerchant> Create
         (Name firstName, Name lastName, Name? enFirstName, Name? enLastName,
         NationalCode nationalCode, DateTime? birthDate, Name? fatherName, Name? enFatherName,
         string? corporationNationalId, string? registrationNumber, DateTime? registrationDate,
@@ -21,29 +21,32 @@ public class LegalMerchant : Merchant
         var merchantResult =
             Create(firstName, lastName, nationalCode, birthDate);
 
-        if (merchantResult.IsFailure)
-            return merchantResult.Value;
+        if (merchantResult.IsFailed)
+            return merchantResult;
         // **************************************************
 
         // **************************************************
         corporationNationalId = Framework.Core.String.Fix(corporationNationalId);
 
         if (corporationNationalId?.Length > CorporationNationalIdMaxLength)
-            return Errors.General.InvalidLength(nameof(corporationNationalId));
+            return Errors.General.InvalidMaxLength
+                (nameof(corporationNationalId), CorporationNationalIdMaxLength);
         // **************************************************
 
         // **************************************************
         registrationNumber = Framework.Core.String.Fix(registrationNumber);
 
         if (registrationNumber?.Length > RegistrationNumberMaxLength)
-            return Errors.General.InvalidLength(nameof(registrationNumber));
+            return Errors.General.InvalidMaxLength
+                (nameof(registrationNumber), RegistrationNumberMaxLength);
         // **************************************************
 
         // **************************************************
         registrationLocation = Framework.Core.String.Fix(registrationLocation);
 
         if (registrationLocation?.Length > RegistrationLocationMaxLength)
-            return Errors.General.InvalidLength(nameof(registrationLocation));
+            return Errors.General.InvalidMaxLength
+                (nameof(registrationLocation), RegistrationLocationMaxLength);
         // **************************************************
 
         return new LegalMerchant

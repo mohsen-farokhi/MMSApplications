@@ -1,5 +1,5 @@
-﻿using CSharpFunctionalExtensions;
-using FluentAssertions;
+﻿using FluentAssertions;
+using FluentResults;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.States;
 using MMSApplications.Domain.Tests.Unit.Builders;
@@ -32,10 +32,10 @@ public class Tests_of_state_transitions_in_initial_confirmation
     public static IEnumerable<object[]> InvalidTransitions =>
        new List<object[]>
        {
-            new object[] { new Func<Result<bool,Error>>(_contractForInvalidTransition.Install) },
-            new object[] { new Func<Result<bool,Error>>(_contractForInvalidTransition.DefinitionInSwitch) },
-            new object[] { new Func<Result<bool,Error>>(_contractForInvalidTransition.SerialAssignment) },
-            new object[] { new Func<Result<bool,Error>>(_contractForInvalidTransition.InitialConfirmation) },
+            new object[] { new Func<Result<bool>>(_contractForInvalidTransition.Install) },
+            new object[] { new Func<Result<bool>>(_contractForInvalidTransition.DefinitionInSwitch) },
+            new object[] { new Func<Result<bool>>(_contractForInvalidTransition.SerialAssignment) },
+            new object[] { new Func<Result<bool>>(_contractForInvalidTransition.InitialConfirmation) },
        };
 
     [Theory]
@@ -50,11 +50,14 @@ public class Tests_of_state_transitions_in_initial_confirmation
     [Theory]
     [MemberData(nameof(InvalidTransitions))]
     public void An_error_should_be_returned_when_transit_to_invalid_state
-        (Func<Result<bool, Error>> trigger)
+        (Func<Result<bool>> trigger)
     {
         var result = trigger.Invoke();
 
-        result.Error.Should().Be(Errors.Contract.StateCannotBeChanged());
+        var expected = Errors.Contract.StateCannotBeChanged().Errors.First();
+
+        result.HasError(c => c.Message == expected.Message).Should().BeTrue();
+
         _contractForInvalidTransition.State.Should().BeOfType(typeof(InitialConfirmation));
     }
 }

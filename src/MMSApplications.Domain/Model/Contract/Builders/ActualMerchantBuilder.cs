@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using MMSApplications.Domain.SharedKernel.ValueObjects;
 
@@ -15,15 +15,16 @@ public class ActualMerchantBuilder
     private NationalCode _nationalCode;
     private DateTime? _birthDate;
 
-    private IList<Error> _errors = new List<Error>();
+    private readonly Result _result = new();
 
-    public ActualMerchantBuilder WithName(string firstName, string lastName)
+    public ActualMerchantBuilder WithName
+        (string firstName, string lastName)
     {
         // **************************************************
         var firstNameResult = Name.Create(firstName);
 
-        if (firstNameResult.IsFailure)
-            _errors.Add(firstNameResult.Error);
+        if (firstNameResult.IsFailed)
+            _result.WithErrors(firstNameResult.Errors);
         else
             _firstName = firstNameResult.Value;
         // **************************************************
@@ -31,8 +32,8 @@ public class ActualMerchantBuilder
         // **************************************************
         var lastNameResult = Name.Create(lastName);
 
-        if (lastNameResult.IsFailure)
-            _errors.Add(lastNameResult.Error);
+        if (lastNameResult.IsFailed)
+            _result.WithErrors(firstNameResult.Errors);
         else
             _lastName = lastNameResult.Value;
         // **************************************************
@@ -49,8 +50,8 @@ public class ActualMerchantBuilder
         {
             var firstNameResult = Name.Create(firstName);
 
-            if (firstNameResult.IsFailure)
-                _errors.Add(firstNameResult.Error);
+            if (firstNameResult.IsFailed)
+                _result.WithErrors(firstNameResult.Errors);
             else
                 _enFirstName = firstNameResult.Value;
         }
@@ -63,8 +64,8 @@ public class ActualMerchantBuilder
         {
             var lastNameResult = Name.Create(lastName);
 
-            if (lastNameResult.IsFailure)
-                _errors.Add(lastNameResult.Error);
+            if (lastNameResult.IsFailed)
+                _result.WithErrors(lastNameResult.Errors);
             else
                 _enLastName = lastNameResult.Value;
         }
@@ -77,8 +78,8 @@ public class ActualMerchantBuilder
     {
         var result = NationalCode.Create(value);
 
-        if (result.IsFailure)
-            _errors.Add(result.Error);
+        if (result.IsFailed)
+            _result.WithErrors(result.Errors);
         else
             _nationalCode = result.Value;
 
@@ -91,7 +92,8 @@ public class ActualMerchantBuilder
         return this;
     }
 
-    public ActualMerchantBuilder WithFatherName(string? faName, string? enName)
+    public ActualMerchantBuilder WithFatherName
+        (string? faName, string? enName)
     {
         // **************************************************
         faName = Framework.Core.String.Fix(faName);
@@ -100,8 +102,8 @@ public class ActualMerchantBuilder
         {
             var result = Name.Create(faName);
 
-            if (result.IsFailure)
-                _errors.Add(result.Error);
+            if (result.IsFailed)
+                _result.WithErrors(result.Errors);
             else
                 _fatherName = result.Value;
         }
@@ -114,8 +116,8 @@ public class ActualMerchantBuilder
         {
             var result = Name.Create(enName);
 
-            if (result.IsFailure)
-                _errors.Add(result.Error);
+            if (result.IsFailed)
+                _result.WithErrors(result.Errors);
             else
                 _enFatherName = result.Value;
         }
@@ -124,22 +126,16 @@ public class ActualMerchantBuilder
         return this;
     }
 
-    internal Result<ActualMerchant, Error[]> Build()
+    internal Result<ActualMerchant> Build()
     {
-        if (_errors.Any())
-            return _errors.ToArray();
+        if (_result.IsFailed)
+            return _result;
 
         var result =
             ActualMerchant.Create
             (_firstName, _lastName, _enFirstName, _enLastName,
             _nationalCode, _birthDate, _fatherName, _enFatherName);
 
-        if (result.IsFailure)
-        {
-            _errors.Add(result.Error);
-            return _errors.ToArray();
-        }
-
-        return result.Value;
+        return result;
     }
 }

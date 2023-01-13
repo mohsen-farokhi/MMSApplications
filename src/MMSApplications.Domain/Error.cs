@@ -1,118 +1,89 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 
 namespace MMSApplications.Domain;
 
-public sealed class Error : ValueObject
-{
-    private const string Separator = "||";
-
-    public string Code { get; }
-    public string Message { get; }
-
-    internal Error(string code, string message)
-    {
-        Code = code;
-        Message = message;
-    }
-
-    protected override IEnumerable<object> GetEqualityComponents()
-    {
-        yield return Code;
-    }
-
-    public string Serialize()
-    {
-        return $"{Code}{Separator}{Message}";
-    }
-
-    public static Error Deserialize(string serialized)
-    {
-        if (serialized == "A non-empty request body is required.")
-            return Errors.General.ValueIsRequired();
-
-        string[] data = serialized.Split
-            (new[] { Separator }, StringSplitOptions.RemoveEmptyEntries);
-
-        if (data.Length < 2)
-            throw new Exception($"Invalid error serialization: '{serialized}'");
-
-        return new Error(data[0], data[1]);
-    }
-
-}
-
 public static class Errors
 {
-    public static class Contract
-    {
-        public static Error StateCannotBeChanged() =>
-            new Error("state.cannot.be.changed", "state cannot be changed");
-
-        public static Error ContractNoWasDuplicated() =>
-            new Error("contractNo.was.duplicated", "contractNo was duplicated");
-    }
-
-    public static class CellPhoneNumber
-    {
-        public static Error CellPhoneNumberAlreadyVerified() =>
-            new Error("cellPhoneNumber.already.verified", "cell phone number already verified");
-
-        public static Error InvalidVerificationKey() =>
-            new Error("invalid.verification.key", "verification key is invalid");
-    }
-
-    public static class Merchant
-    {
-        public static Error FirstNameIsInvalid()
-            => new Error("invalid.merchant.firstName", "firstName is invalid");
-
-        public static Error LastNameIsInvalid()
-            => new Error("invalid.merchant.lastName", "lastName is invalid");
-    }
-
     public static class General
     {
-        public static Error NotFound(long? id = null)
+        public static Result NotFound(string name)
         {
-            string forId = id == null ? "" : $" for Id '{id}'";
-            return new Error("record.not.found", $"Record not found{forId}");
+            return Result.Fail(string.Format
+                (Resources.Messages.Validations.NotFound, GetResource(name)));
         }
 
-        public static Error ValueIsInvalid(string name = null)
+        public static Result ValueIsInvalid(string name)
         {
-            string value = name == null ? "Value" : name;
-            return new Error("value.is.invalid", $"{value} is invalid");
+            return Result.Fail(string.Format
+                (Resources.Messages.Validations.RegularExpression, GetResource(name)));
         }
 
-        public static Error ValueIsRequired(string name = null)
+        public static Result ValueIsRequired(string name)
         {
-            string value = name == null ? "Value" : name;
-            return new Error("value.is.required", $"{value} is required");
+
+            return Result.Fail(string.Format
+                (Resources.Messages.Validations.Required, GetResource(name)));
         }
 
-        public static Error InvalidLength(string name = null)
+        public static Result InvalidMaxLength(string name, int maxLength)
         {
-            string label = name == null ? " " : " " + name + " ";
-            return new Error("invalid.string.length", $"Invalid{label}length");
+            return Result.Fail(string.Format
+                (Resources.Messages.Validations.MaxLength, GetResource(name), maxLength));
         }
 
-        public static Error CollectionIsTooSmall(int min, int current)
+        public static Result InvalidMinLength(string name, int minLength)
         {
-            return new Error(
-                "collection.is.too.small",
-                $"The collection must contain {min} items or more. It contains {current} items.");
+            return Result.Fail(string.Format
+                (Resources.Messages.Validations.MinLength, GetResource(name), minLength));
         }
 
-        public static Error CollectionIsTooLarge(int max, int current)
+        public static Result Repetitive(string name)
         {
-            return new Error(
-                "collection.is.too.large",
-                $"The collection must contain {max} items or more. It contains {current} items.");
+            return Result.Fail(string.Format
+                (Resources.Messages.Validations.Repetitive, GetResource(name)));
         }
 
-        public static Error InternalServerError(string message)
+        public static Result InternalServerError()
         {
-            return new Error("internal.server.error", message);
+            return Result.Fail
+                (Resources.Messages.Errors.UnexpectedError);
         }
+
+        public static Result CellPhoneNumberAlreadyVerified()
+        {
+            return Result.Fail
+                (Resources.Messages.Validations.CellPhoneNumberAlreadyVerified);
+        }
+
+        public static Result InvalidVerificationKey()
+        {
+            return Result.Fail
+                (Resources.Messages.Validations.InvalidVerificationKey);
+        }
+
+        public static Result BadRequest()
+        {
+            return Result.Fail
+                (Resources.Messages.Errors.BadRequest);
+        }
+    }
+
+    public static class Contract
+    {
+        public static Result StateCannotBeChanged()
+        {
+            return Result.Fail
+                (Resources.Messages.Validations.StateCannotBeChanged);
+        }
+    }
+
+    public static string GetResource(string key)
+    {
+        key = char.ToUpper(key[0]) + key[1..];
+
+        var value = 
+            Resources.DataDictionary.ResourceManager.GetString(key);
+
+        return value ?? key;
     }
 }

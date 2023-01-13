@@ -1,5 +1,4 @@
-﻿using CSharpFunctionalExtensions;
-using Framework.Domain;
+﻿using Framework.Domain;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;
 

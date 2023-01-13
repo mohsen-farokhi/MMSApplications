@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 
 namespace MMSApplications.Domain.Model.Contract.States;
 
@@ -11,6 +11,6 @@ public class InitialConfirmation : ContractState
         base(InitialConfirmation.Value, InitialConfirmation.Name)
     {
     }
-    public override Result<bool, Error> CanChangeNeedToBeCorrect() => true;
-    public override Result<bool, Error> CanChangeToWaitingForTheDefinition() => true;
+    public override Result<bool> CanChangeNeedToBeCorrect() => true;
+    public override Result<bool> CanChangeToWaitingForTheDefinition() => true;
 }

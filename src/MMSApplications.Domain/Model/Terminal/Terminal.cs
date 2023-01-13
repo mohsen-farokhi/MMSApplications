@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 using Framework.Domain;
 
 namespace MMSApplications.Domain.Model.Terminal;
@@ -10,7 +10,7 @@ public class Terminal : AggregateRoot<long>
     public const int TerminalNoMaxLength = 20;
     #endregion /Constant(s)
 
-    public static Result<Terminal, Error> Create
+    public static Result<Terminal> Create
         (long? contractId, string merchantNo, string terminalNo)
     {
         if (contractId.HasValue == false)
@@ -23,7 +23,8 @@ public class Terminal : AggregateRoot<long>
             return Errors.General.ValueIsRequired(nameof(merchantNo));
 
         if (merchantNo.Length > MerchantNoMaxLength)
-            return Errors.General.InvalidLength(nameof(merchantNo));
+            return Errors.General.InvalidMaxLength
+                (nameof(merchantNo), MerchantNoMaxLength);
         // **************************************************
 
         // **************************************************
@@ -33,7 +34,8 @@ public class Terminal : AggregateRoot<long>
             return Errors.General.ValueIsRequired(nameof(terminalNo));
 
         if (terminalNo.Length > TerminalNoMaxLength)
-            return Errors.General.InvalidLength(nameof(terminalNo));
+            return Errors.General.InvalidMaxLength
+                (nameof(terminalNo), TerminalNoMaxLength);
         // **************************************************
 
         return new Terminal(contractId.Value, merchantNo, terminalNo);

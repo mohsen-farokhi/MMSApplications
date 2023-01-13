@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 
 namespace MMSApplications.Domain.Model.Contract.States;
 
@@ -11,5 +11,5 @@ public class NeedToBeCorrected : ContractState
         base(NeedToBeCorrected.Value, NeedToBeCorrected.Name)
     {
     }
-    public override Result<bool, Error> CanChangeToInitialConfirmation() => true;
+    public override Result<bool> CanChangeToInitialConfirmation() => true;
 }

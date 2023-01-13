@@ -1,4 +1,5 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
+using Framework.Domain;
 using MMSApplications.Domain.Services;
 using System.Text.RegularExpressions;
 
@@ -12,7 +13,7 @@ public class AccountInfo : ValueObject
     public const string IBanRegularExpression = @"^(?=.{24}$)[0-9]*$";
     #endregion /Constant(s)
 
-    public static Result<AccountInfo, Error> Create(string value)
+    public static Result<AccountInfo> Create(string value)
     {
         value = Framework.Core.String.Fix(value);
 

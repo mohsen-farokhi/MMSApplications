@@ -1,4 +1,5 @@
-﻿using Framework.Application;
+﻿using FluentResults;
+using Framework.Application;
 using MMSApplications.Application.Contracts;
 using MMSApplications.Domain.Model.Contract;
 
@@ -15,14 +16,18 @@ public class InitialConfirmationHandler :
         _contractRepository = contractRepository;
     }
 
-    public async Task Handle(InitialConfirmation command)
+    public async Task<Result> Handle(InitialConfirmation command)
     {
         var foundContract =
             await _contractRepository.GetByIdAsync(command.ContractId);
 
         var result = foundContract.InitialConfirmation();
 
-        if (result.IsSuccess)
-            await _contractRepository.UnitOfWork.CommitAsync();
+        if (result.IsFailed)
+            return result.ToResult();
+
+        await _contractRepository.UnitOfWork.CommitAsync();
+
+        return Result.Ok();
     }
 }

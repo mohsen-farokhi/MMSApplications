@@ -1,4 +1,5 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
+using Framework.Domain;
 using System.Text.RegularExpressions;
 
 namespace MMSApplications.Domain.Model.Contract.ValueObjects;
@@ -11,7 +12,7 @@ public class ContractNo : ValueObject
     public const int MaxLength = 50;
     #endregion /Constant(s)
 
-    public static Result<ContractNo, Error> Create(string value)
+    public static Result<ContractNo> Create(string value)
     {
         if (value.Length < MinLength ||
             value.Length > MaxLength ||

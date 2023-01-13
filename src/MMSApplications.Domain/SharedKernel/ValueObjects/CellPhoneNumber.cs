@@ -1,4 +1,5 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
+using Framework.Domain;
 using System.Text.RegularExpressions;
 
 namespace MMSApplications.Domain.SharedKernel.ValueObjects;
@@ -11,7 +12,7 @@ public class CellPhoneNumber : ValueObject
     public const string RegularExpression = @"09\d{9}";
     #endregion /Constant(s)
 
-    public static Result<CellPhoneNumber, Error> Create(string value)
+    public static Result<CellPhoneNumber> Create(string value)
     {
         value = Framework.Core.String.Fix(value);
 
@@ -56,10 +57,10 @@ public class CellPhoneNumber : ValueObject
         return result;
     }
 
-    public Result<CellPhoneNumber, Error> Verify()
+    public Result<CellPhoneNumber> Verify()
     {
         if (IsVerified == true)
-            return Errors.CellPhoneNumber.CellPhoneNumberAlreadyVerified();
+            return Errors.General.CellPhoneNumberAlreadyVerified();
 
         return new CellPhoneNumber
             (value: Value, isVerified: true, verificationKey: VerificationKey);
@@ -72,10 +73,10 @@ public class CellPhoneNumber : ValueObject
         yield return VerificationKey;
     }
 
-    public Result<CellPhoneNumber, Error> VerifyByKey(string verificationKey)
+    public Result<CellPhoneNumber> VerifyByKey(string verificationKey)
     {
         if (string.Compare(VerificationKey, verificationKey, ignoreCase: false) != 0)
-            return Errors.CellPhoneNumber.InvalidVerificationKey();
+            return Errors.General.InvalidVerificationKey();
 
         return Verify();
     }

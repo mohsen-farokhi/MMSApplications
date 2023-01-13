@@ -1,4 +1,5 @@
-﻿using Framework.Application;
+﻿using FluentResults;
+using Framework.Application;
 using MMSApplications.Application.Contracts;
 using MMSApplications.Domain.Model.Contract;
 
@@ -14,13 +15,15 @@ public class VerifyCellPhoneNumberHandler :
     {
         _contractRepository = contractRepository;
     }
-    public async Task Handle(VerifyCellPhoneNumber command)
+    public async Task<Result> Handle(VerifyCellPhoneNumber command)
     {
-        var foundContract =
-            await _contractRepository.GetByIdAsync(command.ContractId);
+        var foundContract = await _contractRepository.GetByIdAsync
+            (command.ContractId);
 
         foundContract.Shop.ContactInfo.VerifyCellPhoneNumber();
 
         await _contractRepository.UnitOfWork.SaveChangesAsync();
+
+        return Result.Ok();
     }
 }

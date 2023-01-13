@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using MMSApplications.Domain.SharedKernel.ValueObjects;
 
@@ -23,7 +23,7 @@ public class ShopBuilder
     private short? _groupId;
     private Name? _supporter;
 
-    private IList<Error> _errors = new List<Error>();
+    private Result _result = new();
 
     public ShopBuilder WithBusinessLicense(string value)
     {
@@ -35,8 +35,8 @@ public class ShopBuilder
     {
         var result = NationalCode.Create(value);
 
-        if (result.IsFailure)
-            _errors.Add(result.Error);
+        if (result.IsFailed)
+            _result.WithErrors(result.Errors);
         else
             _nationalCode = result.Value;
 
@@ -47,14 +47,14 @@ public class ShopBuilder
     {
         var postalCodeResult = PostalCode.Create(postalCode);
 
-        if (postalCodeResult.IsFailure)
-            _errors.Add(postalCodeResult.Error);
+        if (postalCodeResult.IsFailed)
+            _result.WithErrors(postalCodeResult.Errors);
         else
         {
             var result = Address.Create(postalCodeResult.Value, address);
 
-            if (result.IsFailure)
-                _errors.Add(result.Error);
+            if (result.IsFailed)
+                _result.WithErrors(result.Errors);
             else
                 _address = result.Value;
         }
@@ -67,16 +67,16 @@ public class ShopBuilder
         // **************************************************
         var phoneNumberResult = CellPhoneNumber.Create(phoneNumber);
 
-        if (phoneNumberResult.IsFailure)
-            _errors.Add(phoneNumberResult.Error);
+        if (phoneNumberResult.IsFailed)
+            _result.WithErrors(phoneNumberResult.Errors);
         // **************************************************
 
         if (phoneNumberResult.IsSuccess)
         {
             var result = ContactInfo.Create(phoneNumberResult.Value);
 
-            if (result.IsFailure)
-                _errors.Add(result.Error);
+            if (result.IsFailed)
+                _result.WithErrors(result.Errors);
             else
                 _contactInfo = result.Value;
         }
@@ -89,8 +89,8 @@ public class ShopBuilder
         // **************************************************
         var faNameResult = Name.Create(faName);
 
-        if (faNameResult.IsFailure)
-            _errors.Add(faNameResult.Error);
+        if (faNameResult.IsFailed)
+            _result.WithErrors(faNameResult.Errors);
         else
             _faName = faNameResult.Value;
         // **************************************************
@@ -98,8 +98,8 @@ public class ShopBuilder
         // **************************************************
         var enNameResult = Name.Create(enName);
 
-        if (enNameResult.IsFailure)
-            _errors.Add(enNameResult.Error);
+        if (enNameResult.IsFailed)
+            _result.WithErrors(enNameResult.Errors);
         else
             _enName = enNameResult.Value;
         // **************************************************
@@ -124,8 +124,8 @@ public class ShopBuilder
         // **************************************************
         var firstNameResult = Name.Create(firstName);
 
-        if (firstNameResult.IsFailure)
-            _errors.Add(firstNameResult.Error);
+        if (firstNameResult.IsFailed)
+            _result.WithErrors(firstNameResult.Errors);
         else
             _ownerName = firstNameResult.Value;
         // **************************************************
@@ -133,8 +133,8 @@ public class ShopBuilder
         // **************************************************
         var lastNameResult = Name.Create(lastName);
 
-        if (lastNameResult.IsFailure)
-            _errors.Add(lastNameResult.Error);
+        if (lastNameResult.IsFailed)
+            _result.WithErrors(lastNameResult.Errors);
         else
             _ownerLastName = lastNameResult.Value;
         // **************************************************
@@ -151,8 +151,8 @@ public class ShopBuilder
         {
             var result = Name.Create(value);
 
-            if (result.IsFailure)
-                _errors.Add(result.Error);
+            if (result.IsFailed)
+                _result.WithErrors(result.Errors);
             else
                 _receiptName = result.Value;
         }
@@ -194,8 +194,8 @@ public class ShopBuilder
         {
             var result = Name.Create(value);
 
-            if (result.IsFailure)
-                _errors.Add(result.Error);
+            if (result.IsFailed)
+                _result.WithErrors(result.Errors);
             else
                 _supporter = result.Value;
         }
@@ -204,23 +204,17 @@ public class ShopBuilder
         return this;
     }
 
-    internal Result<Shop, Error[]> Build()
+    internal Result<Shop> Build()
     {
-        if (_errors.Any())
-            return _errors.ToArray();
+        if (_result.IsFailed)
+            return _result;
 
         var result = Shop.Create
             (_businessLicense, _nationalCode, _address, _contactInfo,
             _faName, _enName, _businessTypeId, _subBusinessTypeId, _ownerName,
             _ownerLastName, _receiptName, _propertyTypeId, _suggestedPSPTypeId,
             _projectTypeId, _groupId, _supporter);
-
-        if (result.IsFailure)
-        {
-            _errors.Add(result.Error);
-            return _errors.ToArray();
-        }
-
-        return result.Value;
+        
+        return result;
     }
 }

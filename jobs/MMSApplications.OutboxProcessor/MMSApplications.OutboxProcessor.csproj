@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
 		<TargetFramework>net6.0</TargetFramework>
@@ -12,12 +12,11 @@
 		<PackageReference Include="Dapper" Version="2.0.123" />
 		<PackageReference Include="Microsoft.Data.SqlClient" Version="5.0.1" />
 		<PackageReference Include="Microsoft.Extensions.Hosting" Version="7.0.0" />
-		<PackageReference Include="Newtonsoft.Json" Version="11.0.2" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\..\src\Framework.OutboxProcessor\Framework.OutboxProcessor.csproj" />
-	  <ProjectReference Include="..\..\src\Framework.Persistence\Framework.Persistence.csproj" />
+	  <ProjectReference Include="..\..\Framework\src\Framework.OutboxProcessor\Framework.OutboxProcessor.csproj" />
 	  <ProjectReference Include="..\..\src\MMSApplications.Application.EventHandlers\MMSApplications.Application.EventHandlers.csproj" />
 	  <ProjectReference Include="..\..\src\MMSApplications.Application\MMSApplications.Application.csproj" />
 	  <ProjectReference Include="..\..\src\MMSApplications.Domain.Contracts\MMSApplications.Domain.Contracts.csproj" />

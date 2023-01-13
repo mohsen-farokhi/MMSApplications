@@ -1,4 +1,4 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using MMSApplications.Domain.Services;
@@ -24,7 +24,7 @@ internal class ContractBuilder
         return this;
     }
 
-    public Result<Contract, Error[]> BuildOfDraft()
+    public Result<Contract> BuildOfDraft()
     {
         var contract =
             new Model.Contract.Builders.ContractBuilder(_contractNoChecker.Object)
@@ -57,13 +57,10 @@ internal class ContractBuilder
                 .WithSupporter(Constants.Shop.Supporter))
             .BuildOfDraft().Result;
 
-        if (contract.IsFailure)
-            return contract.Error;
-
-        return contract.Value;
+        return contract;
     }
 
-    public Result<Contract, Error[]> BuildOfComplete()
+    public Result<Contract> BuildOfComplete()
     {
         var contract =
             new Model.Contract.Builders.ContractBuilder(_contractNoChecker.Object)
@@ -92,68 +89,50 @@ internal class ContractBuilder
                 .WithSupporter(Constants.Shop.Supporter))
             .BuildOfComplete().Result;
 
-        if (contract.IsFailure)
-            return contract.Error;
-
-        return contract.Value;
+        return contract;
     }
 
-    public Result<Contract, Error[]> BuildOfInitialComfirmation()
+    public Result<Contract> BuildOfInitialComfirmation()
     {
         var contract = BuildOfDraft();
 
         contract.Value.InitialConfirmation();
 
-        if (contract.IsFailure)
-            return contract.Error;
-
         return contract;
     }
 
-    public Result<Contract, Error[]> BuildOfNeedToBeCorrectionState()
+    public Result<Contract> BuildOfNeedToBeCorrectionState()
     {
         var contract = BuildOfComplete();
 
         contract.Value.NeedToBeCorrect();
 
-        if (contract.IsFailure)
-            return contract.Error;
-
-        return contract.Value;
+        return contract;
     }
 
-    public Result<Contract, Error[]> BuildOfWaitingForTheDefinitionState()
+    public Result<Contract> BuildOfWaitingForTheDefinitionState()
     {
         var contract = BuildOfComplete();
 
         contract.Value.WaitingForTheDefinition();
 
-        if (contract.IsFailure)
-            return contract.Error;
-
         return contract;
     }
 
-    public Result<Contract, Error[]> BuildOfDefinitionState()
+    public Result<Contract> BuildOfDefinitionState()
     {
         var contract = BuildOfWaitingForTheDefinitionState();
 
         contract.Value.DefinitionInSwitch();
 
-        if (contract.IsFailure)
-            return contract.Error;
-
         return contract;
     }
 
-    public Result<Contract, Error[]> BuildOfSerialAssegmentState()
+    public Result<Contract> BuildOfSerialAssegmentState()
     {
         var contract = BuildOfDefinitionState();
 
         contract.Value.SerialAssignment();
-
-        if (contract.IsFailure)
-            return contract.Error;
 
         return contract;
     }

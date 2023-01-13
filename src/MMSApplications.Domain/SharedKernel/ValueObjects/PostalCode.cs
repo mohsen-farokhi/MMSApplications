@@ -1,4 +1,5 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
+using Framework.Domain;
 
 namespace MMSApplications.Domain.SharedKernel.ValueObjects;
 
@@ -8,7 +9,7 @@ public class PostalCode : ValueObject
     public const int FixLength = 10;
     #endregion /Constant(s)
 
-    public static Result<PostalCode, Error> Create(string value)
+    public static Result<PostalCode> Create(string value)
     {
         value = Framework.Core.String.Fix(value);
 

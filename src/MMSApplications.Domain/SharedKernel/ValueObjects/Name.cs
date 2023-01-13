@@ -1,4 +1,5 @@
-﻿using CSharpFunctionalExtensions;
+﻿using FluentResults;
+using Framework.Domain;
 
 namespace MMSApplications.Domain.SharedKernel.ValueObjects
 {
@@ -8,7 +9,7 @@ namespace MMSApplications.Domain.SharedKernel.ValueObjects
         public const int MaxLength = 50;
         #endregion /Constant(s)
 
-        public static Result<Name,Error> Create(string value)
+        public static Result<Name> Create(string value)
         {
             value = Framework.Core.String.Fix(value);
 
@@ -16,7 +17,8 @@ namespace MMSApplications.Domain.SharedKernel.ValueObjects
                 return Errors.General.ValueIsRequired(nameof(Name));
 
             if (value.Length > MaxLength)
-                return Errors.General.InvalidLength(nameof(Name));
+                return Errors.General.InvalidMaxLength
+                    (nameof(Name), MaxLength);
 
             return new Name(value);
         }

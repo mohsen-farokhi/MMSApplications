@@ -8,14 +8,13 @@ public class Test_of_contract_when_contractNo_duplicated
     [Fact]
     public void Contract_with_a_duplicate_number_must_have_a_duplicate_contractNo_error()
     {
-        var contractResult = 
+        var result = 
             new ContractBuilder()
             .WithDuplicateContractNo()
-            .BuildOfDraft();
+        .BuildOfDraft();
 
-        var error = contractResult.Error.FirstOrDefault
-            (c => c.Code == Errors.Contract.ContractNoWasDuplicated().Code);
+        var expected = Errors.General.Repetitive("contractNo").Errors.First();
 
-        error.Should().NotBeNull();
+        result.HasError(c => c.Message == expected.Message).Should().BeTrue();
     }
 }
