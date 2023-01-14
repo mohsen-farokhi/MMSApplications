@@ -1,4 +1,5 @@
 ﻿using Autofac;
+using FluentResults;
 using Framework.Application;
 
 namespace MMSApplications.Infrastructure.Config;
@@ -11,10 +12,20 @@ public class AutofacCommandBus : ICommandBus
         _scope = scope;
     }
 
-    public async Task Dispatch<T>(T command) where T : ICommand
+    public async Task<Result> Dispatch<T>(T command) where T : ICommand
     {
         using var scope = _scope.BeginLifetimeScope();
         var handler = scope.Resolve<ICommandHandler<T>>();
-        await handler.Handle(command);
+
+        return await handler.Handle(command);
+    }
+
+    public async Task<Result<TValue>> Dispatch<TCommand, TValue>
+        (TCommand command) where TCommand : ICommand<TValue>
+    {
+        using var scope = _scope.BeginLifetimeScope();
+        var handler = scope.Resolve<ICommandHandler<TCommand, TValue>>();
+
+        return await handler.Handle(command);
     }
 }

@@ -7,8 +7,8 @@ using MMSApplications.Domain.Model.Contract.Builders;
 
 namespace MMSApplications.Application;
 
-public partial class PlaceContractHandler :
-    ICommandHandler<PlaceContract>
+public class PlaceContractHandler :
+    ICommandHandler<PlaceContract, long>
 {
     private readonly IContractRepository _contractRepository;
     private readonly ContractBuilder _contractBuilder;
@@ -21,7 +21,7 @@ public partial class PlaceContractHandler :
         _contractBuilder = contractBuilder;
     }
 
-    public async Task<Result> Handle(PlaceContract command)
+    public async Task<Result<long>> Handle(PlaceContract command)
     {
         var contractResult = await _contractBuilder
             .WithContractNo(value: Constants.Contract.ContractNo)
@@ -60,6 +60,6 @@ public partial class PlaceContractHandler :
         await _contractRepository.InsertAsync(contractResult.Value);
         await _contractRepository.UnitOfWork.CommitAsync();
 
-        return Result.Ok();
+        return Result.Ok(contractResult.Value.Id);
     }
 }

@@ -15,9 +15,14 @@ public class MMSApplicationsModule : Module
 {
     protected override void Load(ContainerBuilder builder)
     {
-        builder.RegisterAssemblyTypes(typeof(PlaceContractHandler).Assembly)
+        builder.RegisterAssemblyTypes(typeof(InitialConfirmationHandler).Assembly)
             .As(type => type.GetInterfaces()
                 .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(ICommandHandler<>))))
+            .InstancePerLifetimeScope();
+
+        builder.RegisterAssemblyTypes(typeof(PlaceContractHandler).Assembly)
+            .As(type => type.GetInterfaces()
+                .Where(interfaceType => interfaceType.IsClosedTypeOf(typeof(ICommandHandler<,>))))
             .InstancePerLifetimeScope();
 
         builder.RegisterAssemblyTypes(typeof(ChangedToInitialConfirmationHandler).Assembly)

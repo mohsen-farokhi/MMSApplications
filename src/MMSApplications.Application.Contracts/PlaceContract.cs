@@ -2,7 +2,6 @@
 
 namespace MMSApplications.Application.Contracts;
 
-public class PlaceContract : ICommand
+public class PlaceContract : ICommand<long>
 {
-
 }

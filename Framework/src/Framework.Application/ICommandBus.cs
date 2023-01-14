@@ -1,7 +1,12 @@
-﻿namespace Framework.Application
+﻿using FluentResults;
+
+namespace Framework.Application
 {
     public interface ICommandBus
     {
-        Task Dispatch<T>(T command) where T : ICommand;
+        Task<Result> Dispatch<T>(T command) where T : ICommand;
+
+        Task<Result<TValue>> Dispatch<TCommand, TValue>
+            (TCommand command) where TCommand : ICommand<TValue>;
     }
 }

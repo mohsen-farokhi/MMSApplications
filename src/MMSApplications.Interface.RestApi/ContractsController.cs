@@ -18,18 +18,24 @@ public class ContractsController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> Post()
     {
-        await _commandBus.Dispatch
+        var result = await _commandBus.Dispatch<PlaceContract, long>
             (new PlaceContract());
 
-        return Ok();
+        if (result.IsFailed)
+            return BadRequest(result.ToResult());
+
+        return Ok(result);
     }
 
     [HttpPatch("{contractId}/InitialConfirmation")]
     public async Task<IActionResult> InitialConfirmation
         (long contractId)
     {
-        await _commandBus.Dispatch
+        var result = await _commandBus.Dispatch
             (new InitialConfirmation(contractId));
+
+        if (result.IsFailed)
+            return BadRequest(result);
 
         return Ok();
     }
@@ -38,8 +44,11 @@ public class ContractsController : ControllerBase
     public async Task<IActionResult> NeedToBeCorrect
         (long contractId)
     {
-        await _commandBus.Dispatch
+        var result = await _commandBus.Dispatch
             (new NeedToBeCorrect(contractId));
+
+        if (result.IsFailed)
+            return BadRequest(result);
 
         return Ok();
     }

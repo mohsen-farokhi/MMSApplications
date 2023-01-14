@@ -167,13 +167,11 @@ public class LegalMerchantBuilder
         if (_result.IsFailed)
             return _result;
 
-        var result =
+        return
             LegalMerchant.Create
             (_firstName, _lastName, _enFirstName, _enLastName,
             _nationalCode, _birthDate, _fatherName, _enFatherName,
             _corporationNationalId, _registrationNumber, _registrationDate,
             _corporationName, _registrationLocation);
-
-        return result;
     }
 }

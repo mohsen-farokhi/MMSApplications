@@ -6,4 +6,9 @@ namespace Framework.Application
     {
         Task<Result> Handle(T command);
     }
+
+    public interface ICommandHandler<T, TValue> where T : ICommand<TValue>
+    {
+        Task<Result<TValue>> Handle(T command);
+    }
 }

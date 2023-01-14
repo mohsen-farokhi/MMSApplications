@@ -209,12 +209,11 @@ public class ShopBuilder
         if (_result.IsFailed)
             return _result;
 
-        var result = Shop.Create
+        return
+            Shop.Create
             (_businessLicense, _nationalCode, _address, _contactInfo,
             _faName, _enName, _businessTypeId, _subBusinessTypeId, _ownerName,
             _ownerLastName, _receiptName, _propertyTypeId, _suggestedPSPTypeId,
             _projectTypeId, _groupId, _supporter);
-        
-        return result;
     }
 }

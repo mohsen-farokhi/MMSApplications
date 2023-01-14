@@ -24,7 +24,6 @@ public class ContractStateFactory
 
     public static ContractState GetByValue(int value)
     {
-        ContractState state = null;
         switch (value)
         {
             case 1:
@@ -42,9 +41,7 @@ public class ContractStateFactory
             case 7:
                 return Create<Installed>();
             default:
-                break;
+                throw new NotImplementedException("The state has not implemented");
         }
-
-        return state;
     }
 }

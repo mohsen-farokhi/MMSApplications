@@ -100,17 +100,15 @@ public class ContractBuilder
 
         if (_legalMerchant != null)
         {
-            var contract = Contract.Create
+            return
+                Contract.Create
                 (_legalMerchant, _accountInfo, _contractNo, _shop);
-
-            return contract;
         }
         else
         {
-            var contract = Contract.Create
+            return 
+                Contract.Create
                 (_actualMerchant, _accountInfo, _contractNo, _shop);
-
-            return contract;
         }
     }
 
@@ -124,17 +122,15 @@ public class ContractBuilder
 
         if (_legalMerchant != null)
         {
-            var contract = Contract.Complete
+            return
+                Contract.Complete
                 (_legalMerchant, _accountInfo, _contractNo, _shop);
-
-            return contract;
         }
         else
         {
-            var contract = Contract.Complete
+           return
+                Contract.Complete
                 (_actualMerchant, _accountInfo, _contractNo, _shop);
-
-            return contract;
         }
     }
 }
