@@ -1,11 +1,11 @@
-﻿using Framework.Core;
+﻿using MassTransit;
 using Microsoft.Extensions.Logging;
 using MMSApplications.Domain.Contracts;
 
 namespace MMSApplications.Application.EventHandlers.IntegrationEventHandlers;
 
 public class ChangedToNeedToBeCorrectionHandler :
-    IIntegrationEventHandler<ChangedToNeedToBeCorrection>
+    IConsumer<ChangedToNeedToBeCorrection>
 {
     private readonly ILogger<ChangedToNeedToBeCorrection> _logger;
 
@@ -15,8 +15,8 @@ public class ChangedToNeedToBeCorrectionHandler :
         _logger = logger;
     }
 
-    public async Task Handle
-        (ChangedToNeedToBeCorrection @event, CancellationToken cancellationToken)
+    public async Task Consume
+        (ConsumeContext<ChangedToNeedToBeCorrection> context)
     {
         _logger.LogInformation("Contract changed to need to be correction!");
 

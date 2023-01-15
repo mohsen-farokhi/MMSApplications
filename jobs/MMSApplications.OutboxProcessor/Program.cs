@@ -1,10 +1,8 @@
 ﻿using Autofac;
 using Autofac.Extensions.DependencyInjection;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
+using MassTransit;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using MMSApplications.Infrastructure.Persistence;
 
 namespace MMSApplications.OutboxProcessor;
 
@@ -24,13 +22,16 @@ public class Program
             })
             .ConfigureServices((hostContext, services) =>
             {
-                services.AddHostedService<Worker>();
-
-                services.AddDbContext<DatabaseContext>(options =>
+                services.AddMassTransit(x =>
                 {
-                    IConfiguration configuration = hostContext.Configuration;
-                    var connectionString = hostContext.Configuration.GetConnectionString("ConnectionString");
-                    options.UseSqlServer(connectionString);
+                    x.UsingRabbitMq((context, cfg) =>
+                    {
+                        cfg.ConfigureEndpoints(context);
+                    });
                 });
+
+                services.AddMassTransitHostedService(true);
+
+                services.AddHostedService<Worker>();
             });
 }

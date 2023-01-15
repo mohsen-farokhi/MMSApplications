@@ -1,5 +1,5 @@
-﻿using Framework.Core;
-using Framework.OutboxProcessor;
+﻿using Framework.OutboxProcessor;
+using MassTransit;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using MMSApplications.Domain.Contracts;
@@ -11,19 +11,19 @@ public class Worker : BackgroundService
 {
     private readonly ILogger<Worker> _logger;
     private readonly IEventTypeResolver _typeResolver;
-    private readonly IEventBus _eventBus;
     private readonly SqlDataStore _repository;
+    private readonly IBus _bus;
 
     public Worker
         (ILogger<Worker> logger,
         IEventTypeResolver typeResolver,
-        IEventBus eventBus,
-        SqlDataStore repository)
+        SqlDataStore repository,
+        IBus bus)
     {
         _logger = logger;
         _typeResolver = typeResolver;
-        _eventBus = eventBus;
         _repository = repository;
+        _bus = bus;
     }
 
     protected override async Task ExecuteAsync
@@ -32,22 +32,27 @@ public class Worker : BackgroundService
         _typeResolver.AddTypesFromAssembly
             (typeof(ChangedToInitialConfirmation).Assembly);
 
-        var events =
-            await _repository.GetIntegrationEvents();
-
-        foreach (var @event in events)
+        while (!stoppingToken.IsCancellationRequested)
         {
-            var type = _typeResolver.GetType(@event.Type);
+            var events =
+                await _repository.GetIntegrationEvents();
 
-            if (type != null)
+            foreach (var @event in events)
             {
-                var domainEvent =
-                    (JsonConvert.DeserializeObject(@event.Data, type));
+                var type = _typeResolver.GetType(@event.Type);
 
-                await _eventBus.Publish((dynamic)domainEvent);
+                if (type != null)
+                {
+                    var domainEvent =
+                        (JsonConvert.DeserializeObject(@event.Data, type));
 
-                await _repository.Read(@event.Id);
+                    await _bus.Publish((dynamic)domainEvent);
+
+                    await _repository.Read(@event.Id);
+                }
             }
+
+            await Task.Delay(5000, stoppingToken);
         }
     }
 }

@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using MMSApplications.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
+var busConfig = builder.Configuration.GetSection("BusConfiguration").Get<BusConfiguration>();
 
 builder.Services.AddControllers
     (c => c.Conventions.Add(new CqsModelConvention()))
@@ -20,13 +21,13 @@ builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory())
         builder.RegisterModule(new MMSApplicationsModule());
     });
 
-
 builder.Services.AddDbContext<DatabaseContext>(options =>
 {
     var connectionString = builder.Configuration.GetConnectionString("ConnectionString");
     options.UseSqlServer(connectionString);
 });
 
+builder.Services.AddMassTransitConsumers(busConfig);
 
 var app = builder.Build();
 
