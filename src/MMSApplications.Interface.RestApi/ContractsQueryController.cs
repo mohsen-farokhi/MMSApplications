@@ -2,8 +2,6 @@
 
 namespace MMSApplications.Interface.RestApi;
 
-[ApiController]
-[Route("api/[controller]")]
 public class ContractsQueryController : ControllerBase
 {
     [HttpGet]

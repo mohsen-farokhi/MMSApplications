@@ -59,7 +59,8 @@ public class PlaceContractHandler :
 
         await _contractRepository.InsertAsync(contractResult.Value);
         await _contractRepository.UnitOfWork.CommitAsync();
-
-        return Result.Ok(contractResult.Value.Id);
+        
+        return Result.Ok(contractResult.Value.Id)
+            .WithSuccess(Resources.Messages.Successes.SuccessOperation);
     }
 }

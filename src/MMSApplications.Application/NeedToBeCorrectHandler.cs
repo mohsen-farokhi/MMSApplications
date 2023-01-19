@@ -28,6 +28,7 @@ public class NeedToBeCorrectHandler :
 
         await _contractRepository.UnitOfWork.CommitAsync();
 
-        return Result.Ok();
+        return Result.Ok()
+            .WithSuccess(Resources.Messages.Successes.SuccessOperation);
     }
 }

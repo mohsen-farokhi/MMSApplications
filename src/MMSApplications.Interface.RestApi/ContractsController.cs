@@ -4,8 +4,6 @@ using MMSApplications.Application.Contracts;
 
 namespace MMSApplications.Interface.RestApi;
 
-[ApiController]
-[Route("api/[controller]")]
 public class ContractsController : ControllerBase
 {
     private readonly ICommandBus _commandBus;
@@ -21,10 +19,7 @@ public class ContractsController : ControllerBase
         var result = await _commandBus.Dispatch<PlaceContract, long>
             (new PlaceContract());
 
-        if (result.IsFailed)
-            return BadRequest(result.ToResult());
-
-        return Ok(result);
+        return ToResult(result);
     }
 
     [HttpPatch("{contractId}/InitialConfirmation")]
@@ -34,10 +29,7 @@ public class ContractsController : ControllerBase
         var result = await _commandBus.Dispatch
             (new InitialConfirmation(contractId));
 
-        if (result.IsFailed)
-            return BadRequest(result);
-
-        return Ok();
+        return ToResult(result);
     }
 
     [HttpPatch("{contractId}/NeedToBeCorrect")]
@@ -47,9 +39,8 @@ public class ContractsController : ControllerBase
         var result = await _commandBus.Dispatch
             (new NeedToBeCorrect(contractId));
 
-        if (result.IsFailed)
-            return BadRequest(result);
-
-        return Ok();
+        return ToResult(result);
     }
 }
+
+

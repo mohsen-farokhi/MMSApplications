@@ -79,6 +79,15 @@ namespace MMSApplications.Resources.Messages {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to عملیات با موفقیت انجام شد.
+        /// </summary>
+        public static string SuccessOperation {
+            get {
+                return ResourceManager.GetString("SuccessOperation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to اطلاعات {0} با موفقیت ویرایش گردید..
         /// </summary>
         public static string SuccessUpdate {

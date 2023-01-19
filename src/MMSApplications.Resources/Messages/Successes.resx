@@ -123,6 +123,9 @@
   <data name="SuccessDelete" xml:space="preserve">
     <value>اطلاعات {0} با موفقیت حذف گردید.</value>
   </data>
+  <data name="SuccessOperation" xml:space="preserve">
+    <value>عملیات با موفقیت انجام شد</value>
+  </data>
   <data name="SuccessUpdate" xml:space="preserve">
     <value>اطلاعات {0} با موفقیت ویرایش گردید.</value>
   </data>

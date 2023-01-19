@@ -39,6 +39,7 @@ public class VerifyCellPhoneNumberHandler :
             // TODO: Set reason of not verified
         }
 
-        return Result.Ok();
+        return Result.Ok()
+            .WithSuccess(Resources.Messages.Successes.SuccessOperation);
     }
 }
