@@ -53,7 +53,7 @@ public class Worker : BackgroundService
                         await _bus.Publish((dynamic)domainEvent);
                     }
                     else
-                        _logger.LogWarning($"type '{@event.Type}' not found !");
+                        _logger.LogWarning($"type '{@event.Type}' not found!");
                 }
 
                 await _repository.MarkAllAsRead
