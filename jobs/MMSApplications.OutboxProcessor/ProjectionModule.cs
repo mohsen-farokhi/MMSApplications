@@ -7,9 +7,14 @@ public class ProjectionModule : Module
 {
     protected override void Load(ContainerBuilder builder)
     {
-        builder.RegisterType<EventTypeResolver>().As<IEventTypeResolver>().SingleInstance();
+        builder.RegisterType<EventTypeResolver>().As<IEventTypeResolver>()
+            .SingleInstance();
 
-        builder.Register(c => new SqlDataStore()).InstancePerLifetimeScope();
+        builder.RegisterType<MassTransitBus>().As<IMessageBus>()
+            .InstancePerLifetimeScope();
+
+        builder.Register(c => new SqlDataStore())
+            .InstancePerLifetimeScope();
 
         base.Load(builder);
     }

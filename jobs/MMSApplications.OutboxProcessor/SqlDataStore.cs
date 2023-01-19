@@ -2,6 +2,7 @@
 using Framework.Persistence;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
+using System.Collections.Generic;
 using System.Data;
 
 namespace MMSApplications.OutboxProcessor;
@@ -30,7 +31,7 @@ public class SqlDataStore
             ("SELECT * FROM OutboxItems WHERE IsRead = 0 ORDER BY PublishDateTime");
     }
 
-    public async Task Read(Guid id)
+    public async Task MarkAsRead(Guid id)
     {
         using var connection = Connection;
 
@@ -38,6 +39,17 @@ public class SqlDataStore
             ("UPDATE OutboxItems SET IsRead = 1 WHERE Id = @Id", new
             {
                 Id = id,
+            });
+    }
+
+    public async Task MarkAllAsRead(IEnumerable<Guid> ids)
+    {
+        using var connection = Connection;
+
+        await connection.ExecuteAsync
+            ("UPDATE OutboxItems SET IsRead = 1 WHERE Id IN @Ids", new
+            {
+                Ids = ids.ToArray(),
             });
     }
 }
