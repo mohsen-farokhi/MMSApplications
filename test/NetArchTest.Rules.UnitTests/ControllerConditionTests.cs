@@ -38,19 +38,4 @@ public class ControllerConditionTests
 
         result.IsSuccessful.Should().BeTrue();
     }
-
-    [Fact]
-    public void Test()
-    {
-        var result =
-            Types
-            .InAssembly(Assembly.GetAssembly(typeof(ContractsController)))
-            .That()
-            .HaveNameEndingWith("Controller")
-            .Should()
-            .()
-            .GetResult();
-
-        result.IsSuccessful.Should().BeTrue();
-    }
 }
