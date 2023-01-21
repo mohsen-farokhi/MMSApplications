@@ -57,6 +57,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Framework.Persistence", "Fr
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Framework.OutboxProcessor", "Framework\src\Framework.OutboxProcessor\Framework.OutboxProcessor.csproj", "{08751BB8-9F2E-4E54-8007-099D69806E2E}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "NetArchTest.Rules.UnitTests", "test\NetArchTest.Rules.UnitTests\NetArchTest.Rules.UnitTests.csproj", "{DF438DE5-7CAF-4220-915D-4B8E2B83FFF7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -135,6 +137,10 @@ Global
 		{08751BB8-9F2E-4E54-8007-099D69806E2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{08751BB8-9F2E-4E54-8007-099D69806E2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{08751BB8-9F2E-4E54-8007-099D69806E2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DF438DE5-7CAF-4220-915D-4B8E2B83FFF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF438DE5-7CAF-4220-915D-4B8E2B83FFF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF438DE5-7CAF-4220-915D-4B8E2B83FFF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF438DE5-7CAF-4220-915D-4B8E2B83FFF7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -163,6 +169,7 @@ Global
 		{1850C6E4-93CC-467A-83F8-E1DCBE5AE0DB} = {9EB8C6AB-FE06-455F-A188-562E09DCF575}
 		{C1811894-EAA3-41BF-8B06-398B433161E7} = {AFD2047E-08F3-4E08-B21A-706353CF30D4}
 		{08751BB8-9F2E-4E54-8007-099D69806E2E} = {AFD2047E-08F3-4E08-B21A-706353CF30D4}
+		{DF438DE5-7CAF-4220-915D-4B8E2B83FFF7} = {AAC2A04B-5BB7-44A4-957B-71EC11C4CDEE}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5EF95B40-1BCA-4036-913F-9FB49D2EEB1E}

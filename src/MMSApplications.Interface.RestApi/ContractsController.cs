@@ -6,17 +6,14 @@ namespace MMSApplications.Interface.RestApi;
 
 public class ContractsController : ControllerBase
 {
-    private readonly ICommandBus _commandBus;
-
-    public ContractsController(ICommandBus commandBus)
+    public ContractsController(ICommandBus commandBus) : base(commandBus)
     {
-        _commandBus = commandBus;
     }
 
     [HttpPost]
     public async Task<IActionResult> Post()
     {
-        var result = await _commandBus.Dispatch<PlaceContract, long>
+        var result = await CommandBus.Dispatch<PlaceContract, long>
             (new PlaceContract());
 
         return ToResult(result);
@@ -26,7 +23,7 @@ public class ContractsController : ControllerBase
     public async Task<IActionResult> InitialConfirmation
         (long contractId)
     {
-        var result = await _commandBus.Dispatch
+        var result = await CommandBus.Dispatch
             (new InitialConfirmation(contractId));
 
         return ToResult(result);
@@ -36,7 +33,7 @@ public class ContractsController : ControllerBase
     public async Task<IActionResult> NeedToBeCorrect
         (long contractId)
     {
-        var result = await _commandBus.Dispatch
+        var result = await CommandBus.Dispatch
             (new NeedToBeCorrect(contractId));
 
         return ToResult(result);
