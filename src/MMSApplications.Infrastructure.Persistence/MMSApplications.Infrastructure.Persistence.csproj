@@ -24,4 +24,8 @@
     <ProjectReference Include="..\MMSApplications.Domain\MMSApplications.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+  </ItemGroup>
+
 </Project>

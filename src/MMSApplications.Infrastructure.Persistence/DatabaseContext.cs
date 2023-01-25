@@ -12,6 +12,7 @@ public class DatabaseContext : DbContextBase<DatabaseContext>
         IEventBus eventBus) : 
         base(options, eventBus)
     {
+        //Database.EnsureCreated();
     }
 
     public DbSet<Contract> Contracts { get; set; }

@@ -1,11 +1,11 @@
 ﻿using Framework.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.States;
 using MMSApplications.Domain.Model.Contract.ValueObjects;
 using MMSApplications.Domain.SharedKernel.ValueObjects;
+using Newtonsoft.Json;
 
 namespace MMSApplications.Infrastructure.Persistence.Mappings;
 
@@ -22,7 +22,7 @@ internal class ContractMapping : IEntityTypeConfiguration<Contract>
         {
             c.Property(a => a.Bank)
                 .HasColumnName(nameof(Bank))
-                .HasConversion(c => c.Value, c => Enumeration.FromValue<Bank>(c));    
+                .HasConversion(c => c.Value, c => Enumeration.FromValue<Bank>(c));
 
             c.Property(a => a.Iban)
                 .HasColumnName(nameof(AccountInfo.Iban))
@@ -121,7 +121,25 @@ internal class ContractMapping : IEntityTypeConfiguration<Contract>
             c.Property("_type")
                 .HasColumnName("Type")
                 .HasConversion<int>();
-
         });
+
+        builder.OwnsMany(c => c.Logs, c =>
+        {
+            c.ToTable("ContractLogs").HasKey("Id");
+            
+            c.Property<long>("Id").ValueGeneratedOnAdd();
+            c.WithOwner().HasForeignKey("ContractId");
+
+            c.Property(p => p.Data)
+                .HasJsonPropertyName("Data")
+                .HasConversion(c => JsonConvert.SerializeObject(c, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }),
+                               c => JsonConvert.DeserializeObject<ContractLogData>(c, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
+
+            c.Property(p => p.Version)
+                .HasColumnName("State");
+
+            c.UsePropertyAccessMode(PropertyAccessMode.Field);
+        });
+
     }
 }

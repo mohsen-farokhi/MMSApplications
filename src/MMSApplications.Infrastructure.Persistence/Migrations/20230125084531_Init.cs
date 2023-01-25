@@ -69,6 +69,28 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "ContractLogs",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Data = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    ModifiedDateTime = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    ContractId = table.Column<long>(type: "bigint", nullable: false),
+                    State = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ContractLogs", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ContractLogs_Contracts_ContractId",
+                        column: x => x.ContractId,
+                        principalTable: "Contracts",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Merchants",
                 columns: table => new
                 {
@@ -163,6 +185,11 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                 });
 
             migrationBuilder.CreateIndex(
+                name: "IX_ContractLogs_ContractId",
+                table: "ContractLogs",
+                column: "ContractId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Shops_ContractId",
                 table: "Shops",
                 column: "ContractId",
@@ -174,6 +201,9 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
         {
             migrationBuilder.DropTable(
                 name: "Banks");
+
+            migrationBuilder.DropTable(
+                name: "ContractLogs");
 
             migrationBuilder.DropTable(
                 name: "ContractStates");

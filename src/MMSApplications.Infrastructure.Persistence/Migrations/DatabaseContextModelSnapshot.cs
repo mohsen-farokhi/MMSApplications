@@ -277,6 +277,39 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
                                 .HasForeignKey("ContractId");
                         });
 
+                    b.OwnsMany("MMSApplications.Domain.Model.Contract.ValueObjects.ContractLog", "Logs", b1 =>
+                        {
+                            b1.Property<long>("Id")
+                                .ValueGeneratedOnAdd()
+                                .HasColumnType("bigint");
+
+                            SqlServerPropertyBuilderExtensions.UseIdentityColumn(b1.Property<long>("Id"));
+
+                            b1.Property<long>("ContractId")
+                                .HasColumnType("bigint");
+
+                            b1.Property<string>("Data")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)")
+                                .HasAnnotation("Relational:JsonPropertyName", "Data");
+
+                            b1.Property<DateTime>("ModifiedDateTime")
+                                .HasColumnType("datetime2");
+
+                            b1.Property<int>("Version")
+                                .HasColumnType("int")
+                                .HasColumnName("State");
+
+                            b1.HasKey("Id");
+
+                            b1.HasIndex("ContractId");
+
+                            b1.ToTable("ContractLogs", (string)null);
+
+                            b1.WithOwner()
+                                .HasForeignKey("ContractId");
+                        });
+
                     b.OwnsOne("MMSApplications.Domain.Model.Contract.ValueObjects.MerchantContainer", "_merchant", b1 =>
                         {
                             b1.Property<long>("ContractId")
@@ -368,6 +401,8 @@ namespace MMSApplications.Infrastructure.Persistence.Migrations
 
                     b.Navigation("AccountInfo")
                         .IsRequired();
+
+                    b.Navigation("Logs");
 
                     b.Navigation("_merchant");
                 });

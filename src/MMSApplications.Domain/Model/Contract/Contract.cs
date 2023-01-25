@@ -70,13 +70,15 @@ public class Contract : AggregateRoot<long>
         AccountInfo = accountInfo;
         ContractNo = contractNo;
         Shop = shop;
+
+        _logs.Set(new ContractLog(this));
     }
 
     private Contract()
     {
     }
 
-    public ContractState State { get; set; }
+    public ContractState State { get; private set; }
     public AccountInfo AccountInfo { get; private set; }
     public ContractNo ContractNo { get; private set; }
     public Shop Shop { get; private set; }
@@ -90,6 +92,14 @@ public class Contract : AggregateRoot<long>
         private set => _merchant.Merchant = value;
     }
 
+    private VersionArchive<ContractLog> _logs = new();
+
+    public IReadOnlyCollection<ContractLog> Logs
+    {
+        get => _logs.Versions;
+        set => _logs = new VersionArchive<ContractLog>(value.ToList());
+    }
+    
     public Result<bool> NeedToBeCorrect()
     {
         var changeResult = State.CanChangeNeedToBeCorrect();
@@ -98,6 +108,8 @@ public class Contract : AggregateRoot<long>
         {
             State = ContractStateFactory.Create<NeedToBeCorrected>();
             Causes(new ChangedToNeedToBeCorrection(Id));
+
+            _logs.Set(new ContractLog(this));
         }
 
         return changeResult;
@@ -111,6 +123,8 @@ public class Contract : AggregateRoot<long>
         {
             State = ContractStateFactory.Create<WaitingForTheDefinition>();
             Causes(new ChangedToWaitingForTheDefinition(Id));
+
+            _logs.Set(new ContractLog(this));
         }
 
         return changeResult;
@@ -124,6 +138,8 @@ public class Contract : AggregateRoot<long>
         {
             State = ContractStateFactory.Create<Defined>();
             Causes(new ChangedToDefinitionInSwitch(Id));
+
+            _logs.Set(new ContractLog(this));
         }
 
         return changeResult;
@@ -137,6 +153,8 @@ public class Contract : AggregateRoot<long>
         {
             State = ContractStateFactory.Create<SerialAssignment>();
             Causes(new ChangedToSerialAssignment(Id));
+
+            _logs.Set(new ContractLog(this));
         }
 
         return changeResult;
@@ -150,6 +168,8 @@ public class Contract : AggregateRoot<long>
         {
             State = ContractStateFactory.Create<Installed>();
             Causes(new ChangedToInstall(Id));
+
+            _logs.Set(new ContractLog(this));
         }
 
         return changeResult;
@@ -166,6 +186,8 @@ public class Contract : AggregateRoot<long>
             Causes(new ChangedToInitialConfirmation(Id,
                 Shop.ContactInfo.PhoneNumber.Value,
                 Merchant.NationalCode.Value));
+
+            _logs.Set(new ContractLog(this));
         }
 
         return changeResult;
