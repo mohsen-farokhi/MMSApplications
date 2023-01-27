@@ -122,24 +122,5 @@ internal class ContractMapping : IEntityTypeConfiguration<Contract>
                 .HasColumnName("Type")
                 .HasConversion<int>();
         });
-
-        builder.OwnsMany(c => c.Logs, c =>
-        {
-            c.ToTable("ContractLogs").HasKey("Id");
-            
-            c.Property<long>("Id").ValueGeneratedOnAdd();
-            c.WithOwner().HasForeignKey("ContractId");
-
-            c.Property(p => p.Data)
-                .HasJsonPropertyName("Data")
-                .HasConversion(c => JsonConvert.SerializeObject(c, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }),
-                               c => JsonConvert.DeserializeObject<ContractLogData>(c, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore }));
-
-            c.Property(p => p.Version)
-                .HasColumnName("State");
-
-            c.UsePropertyAccessMode(PropertyAccessMode.Field);
-        });
-
     }
 }
