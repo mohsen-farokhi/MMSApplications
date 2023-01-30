@@ -1,5 +1,7 @@
 using FluentAssertions;
+using FluentResults;
 using Framework.Application;
+using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Interface.RestApi;
 using System.Reflection;
 
@@ -10,8 +12,7 @@ public class ControllerConditionTests
     [Fact]
     public void Inherit_MatchesFound_ClassesSelected()
     {
-        var result =
-            Types
+        var result = Types
             .InAssembly(Assembly.GetAssembly(typeof(ContractsController)))
             .That()
             .HaveNameEndingWith("Controller")
@@ -23,19 +24,16 @@ public class ControllerConditionTests
     }
 
     [Fact]
-    public void HaveDependenciesOn_ICommandBus()
+    public void ShouldOnlyHaveDependenciesOn_ICommandBus()
     {
-        var result =
-            Types
+        var result = Types
             .InAssembly(Assembly.GetAssembly(typeof(ContractsController)))
             .That()
-            .DoNotHaveNameEndingWith("QueryController")
-            .And()
             .HaveNameEndingWith("Controller")
-            .Should()
-            .HaveDependencyOn(typeof(ICommandBus).FullName)
-            .GetResult();
+            .And()
+            .DoNotHaveNameEndingWith("QueryController")
+            .ShouldOnlyHaveConstructorsWithParameterTypeOn(typeof(ICommandBus));
 
-        result.IsSuccessful.Should().BeTrue();
+        result.Item1.Should().BeTrue(because: result.Item2);
     }
 }
