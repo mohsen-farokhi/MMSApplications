@@ -34,8 +34,7 @@ public abstract class ControllerBase :
 
     protected IActionResult ToResult<T>(T value)
     {
-        var result = new Result<T>();
-        result.WithValue(value);
+        var result = Result.Ok(value);
 
         return Ok(value: result.ToMinify());
     }
