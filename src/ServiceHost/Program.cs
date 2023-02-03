@@ -27,6 +27,13 @@ builder.Services.AddDbContext<DatabaseContext>(options =>
     options.UseSqlServer(connectionString);
 });
 
+builder.Services.AddDbContext<QueryDatabaseContext>(options =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("ConnectionString");
+    options.UseSqlServer(connectionString);
+    options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);
+});
+
 builder.Services.AddMassTransitConsumers(busConfig);
 
 var app = builder.Build();

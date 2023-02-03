@@ -2,6 +2,7 @@
 using Framework.Application;
 using Framework.Core;
 using MMSApplications.Application;
+using MMSApplications.Application.Contracts;
 using MMSApplications.Application.EventHandlers.DomainEventHandlers;
 using MMSApplications.Domain.Model.Contract;
 using MMSApplications.Domain.Model.Contract.Builders;
@@ -48,6 +49,9 @@ public class MMSApplicationsModule : Module
             .InstancePerLifetimeScope();
 
         builder.RegisterType<ContractRepository>().As<IContractRepository>()
+            .InstancePerLifetimeScope();
+
+        builder.RegisterType<ContractQueryRepository>().As<IContractQueryRepository>()
             .InstancePerLifetimeScope();
     }
 }

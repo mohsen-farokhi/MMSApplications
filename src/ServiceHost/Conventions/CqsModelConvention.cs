@@ -20,7 +20,7 @@ public class CqsModelConvention : IApplicationModelConvention
                     new AttributeRouteModel
                     {
                         Template = 
-                        "api/" + controller.ControllerType.Name.Replace
+                        controller.ControllerType.Name.Replace
                         (Query, "", StringComparison.OrdinalIgnoreCase)
                     };
             }

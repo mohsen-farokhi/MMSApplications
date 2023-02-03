@@ -1,6 +1,5 @@
 ﻿namespace Framework.Domain;
-
-public abstract class Entity<TId>
+public abstract class Entity<TId> : IEntity
 {
     public virtual TId Id { get; protected set; }
 
