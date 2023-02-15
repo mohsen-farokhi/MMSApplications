@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MassTransit" Version="8.0.10" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="7.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Framework\src\Framework.Application\Framework.Application.csproj" />
+    <ProjectReference Include="..\..\Framework\src\Framework.Core\Framework.Core.csproj" />
+    <ProjectReference Include="..\MMSApplications.Application.Contracts\MMSApplications.Application.Contracts.csproj" />
+    <ProjectReference Include="..\MMSApplications.Domain.Contracts\MMSApplications.Domain.Contracts.csproj" />
+    <ProjectReference Include="..\MMSApplications.Domain\MMSApplications.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Parties\" />
+  </ItemGroup>
+
+</Project>

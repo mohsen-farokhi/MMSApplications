@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net6.0</TargetFramework>
@@ -17,6 +17,10 @@
     <ProjectReference Include="..\MMSApplications.Application.Contracts\MMSApplications.Application.Contracts.csproj" />
     <ProjectReference Include="..\MMSApplications.Domain.Contracts\MMSApplications.Domain.Contracts.csproj" />
     <ProjectReference Include="..\MMSApplications.Domain\MMSApplications.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Parties\" />
   </ItemGroup>
 
 </Project>
